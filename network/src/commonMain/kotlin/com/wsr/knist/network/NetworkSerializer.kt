@@ -76,7 +76,7 @@ import com.wsr.knist.network.process.Process
 import com.wsr.knist.network.process.compute.affine.AffineD1
 import com.wsr.knist.network.process.compute.affine.AffineD2
 import com.wsr.knist.network.process.compute.attention.AttentionD2
-import com.wsr.knist.network.process.compute.attention.bias.AttentionBiasD2
+import com.wsr.knist.network.process.compute.attention.AttentionD2Bias
 import com.wsr.knist.network.process.compute.bias.d1.BiasD1
 import com.wsr.knist.network.process.compute.bias.d2.BiasAxisD2
 import com.wsr.knist.network.process.compute.bias.d2.BiasD2
@@ -144,9 +144,15 @@ import com.wsr.knist.network.process.compute.scale.d2.ScaleAxisD2
 import com.wsr.knist.network.process.compute.scale.d2.ScaleD2
 import com.wsr.knist.network.process.compute.scale.d3.ScaleAxisD3
 import com.wsr.knist.network.process.compute.scale.d3.ScaleD3
+import com.wsr.knist.network.process.reshape.broadcast.BroadcastD1ToD2
+import com.wsr.knist.network.process.reshape.broadcast.BroadcastD1ToD3
+import com.wsr.knist.network.process.reshape.broadcast.BroadcastD2ToD3
 import com.wsr.knist.network.process.reshape.gad.GlobalAverageD2ToD1
+import com.wsr.knist.network.process.reshape.gad.GlobalAverageD2ToD1Bias
 import com.wsr.knist.network.process.reshape.gad.GlobalAverageD3ToD1
+import com.wsr.knist.network.process.reshape.gad.GlobalAverageD3ToD1Bias
 import com.wsr.knist.network.process.reshape.gad.GlobalAverageD3ToD2
+import com.wsr.knist.network.process.reshape.gad.GlobalAverageD3ToD2Bias
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD1ToD2
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD1ToD3
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD2ToD1
@@ -256,9 +262,9 @@ object NetworkSerializer {
     }
 
     @JvmName("registerAttentionBiasD2")
-    inline fun <reified T : AttentionBiasD2> register(clazz: KClass<T>) {
+    inline fun <reified T : AttentionD2Bias> register(clazz: KClass<T>) {
         val module = SerializersModule {
-            polymorphic(AttentionBiasD2::class) {
+            polymorphic(AttentionD2Bias::class) {
                 subclass(clazz)
             }
         }
@@ -384,6 +390,11 @@ private val buildInSerializersModule = SerializersModule {
         subclass(GlobalAverageD3ToD1::class)
         subclass(GlobalAverageD3ToD2::class)
 
+        // Broadcast
+        subclass(BroadcastD1ToD2::class)
+        subclass(BroadcastD1ToD3::class)
+        subclass(BroadcastD2ToD3::class)
+
         // Reshape
         subclass(ReshapeD1ToD2::class)
         subclass(ReshapeD1ToD3::class)
@@ -504,10 +515,22 @@ private val buildInSerializersModule = SerializersModule {
         subclass(RawD3::class)
     }
 
-    polymorphic(AttentionBiasD2::class) {
-        subclass(AttentionBiasD2.Causal::class)
-        subclass(AttentionBiasD2.Mask::class)
-        subclass(AttentionBiasD2.ALiBi::class)
+    polymorphic(AttentionD2Bias::class) {
+        subclass(AttentionD2Bias.Causal::class)
+        subclass(AttentionD2Bias.Mask::class)
+        subclass(AttentionD2Bias.ALiBi::class)
+    }
+
+    polymorphic(GlobalAverageD2ToD1Bias::class) {
+        subclass(GlobalAverageD2ToD1Bias.Mask::class)
+    }
+
+    polymorphic(GlobalAverageD3ToD1Bias::class) {
+        subclass(GlobalAverageD3ToD1Bias.Mask::class)
+    }
+
+    polymorphic(GlobalAverageD3ToD2Bias::class) {
+        subclass(GlobalAverageD3ToD2Bias.Mask::class)
     }
 
     polymorphic(Graph.Node::class) {

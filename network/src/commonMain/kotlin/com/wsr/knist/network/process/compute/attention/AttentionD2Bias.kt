@@ -1,4 +1,4 @@
-package com.wsr.knist.network.process.compute.attention.bias
+package com.wsr.knist.network.process.compute.attention
 
 import com.wsr.knist.batch.Batch
 import com.wsr.knist.core.IOScope
@@ -14,21 +14,21 @@ import kotlin.math.pow
 import kotlinx.serialization.Serializable
 
 context(scope: IOScope)
-fun List<AttentionBiasD2>.forward(scaled: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D3> = fold(scaled) { batch, bias ->
+fun List<AttentionD2Bias>.forward(scaled: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D3> = fold(scaled) { batch, bias ->
     with(bias) { scope.forward(batch, env) }
 }
 
 context(scope: IOScope)
-fun List<AttentionBiasD2>.backward(delta: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D3> = foldRight(delta) { bias, batch ->
+fun List<AttentionD2Bias>.backward(delta: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D3> = foldRight(delta) { bias, batch ->
     with(bias) { scope.backward(batch, env) }
 }
 
-interface AttentionBiasD2 {
+interface AttentionD2Bias {
     fun IOScope.forward(scaled: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D3>
     fun IOScope.backward(delta: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D3> = delta
 
     @Serializable
-    data class Causal(val inputI: Int) : AttentionBiasD2 {
+    data class Causal(val inputI: Int) : AttentionD2Bias {
         private val mask by lazy {
             IOType.d2(inputI, inputI) { x, y -> if (x < y) -1e9f else 0f }
         }
@@ -37,7 +37,7 @@ interface AttentionBiasD2 {
     }
 
     @Serializable
-    data class Mask(val nodeId: GraphId, val value: Float) : AttentionBiasD2 {
+    data class Mask(val nodeId: GraphId, val value: Float) : AttentionD2Bias {
         override fun IOScope.forward(scaled: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D3> {
             val input: Batch<IOType.D1> = env[nodeId]
             val mask = input.where(onTrue = -1e9f, onFalse = 0f) { it.eq(value, absoluteTolerance = 0f, relativeTolerance = 0f) }
@@ -46,7 +46,7 @@ interface AttentionBiasD2 {
     }
 
     @Serializable
-    data class ALiBi(val numOfHeads: Int, val inputI: Int) : AttentionBiasD2 {
+    data class ALiBi(val numOfHeads: Int, val inputI: Int) : AttentionD2Bias {
         private val bias by lazy {
             IOType.d3(numOfHeads, inputI, inputI) { i, j, k ->
                 val slope = 2f.pow(-8f * (i + 1) / numOfHeads)
@@ -58,16 +58,16 @@ interface AttentionBiasD2 {
     }
 }
 
-data class AttentionBiasD2Builder(val inputI: Int, val inputJ: Int, val numOfHeads: Int, val nodes: List<Graph.Node> = emptyList(), val biases: List<AttentionBiasD2> = emptyList()) {
-    fun causal() = copy(biases = biases + AttentionBiasD2.Causal(inputI))
+data class AttentionD2BiasBuilder(val inputI: Int, val inputJ: Int, val numOfHeads: Int, val nodes: List<Graph.Node> = emptyList(), val biases: List<AttentionD2Bias> = emptyList()) {
+    fun causal() = copy(biases = biases + AttentionD2Bias.Causal(inputI))
 
-    fun mask(node: GraphBuilder.Node.D1, value: Float): AttentionBiasD2Builder {
+    fun mask(node: GraphBuilder.Node.D1, value: Float): AttentionD2BiasBuilder {
         val observer = Graph.Node.Observe(from = node.from)
         return copy(
             nodes = (nodes + node.nodes + observer).distinctBy { it.id },
-            biases = biases + AttentionBiasD2.Mask(nodeId = observer.id, value = value),
+            biases = biases + AttentionD2Bias.Mask(nodeId = observer.id, value = value),
         )
     }
 
-    fun alibi() = copy(biases = biases + AttentionBiasD2.ALiBi(numOfHeads, inputI))
+    fun alibi() = copy(biases = biases + AttentionD2Bias.ALiBi(numOfHeads, inputI))
 }

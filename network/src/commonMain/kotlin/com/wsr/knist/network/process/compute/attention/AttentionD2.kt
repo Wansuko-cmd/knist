@@ -4,7 +4,6 @@ import com.wsr.knist.batch.Batch
 import com.wsr.knist.batch.i
 import com.wsr.knist.batch.j
 import com.wsr.knist.batch.k
-import com.wsr.knist.batch.linalg.matMul
 import com.wsr.knist.batch.shape.reshapeToD2
 import com.wsr.knist.batch.shape.reshapeToD3
 import com.wsr.knist.batch.shape.toBatch
@@ -12,7 +11,6 @@ import com.wsr.knist.batch.shape.toD3
 import com.wsr.knist.batch.shape.toD4
 import com.wsr.knist.core.IOScope
 import com.wsr.knist.core.IOType
-import com.wsr.knist.core.shape.reshapeToD2
 import com.wsr.knist.core.shape.reshapeToD3
 import com.wsr.knist.core.shape.reshapeToD4
 import com.wsr.knist.network.Graph
@@ -21,10 +19,6 @@ import com.wsr.knist.network.GraphEnv
 import com.wsr.knist.network.initializer.WeightInitializer
 import com.wsr.knist.network.optimizer.Optimizer
 import com.wsr.knist.network.process.Compute
-import com.wsr.knist.network.process.compute.attention.bias.AttentionBiasD2
-import com.wsr.knist.network.process.compute.attention.bias.AttentionBiasD2Builder
-import com.wsr.knist.network.process.compute.attention.bias.backward
-import com.wsr.knist.network.process.compute.attention.bias.forward
 import kotlin.math.sqrt
 import kotlin.uuid.Uuid
 import kotlinx.serialization.Polymorphic
@@ -36,7 +30,7 @@ class AttentionD2 internal constructor(
     override val inputJ: Int,
     private val numOfHeads: Int,
     private val dim: Int,
-    private val biases: List<@Polymorphic AttentionBiasD2>,
+    private val biases: List<@Polymorphic AttentionD2Bias>,
     private var weightQ: IOType.D2.Global,
     private var weightK: IOType.D2.Global,
     private var weightV: IOType.D2.Global,
@@ -168,12 +162,12 @@ class AttentionD2 internal constructor(
 fun GraphBuilder.Node.D2.attention(
     numOfHeads: Int,
     dim: Int = inputJ / numOfHeads,
-    biases: AttentionBiasD2Builder.() -> AttentionBiasD2Builder = { this },
+    biases: AttentionD2BiasBuilder.() -> AttentionD2BiasBuilder = { this },
     optimizer: Optimizer = this.optimizer,
     initializer: WeightInitializer = this.initializer,
     id: String = Uuid.random().toString(),
 ): GraphBuilder.Node.D2 {
-    val biasBuilder = AttentionBiasD2Builder(inputI = inputI, inputJ = inputJ, numOfHeads = numOfHeads).biases()
+    val biasBuilder = AttentionD2BiasBuilder(inputI = inputI, inputJ = inputJ, numOfHeads = numOfHeads).biases()
     val compute = AttentionD2(
         inputI = inputI,
         inputJ = inputJ,
