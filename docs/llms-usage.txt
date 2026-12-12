@@ -446,9 +446,12 @@ D2/D3 の `layerNorm` / `rmsNorm` / `minMaxNorm` / `batchNorm` は、`axis` で�
 | `reshapeToD2(i, j)` | `com.wsr.knist.network.process.reshape.reshape.reshapeToD2` | D3(i, j, k) | D2(i, j) | — |
 | `reshapeToD3(i?, j?, k?)` | `com.wsr.knist.network.process.reshape.reshape.reshapeToD3` | D1(n) | D3(i, j, k) | i=1, j=1, k=inputI |
 | `reshapeToD3(i?, j?, k?)` | `com.wsr.knist.network.process.reshape.reshape.reshapeToD3` | D2(i, j) | D3(i, j, k) | i=1, j=inputI, k=inputJ |
-| `globalAverageToD1(axis)` | `com.wsr.knist.network.process.reshape.gad.globalAverageToD1` | D2(i, j) | axis=0: D1(j) / axis=1: D1(i) | — |
-| `globalAverageToD1(axis1, axis2)` | `com.wsr.knist.network.process.reshape.gad.globalAverageToD1` | D3(i, j, k) | (0,1): D1(k) / (0,2): D1(j) / (1,2): D1(i) | — |
-| `globalAverageToD2(axis)` | `com.wsr.knist.network.process.reshape.gad.globalAverageToD2` | D3(i, j, k) | axis=0: D2(j, k) / axis=1: D2(i, k) / axis=2: D2(i, j) | — |
+| `globalAverageToD1(axis, biases?)` | `com.wsr.knist.network.process.reshape.gad.globalAverageToD1` | D2(i, j) | axis=0: D1(j) / axis=1: D1(i) | `biases = { this }`（マスクなし） |
+| `globalAverageToD1(axis1, axis2, biases?)` | `com.wsr.knist.network.process.reshape.gad.globalAverageToD1` | D3(i, j, k) | (0,1): D1(k) / (0,2): D1(j) / (1,2): D1(i) | `biases = { this }`（マスクなし） |
+| `globalAverageToD2(axis, biases?)` | `com.wsr.knist.network.process.reshape.gad.globalAverageToD2` | D3(i, j, k) | axis=0: D2(j, k) / axis=1: D2(i, k) / axis=2: D2(i, j) | `biases = { this }`（マスクなし） |
+| `broadcastToD2(axis, size)` | `com.wsr.knist.network.process.reshape.broadcast.broadcastToD2` | D1(n) | axis=0: D2(size, n) / axis=1: D2(n, size) | — |
+| `broadcastToD3(axis, size)` | `com.wsr.knist.network.process.reshape.broadcast.broadcastToD3` | D2(i, j) | axis=0: D3(size, i, j) / axis=1: D3(i, size, j) / axis=2: D3(i, j, size) | — |
+| `broadcastToD3(axis1, size1, axis2, size2)` | `com.wsr.knist.network.process.reshape.broadcast.broadcastToD3` | D1(n) | 追加する2軸（axis1 < axis2）にそれぞれ size1, size2、残る軸に n。例: axis1=0, axis2=2 なら D3(size1, n, size2) | — |
 | `tokenEmbedding(vocabSize, tokenSize)` | `com.wsr.knist.network.process.reshape.token.tokenEmbedding` | D1(i) | D2(i, tokenSize) | — |
 
 reshape 系の制約はいずれも違反するとモデル構築時に例外になる。
@@ -456,6 +459,21 @@ reshapeToD2 (D1→D2) の制約: `i * j == inputI`
 reshapeToD2 (D3→D2) の制約: `inputI * inputJ * inputK == i * j`
 reshapeToD3 (D1→D3) の制約: `i * j * k == inputI`
 reshapeToD3 (D2→D3) の制約: `i * j * k == inputI * inputJ`
+broadcast 系の制約: `size > 0`、`broadcastToD3(axis1, size1, axis2, size2)` は `axis1 < axis2`
+
+globalAverage の `biases` ラムダで、平均から除外する要素を指定できる。
+
+| メソッド | 説明 |
+|---------|------|
+| `mask(node: GraphBuilder.Node.D2, value: Float)` | D2 入力用。`node` の値が `value` の位置を平均から除外する（D3 入力は `GraphBuilder.Node.D3`） |
+
+`node` は入力と同じ形のノードを渡す（違う場合はモデル構築時に例外）。有効な要素だけで平均し、有効な要素が1つもない場合は 0 を返す。D1 のトークン列は `broadcastToD2` / `broadcastToD3` で入力と同じ形に広げて渡す。
+
+```kotlin
+// PAD(0) を除いて系列方向に平均する（input はトークン列 D1(seqLen)）
+input.tokenEmbedding(vocabSize = vocabSize, tokenSize = dim)
+    .globalAverageToD1(axis = 0, biases = { mask(input.broadcastToD2(axis = 1, size = dim), 0f) })
+```
 
 ### 出力層
 
