@@ -9,12 +9,13 @@ import com.wsr.knist.core.d2
 import com.wsr.knist.core.d3
 import com.wsr.knist.core.get
 import com.wsr.knist.network.GraphEnv
+import com.wsr.knist.network.GraphId
 import com.wsr.knist.network.assertContentEquals
 import com.wsr.knist.network.networkScopeTestRule
 import kotlin.test.Test
 
 class GlobalAverageD3ToD2Test {
-    internal fun target(axis: Int) = GlobalAverageD3ToD2(inputI = 2, inputJ = 2, inputK = 2, axis = axis)
+    internal fun target(axis: Int, biases: List<GlobalAverageD3ToD2Bias> = emptyList()) = GlobalAverageD3ToD2(inputI = 2, inputJ = 2, inputK = 2, axis = axis, biases = biases)
     val input
         get() = Batch.of(
             IOType.d3(
@@ -118,5 +119,73 @@ class GlobalAverageD3ToD2Test {
         assertContentEquals(expected = IOType.d1(5.75f, 5.75f), actual = actual[1][0][1])
         assertContentEquals(expected = IOType.d1(6.75f, 6.75f), actual = actual[1][1][0])
         assertContentEquals(expected = IOType.d1(7.75f, 7.75f), actual = actual[1][1][1])
+    }
+
+    private val validSlice get() = IOType.d2(IOType.d1(1f, 1f), IOType.d1(1f, 1f))
+    private val padSlice get() = IOType.d2(IOType.d1(0f, 0f), IOType.d1(0f, 0f))
+
+    // 1つ目のサンプルはi=1側がPAD(0)、2つ目は全て有効
+    private fun maskedEnv(nodeId: GraphId, first: IOType.D3, second: IOType.D3) = GraphEnv().also {
+        it[nodeId] = Batch.of(first, second)
+    }
+
+    private fun maskTarget(axis: Int, nodeId: GraphId) = target(axis = axis, biases = listOf(GlobalAverageD3ToD2Bias.Mask(nodeId = nodeId, value = 0f)))
+
+    @Test
+    fun `expect mask=有効な要素だけで平均する`() = networkScopeTestRule {
+        val nodeId = GraphId()
+        val env = maskedEnv(nodeId, IOType.d3(validSlice, padSlice), IOType.d3(validSlice, validSlice))
+
+        val actual = with(maskTarget(axis = 0, nodeId = nodeId)) { _expect(input = input, env = env) } as Batch<IOType.D2>
+
+        assertContentEquals(expected = IOType.d1(1f, 2f), actual = actual[0][0])
+        assertContentEquals(expected = IOType.d1(3f, 4f), actual = actual[0][1])
+        assertContentEquals(expected = IOType.d1(11f, 12f), actual = actual[1][0])
+        assertContentEquals(expected = IOType.d1(13f, 14f), actual = actual[1][1])
+    }
+
+    @Test
+    fun `expect mask=有効な要素がない場合は0を返す`() = networkScopeTestRule {
+        val nodeId = GraphId()
+        val env = maskedEnv(nodeId, IOType.d3(padSlice, padSlice), IOType.d3(validSlice, validSlice))
+
+        val actual = with(maskTarget(axis = 0, nodeId = nodeId)) { _expect(input = input, env = env) } as Batch<IOType.D2>
+
+        assertContentEquals(expected = IOType.d1(0f, 0f), actual = actual[0][0])
+        assertContentEquals(expected = IOType.d1(0f, 0f), actual = actual[0][1])
+        assertContentEquals(expected = IOType.d1(11f, 12f), actual = actual[1][0])
+    }
+
+    @Test
+    fun `train mask=有効な要素にだけ有効数で割った勾配を伝播`() = networkScopeTestRule {
+        val nodeId = GraphId()
+        val env = maskedEnv(nodeId, IOType.d3(validSlice, padSlice), IOType.d3(validSlice, validSlice))
+
+        val actual = with(maskTarget(axis = 0, nodeId = nodeId)) {
+            _train(input = input, env = env, calcDelta = { it })
+        } as Batch<IOType.D3>
+
+        assertContentEquals(expected = IOType.d1(1f, 2f), actual = actual[0][0][0])
+        assertContentEquals(expected = IOType.d1(3f, 4f), actual = actual[0][0][1])
+        assertContentEquals(expected = IOType.d1(0f, 0f), actual = actual[0][1][0])
+        assertContentEquals(expected = IOType.d1(0f, 0f), actual = actual[0][1][1])
+
+        assertContentEquals(expected = IOType.d1(5.5f, 6f), actual = actual[1][0][0])
+        assertContentEquals(expected = IOType.d1(6.5f, 7f), actual = actual[1][0][1])
+        assertContentEquals(expected = IOType.d1(5.5f, 6f), actual = actual[1][1][0])
+        assertContentEquals(expected = IOType.d1(6.5f, 7f), actual = actual[1][1][1])
+    }
+
+    @Test
+    fun `train mask=有効な要素がない場合は勾配も0でNaNにならない`() = networkScopeTestRule {
+        val nodeId = GraphId()
+        val env = maskedEnv(nodeId, IOType.d3(padSlice, padSlice), IOType.d3(validSlice, validSlice))
+
+        val actual = with(maskTarget(axis = 0, nodeId = nodeId)) {
+            _train(input = input, env = env, calcDelta = { it })
+        } as Batch<IOType.D3>
+
+        assertContentEquals(expected = IOType.d1(0f, 0f), actual = actual[0][0][0])
+        assertContentEquals(expected = IOType.d1(0f, 0f), actual = actual[0][1][1])
     }
 }
