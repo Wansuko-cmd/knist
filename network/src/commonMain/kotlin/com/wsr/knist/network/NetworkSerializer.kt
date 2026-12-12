@@ -144,6 +144,9 @@ import com.wsr.knist.network.process.compute.scale.d2.ScaleAxisD2
 import com.wsr.knist.network.process.compute.scale.d2.ScaleD2
 import com.wsr.knist.network.process.compute.scale.d3.ScaleAxisD3
 import com.wsr.knist.network.process.compute.scale.d3.ScaleD3
+import com.wsr.knist.network.process.reshape.broadcast.BroadcastD1ToD2
+import com.wsr.knist.network.process.reshape.broadcast.BroadcastD1ToD3
+import com.wsr.knist.network.process.reshape.broadcast.BroadcastD2ToD3
 import com.wsr.knist.network.process.reshape.gad.GlobalAverageD2ToD1
 import com.wsr.knist.network.process.reshape.gad.GlobalAverageD2ToD1Bias
 import com.wsr.knist.network.process.reshape.gad.GlobalAverageD3ToD1
@@ -386,6 +389,11 @@ private val buildInSerializersModule = SerializersModule {
         subclass(GlobalAverageD2ToD1::class)
         subclass(GlobalAverageD3ToD1::class)
         subclass(GlobalAverageD3ToD2::class)
+
+        // Broadcast
+        subclass(BroadcastD1ToD2::class)
+        subclass(BroadcastD1ToD3::class)
+        subclass(BroadcastD2ToD3::class)
 
         // Reshape
         subclass(ReshapeD1ToD2::class)
