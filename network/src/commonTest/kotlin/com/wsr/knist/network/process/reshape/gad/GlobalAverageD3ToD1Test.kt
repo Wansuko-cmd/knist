@@ -16,7 +16,8 @@ import kotlin.test.Test
 import kotlin.test.assertFails
 
 class GlobalAverageD3ToD1Test {
-    internal fun target(axis1: Int, axis2: Int, biases: List<GlobalAverageD3ToD1Bias> = emptyList()) = GlobalAverageD3ToD1(inputI = 2, inputJ = 2, inputK = 2, axis1 = axis1, axis2 = axis2, biases = biases)
+    internal fun target(axis1: Int, axis2: Int, biases: List<GlobalAverageD3ToD1Bias> = emptyList()) =
+        GlobalAverageD3ToD1(inputI = 2, inputJ = 2, inputK = 2, axis1 = axis1, axis2 = axis2, biases = biases)
     val input
         get() = Batch.of(
             IOType.d3(

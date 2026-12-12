@@ -11,7 +11,8 @@ import kotlin.uuid.Uuid
 import kotlinx.serialization.Serializable
 
 @Serializable
-internal class BroadcastD2ToD3(override val inputI: Int, override val inputJ: Int, private val axis: Int, private val size: Int, override val id: String = Uuid.random().toString()) : Reshape.D2ToD3() {
+internal class BroadcastD2ToD3(override val inputI: Int, override val inputJ: Int, private val axis: Int, private val size: Int, override val id: String = Uuid.random().toString()) :
+    Reshape.D2ToD3() {
     override val outputI: Int = if (axis == 0) size else inputI
     override val outputJ: Int = when (axis) {
         0 -> inputI

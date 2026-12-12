@@ -33,13 +33,7 @@ interface GlobalAverageD3ToD1Bias {
     }
 }
 
-data class GlobalAverageD3ToD1BiasBuilder(
-    val inputI: Int,
-    val inputJ: Int,
-    val inputK: Int,
-    val nodes: List<Graph.Node> = emptyList(),
-    val biases: List<GlobalAverageD3ToD1Bias> = emptyList(),
-) {
+data class GlobalAverageD3ToD1BiasBuilder(val inputI: Int, val inputJ: Int, val inputK: Int, val nodes: List<Graph.Node> = emptyList(), val biases: List<GlobalAverageD3ToD1Bias> = emptyList()) {
     fun mask(node: GraphBuilder.Node.D3, value: Float): GlobalAverageD3ToD1BiasBuilder {
         require(inputI == node.inputI && inputJ == node.inputJ && inputK == node.inputK)
         val observer = Graph.Node.Observe(from = node.from)
