@@ -145,6 +145,7 @@ import com.wsr.knist.network.process.compute.scale.d2.ScaleD2
 import com.wsr.knist.network.process.compute.scale.d3.ScaleAxisD3
 import com.wsr.knist.network.process.compute.scale.d3.ScaleD3
 import com.wsr.knist.network.process.reshape.gad.GlobalAverageD2ToD1
+import com.wsr.knist.network.process.reshape.gad.GlobalAverageD2ToD1Bias
 import com.wsr.knist.network.process.reshape.gad.GlobalAverageD3ToD1
 import com.wsr.knist.network.process.reshape.gad.GlobalAverageD3ToD2
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD1ToD2
@@ -508,6 +509,10 @@ private val buildInSerializersModule = SerializersModule {
         subclass(AttentionD2Bias.Causal::class)
         subclass(AttentionD2Bias.Mask::class)
         subclass(AttentionD2Bias.ALiBi::class)
+    }
+
+    polymorphic(GlobalAverageD2ToD1Bias::class) {
+        subclass(GlobalAverageD2ToD1Bias.Mask::class)
     }
 
     polymorphic(Graph.Node::class) {
