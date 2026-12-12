@@ -76,7 +76,7 @@ import com.wsr.knist.network.process.Process
 import com.wsr.knist.network.process.compute.affine.AffineD1
 import com.wsr.knist.network.process.compute.affine.AffineD2
 import com.wsr.knist.network.process.compute.attention.AttentionD2
-import com.wsr.knist.network.process.compute.attention.bias.AttentionBiasD2
+import com.wsr.knist.network.process.compute.attention.AttentionD2Bias
 import com.wsr.knist.network.process.compute.bias.d1.BiasD1
 import com.wsr.knist.network.process.compute.bias.d2.BiasAxisD2
 import com.wsr.knist.network.process.compute.bias.d2.BiasD2
@@ -256,9 +256,9 @@ object NetworkSerializer {
     }
 
     @JvmName("registerAttentionBiasD2")
-    inline fun <reified T : AttentionBiasD2> register(clazz: KClass<T>) {
+    inline fun <reified T : AttentionD2Bias> register(clazz: KClass<T>) {
         val module = SerializersModule {
-            polymorphic(AttentionBiasD2::class) {
+            polymorphic(AttentionD2Bias::class) {
                 subclass(clazz)
             }
         }
@@ -504,10 +504,10 @@ private val buildInSerializersModule = SerializersModule {
         subclass(RawD3::class)
     }
 
-    polymorphic(AttentionBiasD2::class) {
-        subclass(AttentionBiasD2.Causal::class)
-        subclass(AttentionBiasD2.Mask::class)
-        subclass(AttentionBiasD2.ALiBi::class)
+    polymorphic(AttentionD2Bias::class) {
+        subclass(AttentionD2Bias.Causal::class)
+        subclass(AttentionD2Bias.Mask::class)
+        subclass(AttentionD2Bias.ALiBi::class)
     }
 
     polymorphic(Graph.Node::class) {

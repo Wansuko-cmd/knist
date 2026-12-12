@@ -12,7 +12,6 @@ import com.wsr.knist.network.assertContentEquals
 import com.wsr.knist.network.networkScopeTestRule
 import com.wsr.knist.network.optimizer.Scheduler
 import com.wsr.knist.network.optimizer.sgd.Sgd
-import com.wsr.knist.network.process.compute.attention.bias.AttentionBiasD2
 import kotlin.test.Test
 
 class AttentionD2Test {
@@ -27,7 +26,7 @@ class AttentionD2Test {
             inputJ = inputJ,
             numOfHeads = numOfHeads,
             dim = dim,
-            biases = listOf(AttentionBiasD2.Causal(inputI)),
+            biases = listOf(AttentionD2Bias.Causal(inputI)),
             weightQ = IOType.d2(4, numOfHeads * dim) { i, j -> -i * 1f + j * 0.1f },
             weightK = IOType.d2(4, numOfHeads * dim) { i, j -> -i * 2f + j * 0.2f },
             weightV = IOType.d2(4, numOfHeads * dim) { i, j -> -i * 3f + j * 0.3f },
