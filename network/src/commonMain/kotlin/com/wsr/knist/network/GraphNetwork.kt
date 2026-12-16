@@ -2,6 +2,7 @@
 
 package com.wsr.knist.network
 
+import com.wsr.knist.base.data.DataBuffer
 import com.wsr.knist.batch.Batch
 import com.wsr.knist.core.IOScope
 import com.wsr.knist.core.IOType
@@ -134,8 +135,17 @@ abstract class GraphNetwork<T : GraphNetwork<T>> {
 
                     is Graph.Node.Observe -> {
                         { env ->
-                            env[node.id] = env[node.from]
+                            val from: Batch<IOType> = env[node.from]
+                            env[node.id] = from
                             next(final)(env)
+                            val dummy: Batch<IOType> = Batch(
+                                size = from.size,
+                                shape = from.shape,
+                                value = DataBuffer
+                                    .create(size = from.size * from.step)
+                                    .also { bufferScope.register(it) },
+                            )
+                            env.plus(node.from, dummy)
                         }
                     }
                 }
