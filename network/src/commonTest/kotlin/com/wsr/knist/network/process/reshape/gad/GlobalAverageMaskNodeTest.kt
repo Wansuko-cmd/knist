@@ -52,4 +52,16 @@ class GlobalAverageMaskNodeTest {
             assertContentEquals(expected = Batch.of(IOType.d1(0f, 0f, 0f, 0f)), actual = actual)
         }
     }
+
+    @Test
+    fun `mask=broadcastで広げた派生ノードを渡しても学習できる`() = networkTestRule {
+        val network = network(maskValue = 0f)
+
+        runTest {
+            network.train(
+                input = Batch.of(IOType.d1(0f, 1f, 2f, 1f)),
+                label = Batch.of(IOType.d1(1f, 1f, 1f, 1f)),
+            )
+        }
+    }
 }
