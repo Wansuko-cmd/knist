@@ -5,6 +5,8 @@ package com.wsr.knist.core.elementwise.compare
 import com.wsr.knist.assertContentEquals
 import com.wsr.knist.core.IOType
 import com.wsr.knist.core.d1
+import com.wsr.knist.core.d3
+import com.wsr.knist.core.d4
 import com.wsr.knist.core.elementwise.compare.eq
 import com.wsr.knist.core.elementwise.compare.gt
 import com.wsr.knist.core.elementwise.compare.lt
@@ -71,6 +73,86 @@ class CompareTest {
         val actual = d1a lt d1b
         assertContentEquals(
             expected = IOType.d1(listOf(1f, 0f, 0f)),
+            actual = actual,
+        )
+    }
+
+    @Test
+    fun `greaterThan=D3を入力のFloat値より大きいかどうか`() = ioTypeTestRule {
+        val x = IOType.d3(1, 2, 2) { _, j, k -> (j * 2 + k + 1).toFloat() }
+        val actual = x gt 2f
+        assertContentEquals(
+            expected = IOType.d3(listOf(1, 2, 2), listOf(0f, 0f, 1f, 1f)),
+            actual = actual,
+        )
+    }
+
+    @Test
+    fun `greaterThan=D3を入力のD3より大きいかどうか`() = ioTypeTestRule {
+        val x = IOType.d3(1, 2, 2) { _, j, k -> (j * 2 + k + 1).toFloat() }
+        val actual = x gt IOType.d3(1, 2, 2) { _, _, _ -> 2f }
+        assertContentEquals(
+            expected = IOType.d3(listOf(1, 2, 2), listOf(0f, 0f, 1f, 1f)),
+            actual = actual,
+        )
+    }
+
+    @Test
+    fun `lessThan=D3を入力のFloat値より小さいかどうか`() = ioTypeTestRule {
+        val x = IOType.d3(1, 2, 2) { _, j, k -> (j * 2 + k + 1).toFloat() }
+        val actual = x lt 2f
+        assertContentEquals(
+            expected = IOType.d3(listOf(1, 2, 2), listOf(1f, 0f, 0f, 0f)),
+            actual = actual,
+        )
+    }
+
+    @Test
+    fun `lessThan=D3を入力のD3より小さいかどうか`() = ioTypeTestRule {
+        val x = IOType.d3(1, 2, 2) { _, j, k -> (j * 2 + k + 1).toFloat() }
+        val actual = x lt IOType.d3(1, 2, 2) { _, _, _ -> 2f }
+        assertContentEquals(
+            expected = IOType.d3(listOf(1, 2, 2), listOf(1f, 0f, 0f, 0f)),
+            actual = actual,
+        )
+    }
+
+    @Test
+    fun `greaterThan=D4を入力のFloat値より大きいかどうか`() = ioTypeTestRule {
+        val x = IOType.d4(1, 2, 1, 2) { _, j, _, l -> (j * 2 + l + 1).toFloat() }
+        val actual = x gt 2f
+        assertContentEquals(
+            expected = IOType.d4(listOf(1, 2, 1, 2), listOf(0f, 0f, 1f, 1f)),
+            actual = actual,
+        )
+    }
+
+    @Test
+    fun `greaterThan=D4を入力のD4より大きいかどうか`() = ioTypeTestRule {
+        val x = IOType.d4(1, 2, 1, 2) { _, j, _, l -> (j * 2 + l + 1).toFloat() }
+        val actual = x gt IOType.d4(1, 2, 1, 2) { _, _, _, _ -> 2f }
+        assertContentEquals(
+            expected = IOType.d4(listOf(1, 2, 1, 2), listOf(0f, 0f, 1f, 1f)),
+            actual = actual,
+        )
+    }
+
+    @Test
+    fun `lessThan=D4を入力のFloat値より小さいかどうか`() = ioTypeTestRule {
+        val x = IOType.d4(1, 2, 1, 2) { _, j, _, l -> (j * 2 + l + 1).toFloat() }
+        val actual = x lt 2f
+        assertContentEquals(
+            expected = IOType.d4(listOf(1, 2, 1, 2), listOf(1f, 0f, 0f, 0f)),
+            actual = actual,
+        )
+    }
+
+    @Test
+    fun `lessThan=D4を入力のD4より小さいかどうか`() = ioTypeTestRule {
+        val x = IOType.d4(1, 2, 1, 2) { _, j, _, l -> (j * 2 + l + 1).toFloat() }
+        val actual = x lt IOType.d4(1, 2, 1, 2) { _, _, _, _ -> 2f }
+        assertContentEquals(
+            expected = IOType.d4(listOf(1, 2, 1, 2), listOf(1f, 0f, 0f, 0f)),
             actual = actual,
         )
     }
