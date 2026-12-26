@@ -32,9 +32,9 @@ class MeanAbsoluteD2Test {
         val delta = actual.delta as Batch<IOType.D2>
 
         assertEquals(expected = 2f, actual = loss)
-        assertEquals(expected = -1f, actual = delta[0][0][0].unwrap())
-        assertEquals(expected = -1f, actual = delta[0][0][1].unwrap())
-        assertEquals(expected = 1f, actual = delta[0][1][0].unwrap())
-        assertEquals(expected = 1f, actual = delta[0][1][1].unwrap())
+        assertEquals(expected = -1f / 4f, actual = delta[0][0][0].unwrap())
+        assertEquals(expected = -1f / 4f, actual = delta[0][0][1].unwrap())
+        assertEquals(expected = 1f / 4f, actual = delta[0][1][0].unwrap())
+        assertEquals(expected = 1f / 4f, actual = delta[0][1][1].unwrap())
     }
 }

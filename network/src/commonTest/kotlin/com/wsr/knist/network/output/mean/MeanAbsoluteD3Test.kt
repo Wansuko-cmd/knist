@@ -33,13 +33,13 @@ class MeanAbsoluteD3Test {
         val delta = actual.delta as Batch<IOType.D3>
 
         assertEquals(expected = 4f, actual = loss)
-        assertEquals(expected = -1f, actual = delta[0][0][0][0].unwrap())
-        assertEquals(expected = -1f, actual = delta[0][0][0][1].unwrap())
-        assertEquals(expected = -1f, actual = delta[0][0][1][0].unwrap())
-        assertEquals(expected = -1f, actual = delta[0][0][1][1].unwrap())
-        assertEquals(expected = 1f, actual = delta[0][1][0][0].unwrap())
-        assertEquals(expected = 1f, actual = delta[0][1][0][1].unwrap())
-        assertEquals(expected = 1f, actual = delta[0][1][1][0].unwrap())
-        assertEquals(expected = 1f, actual = delta[0][1][1][1].unwrap())
+        assertEquals(expected = -1f / 8f, actual = delta[0][0][0][0].unwrap())
+        assertEquals(expected = -1f / 8f, actual = delta[0][0][0][1].unwrap())
+        assertEquals(expected = -1f / 8f, actual = delta[0][0][1][0].unwrap())
+        assertEquals(expected = -1f / 8f, actual = delta[0][0][1][1].unwrap())
+        assertEquals(expected = 1f / 8f, actual = delta[0][1][0][0].unwrap())
+        assertEquals(expected = 1f / 8f, actual = delta[0][1][0][1].unwrap())
+        assertEquals(expected = 1f / 8f, actual = delta[0][1][1][0].unwrap())
+        assertEquals(expected = 1f / 8f, actual = delta[0][1][1][1].unwrap())
     }
 }

@@ -18,8 +18,9 @@ internal class MeanAbsoluteD2 internal constructor() : Output.D2() {
 
     override fun IOScope.train(input: Batch<IOType.D2>, label: (Batch<IOType.D2>) -> Batch<IOType.D2>): TResult<IOType.D2> {
         val diff = input - label(input)
-        val delta = (diff gt 0f) - (diff lt 0f)
-        val loss = (diff * delta).toD3().average()
+        val sign = (diff gt 0f) - (diff lt 0f)
+        val delta = sign / input.step.toFloat()
+        val loss = (diff * sign).toD3().average()
         return TResult(loss = loss, delta = delta)
     }
 }

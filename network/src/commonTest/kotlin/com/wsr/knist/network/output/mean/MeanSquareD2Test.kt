@@ -33,8 +33,8 @@ class MeanSquareD2Test {
 
         assertEquals(expected = 1.75f, actual = loss)
         assertEquals(expected = 0f, actual = delta[0][0][0].unwrap())
-        assertEquals(expected = -1f, actual = delta[0][0][1].unwrap())
-        assertEquals(expected = -2f, actual = delta[0][1][0].unwrap())
-        assertEquals(expected = -3f, actual = delta[0][1][1].unwrap())
+        assertEquals(expected = -1f / 4f, actual = delta[0][0][1].unwrap())
+        assertEquals(expected = -2f / 4f, actual = delta[0][1][0].unwrap())
+        assertEquals(expected = -3f / 4f, actual = delta[0][1][1].unwrap())
     }
 }

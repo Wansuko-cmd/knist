@@ -34,12 +34,12 @@ class MeanSquareD3Test {
 
         assertEquals(expected = 8.75f, actual = loss)
         assertEquals(expected = 0f, actual = delta[0][0][0][0].unwrap())
-        assertEquals(expected = -1f, actual = delta[0][0][0][1].unwrap())
-        assertEquals(expected = -2f, actual = delta[0][0][1][0].unwrap())
-        assertEquals(expected = -3f, actual = delta[0][0][1][1].unwrap())
-        assertEquals(expected = -4f, actual = delta[0][1][0][0].unwrap())
-        assertEquals(expected = -5f, actual = delta[0][1][0][1].unwrap())
-        assertEquals(expected = -6f, actual = delta[0][1][1][0].unwrap())
-        assertEquals(expected = -7f, actual = delta[0][1][1][1].unwrap())
+        assertEquals(expected = -1f / 8f, actual = delta[0][0][0][1].unwrap())
+        assertEquals(expected = -2f / 8f, actual = delta[0][0][1][0].unwrap())
+        assertEquals(expected = -3f / 8f, actual = delta[0][0][1][1].unwrap())
+        assertEquals(expected = -4f / 8f, actual = delta[0][1][0][0].unwrap())
+        assertEquals(expected = -5f / 8f, actual = delta[0][1][0][1].unwrap())
+        assertEquals(expected = -6f / 8f, actual = delta[0][1][1][0].unwrap())
+        assertEquals(expected = -7f / 8f, actual = delta[0][1][1][1].unwrap())
     }
 }

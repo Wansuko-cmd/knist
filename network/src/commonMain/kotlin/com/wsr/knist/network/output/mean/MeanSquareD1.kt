@@ -16,8 +16,9 @@ internal class MeanSquareD1 internal constructor() : Output.D1() {
     override fun IOScope.expect(input: Batch<IOType.D1>): Batch<IOType.D1> = input
 
     override fun IOScope.train(input: Batch<IOType.D1>, label: (Batch<IOType.D1>) -> Batch<IOType.D1>): TResult<IOType.D1> {
-        val delta = input - label(input)
-        val loss = delta
+        val diff = input - label(input)
+        val delta = diff / input.step.toFloat()
+        val loss = diff
             .pow(2)
             .batchAverage().average() * 0.5f
         return TResult(loss = loss, delta = delta)

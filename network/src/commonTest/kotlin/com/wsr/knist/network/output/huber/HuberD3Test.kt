@@ -46,13 +46,13 @@ class HuberD3Test {
         val delta = actual.delta as Batch<IOType.D3>
 
         assertEquals(expected = 0.88f, actual = loss, absoluteTolerance = 1e-4f)
-        assertEquals(expected = 0.5f, actual = delta[0][0][0][0].unwrap())
-        assertEquals(expected = -1f, actual = delta[0][0][0][1].unwrap())
-        assertEquals(expected = 1f, actual = delta[0][0][1][0].unwrap())
-        assertEquals(expected = -0.5f, actual = delta[0][0][1][1].unwrap())
-        assertEquals(expected = 0.7f, actual = delta[0][1][0][0].unwrap(), absoluteTolerance = 1e-4f)
-        assertEquals(expected = -1f, actual = delta[0][1][0][1].unwrap())
-        assertEquals(expected = 1f, actual = delta[0][1][1][0].unwrap())
-        assertEquals(expected = -0.3f, actual = delta[0][1][1][1].unwrap(), absoluteTolerance = 1e-4f)
+        assertEquals(expected = 0.5f / 8f, actual = delta[0][0][0][0].unwrap())
+        assertEquals(expected = -1f / 8f, actual = delta[0][0][0][1].unwrap())
+        assertEquals(expected = 1f / 8f, actual = delta[0][0][1][0].unwrap())
+        assertEquals(expected = -0.5f / 8f, actual = delta[0][0][1][1].unwrap())
+        assertEquals(expected = 0.7f / 8f, actual = delta[0][1][0][0].unwrap(), absoluteTolerance = 1e-4f)
+        assertEquals(expected = -1f / 8f, actual = delta[0][1][0][1].unwrap())
+        assertEquals(expected = 1f / 8f, actual = delta[0][1][1][0].unwrap())
+        assertEquals(expected = -0.3f / 8f, actual = delta[0][1][1][1].unwrap(), absoluteTolerance = 1e-4f)
     }
 }
