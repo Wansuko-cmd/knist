@@ -209,8 +209,8 @@ fun GraphBuilder.Node.D2.attention(
     return GraphBuilder.Node.D2(
         from = node.id,
         nodes = (nodes + biasBuilder.nodes + node).distinctBy { it.id },
-        optimizer = optimizer,
-        initializer = initializer,
+        optimizer = this.optimizer,
+        initializer = this.initializer,
         inputI = compute.outputI,
         inputJ = compute.outputJ,
     )

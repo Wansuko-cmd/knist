@@ -32,8 +32,8 @@ class HuberD1Test {
         val delta = actual.delta as Batch<IOType.D1>
 
         assertEquals(expected = 1.375f, actual = loss, absoluteTolerance = 1e-4f)
-        assertEquals(expected = 0.5f, actual = delta[0][0].unwrap())
-        assertEquals(expected = -1f, actual = delta[0][1].unwrap())
-        assertEquals(expected = 1f, actual = delta[0][2].unwrap())
+        assertEquals(expected = 0.5f / 3f, actual = delta[0][0].unwrap())
+        assertEquals(expected = -1f / 3f, actual = delta[0][1].unwrap())
+        assertEquals(expected = 1f / 3f, actual = delta[0][2].unwrap())
     }
 }

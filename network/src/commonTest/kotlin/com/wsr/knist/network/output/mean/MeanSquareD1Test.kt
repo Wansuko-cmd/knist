@@ -33,7 +33,7 @@ class MeanSquareD1Test {
 
         assertEquals(expected = 0.8333f, actual = loss, absoluteTolerance = 1e-4f)
         assertEquals(expected = 0f, actual = delta[0][0].unwrap())
-        assertEquals(expected = -1f, actual = delta[0][1].unwrap())
-        assertEquals(expected = -2f, actual = delta[0][2].unwrap())
+        assertEquals(expected = -1f / 3f, actual = delta[0][1].unwrap())
+        assertEquals(expected = -2f / 3f, actual = delta[0][2].unwrap())
     }
 }

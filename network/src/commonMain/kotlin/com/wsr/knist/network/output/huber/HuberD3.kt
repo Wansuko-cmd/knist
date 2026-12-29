@@ -23,7 +23,7 @@ internal class HuberD3 internal constructor(val threshold: Float) : Output.D3() 
         val sign = where(condition = isPositive, onTrue = 1f, onFalse = -1f)
 
         val condition = abs lt threshold
-        val delta = where(condition = condition, onTrue = diff, onFalse = threshold * sign)
+        val delta = where(condition = condition, onTrue = diff, onFalse = threshold * sign) / input.step.toFloat()
         val loss = where(
             condition = condition,
             onTrue = 0.5f * diff.pow(2),
