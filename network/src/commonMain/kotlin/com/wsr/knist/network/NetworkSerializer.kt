@@ -160,6 +160,9 @@ import com.wsr.knist.network.process.reshape.reshape.ReshapeD2ToD1
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD2ToD3
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD3ToD1
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD3ToD2
+import com.wsr.knist.network.process.reshape.sum.SumD2ToD1
+import com.wsr.knist.network.process.reshape.sum.SumD3ToD1
+import com.wsr.knist.network.process.reshape.sum.SumD3ToD2
 import com.wsr.knist.network.process.reshape.token.TokenEmbeddingD1ToD2
 import kotlin.jvm.JvmName
 import kotlin.reflect.KClass
@@ -395,6 +398,11 @@ private val buildInSerializersModule = SerializersModule {
         subclass(MaxD2ToD1::class)
         subclass(MaxD3ToD1::class)
         subclass(MaxD3ToD2::class)
+
+        // Sum
+        subclass(SumD2ToD1::class)
+        subclass(SumD3ToD1::class)
+        subclass(SumD3ToD2::class)
 
         // Broadcast
         subclass(BroadcastD1ToD2::class)
