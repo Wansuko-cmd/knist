@@ -144,12 +144,10 @@ import com.wsr.knist.network.process.compute.scale.d2.ScaleAxisD2
 import com.wsr.knist.network.process.compute.scale.d2.ScaleD2
 import com.wsr.knist.network.process.compute.scale.d3.ScaleAxisD3
 import com.wsr.knist.network.process.compute.scale.d3.ScaleD3
+import com.wsr.knist.network.process.reshape.ReshapeBias
 import com.wsr.knist.network.process.reshape.average.AverageD2ToD1
-import com.wsr.knist.network.process.reshape.average.AverageD2ToD1Bias
 import com.wsr.knist.network.process.reshape.average.AverageD3ToD1
-import com.wsr.knist.network.process.reshape.average.AverageD3ToD1Bias
 import com.wsr.knist.network.process.reshape.average.AverageD3ToD2
-import com.wsr.knist.network.process.reshape.average.AverageD3ToD2Bias
 import com.wsr.knist.network.process.reshape.broadcast.BroadcastD1ToD2
 import com.wsr.knist.network.process.reshape.broadcast.BroadcastD1ToD3
 import com.wsr.knist.network.process.reshape.broadcast.BroadcastD2ToD3
@@ -521,16 +519,12 @@ private val buildInSerializersModule = SerializersModule {
         subclass(AttentionD2Bias.ALiBi::class)
     }
 
-    polymorphic(AverageD2ToD1Bias::class) {
-        subclass(AverageD2ToD1Bias.Mask::class)
+    polymorphic(ReshapeBias.D2::class) {
+        subclass(ReshapeBias.D2.Mask::class)
     }
 
-    polymorphic(AverageD3ToD1Bias::class) {
-        subclass(AverageD3ToD1Bias.Mask::class)
-    }
-
-    polymorphic(AverageD3ToD2Bias::class) {
-        subclass(AverageD3ToD2Bias.Mask::class)
+    polymorphic(ReshapeBias.D3::class) {
+        subclass(ReshapeBias.D3.Mask::class)
     }
 
     polymorphic(Graph.Node::class) {

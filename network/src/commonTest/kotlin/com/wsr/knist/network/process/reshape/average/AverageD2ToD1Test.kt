@@ -11,10 +11,11 @@ import com.wsr.knist.network.GraphEnv
 import com.wsr.knist.network.GraphId
 import com.wsr.knist.network.assertContentEquals
 import com.wsr.knist.network.networkScopeTestRule
+import com.wsr.knist.network.process.reshape.ReshapeBias
 import kotlin.test.Test
 
 class AverageD2ToD1Test {
-    internal fun target(axis: Int, biases: List<AverageD2ToD1Bias> = emptyList()) = AverageD2ToD1(inputI = 2, inputJ = 3, axis = axis, biases = biases)
+    internal fun target(axis: Int, biases: List<ReshapeBias.D2> = emptyList()) = AverageD2ToD1(inputI = 2, inputJ = 3, axis = axis, biases = biases)
     val input
         get() = Batch.of(
             IOType.d2(
@@ -78,7 +79,7 @@ class AverageD2ToD1Test {
     @Test
     fun `expect mask=有効な要素だけで平均する`() = networkScopeTestRule {
         val nodeId = GraphId()
-        val target = target(axis = 0, biases = listOf(AverageD2ToD1Bias.Mask(nodeId = nodeId, value = 0f)))
+        val target = target(axis = 0, biases = listOf(ReshapeBias.D2.Mask(nodeId = nodeId, value = 0f)))
         val env = maskedEnv(nodeId, IOType.d2(validRow, padRow), IOType.d2(validRow, validRow))
 
         val actual = with(target) { _expect(input = input, env = env) } as Batch<IOType.D1>
@@ -90,7 +91,7 @@ class AverageD2ToD1Test {
     @Test
     fun `expect mask=有効な要素がない場合は0を返す`() = networkScopeTestRule {
         val nodeId = GraphId()
-        val target = target(axis = 0, biases = listOf(AverageD2ToD1Bias.Mask(nodeId = nodeId, value = 0f)))
+        val target = target(axis = 0, biases = listOf(ReshapeBias.D2.Mask(nodeId = nodeId, value = 0f)))
         val env = maskedEnv(nodeId, IOType.d2(padRow, padRow), IOType.d2(validRow, validRow))
 
         val actual = with(target) { _expect(input = input, env = env) } as Batch<IOType.D1>
@@ -102,7 +103,7 @@ class AverageD2ToD1Test {
     @Test
     fun `train mask=有効な要素にだけ有効数で割った勾配を伝播`() = networkScopeTestRule {
         val nodeId = GraphId()
-        val target = target(axis = 0, biases = listOf(AverageD2ToD1Bias.Mask(nodeId = nodeId, value = 0f)))
+        val target = target(axis = 0, biases = listOf(ReshapeBias.D2.Mask(nodeId = nodeId, value = 0f)))
         val env = maskedEnv(nodeId, IOType.d2(validRow, padRow), IOType.d2(validRow, validRow))
 
         val actual = with(target) {
@@ -118,7 +119,7 @@ class AverageD2ToD1Test {
     @Test
     fun `train mask=有効な要素がない場合は勾配も0でNaNにならない`() = networkScopeTestRule {
         val nodeId = GraphId()
-        val target = target(axis = 0, biases = listOf(AverageD2ToD1Bias.Mask(nodeId = nodeId, value = 0f)))
+        val target = target(axis = 0, biases = listOf(ReshapeBias.D2.Mask(nodeId = nodeId, value = 0f)))
         val env = maskedEnv(nodeId, IOType.d2(padRow, padRow), IOType.d2(validRow, validRow))
 
         val actual = with(target) {
