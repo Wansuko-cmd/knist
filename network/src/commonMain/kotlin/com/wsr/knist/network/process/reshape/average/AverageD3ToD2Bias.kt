@@ -1,4 +1,4 @@
-package com.wsr.knist.network.process.reshape.gad
+package com.wsr.knist.network.process.reshape.average
 
 import com.wsr.knist.batch.Batch
 import com.wsr.knist.batch.elementwise.operation.times.times
@@ -11,7 +11,7 @@ import com.wsr.knist.network.GraphId
 import kotlinx.serialization.Serializable
 
 context(scope: IOScope)
-fun List<GlobalAverageD3ToD2Bias>.create(input: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D3>? {
+fun List<AverageD3ToD2Bias>.create(input: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D3>? {
     val iterator = iterator()
     if (!iterator.hasNext()) return null
     var acc = with(iterator.next()) { scope.create(input, env) }
@@ -21,11 +21,11 @@ fun List<GlobalAverageD3ToD2Bias>.create(input: Batch<IOType.D3>, env: GraphEnv)
     return acc
 }
 
-interface GlobalAverageD3ToD2Bias {
+interface AverageD3ToD2Bias {
     fun IOScope.create(input: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D3>
 
     @Serializable
-    data class Mask(val nodeId: GraphId, val value: Float) : GlobalAverageD3ToD2Bias {
+    data class Mask(val nodeId: GraphId, val value: Float) : AverageD3ToD2Bias {
         override fun IOScope.create(input: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D3> {
             val target: Batch<IOType.D3> = env[nodeId]
             return target.eq(value).eq(0f)
@@ -33,13 +33,13 @@ interface GlobalAverageD3ToD2Bias {
     }
 }
 
-data class GlobalAverageD3ToD2BiasBuilder(val inputI: Int, val inputJ: Int, val inputK: Int, val nodes: List<Graph.Node> = emptyList(), val biases: List<GlobalAverageD3ToD2Bias> = emptyList()) {
-    fun mask(node: GraphBuilder.Node.D3, value: Float): GlobalAverageD3ToD2BiasBuilder {
+data class AverageD3ToD2BiasBuilder(val inputI: Int, val inputJ: Int, val inputK: Int, val nodes: List<Graph.Node> = emptyList(), val biases: List<AverageD3ToD2Bias> = emptyList()) {
+    fun mask(node: GraphBuilder.Node.D3, value: Float): AverageD3ToD2BiasBuilder {
         require(inputI == node.inputI && inputJ == node.inputJ && inputK == node.inputK)
         val observer = Graph.Node.Observe(from = node.from)
         return copy(
             nodes = (nodes + node.nodes + observer).distinctBy { it.id },
-            biases = biases + GlobalAverageD3ToD2Bias.Mask(nodeId = observer.id, value = value),
+            biases = biases + AverageD3ToD2Bias.Mask(nodeId = observer.id, value = value),
         )
     }
 }

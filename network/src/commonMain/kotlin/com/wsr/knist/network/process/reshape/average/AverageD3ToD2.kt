@@ -1,7 +1,6 @@
-package com.wsr.knist.network.process.reshape.gad
+package com.wsr.knist.network.process.reshape.average
 
 import com.wsr.knist.batch.Batch
-import com.wsr.knist.batch.unwrap
 import com.wsr.knist.core.IOScope
 import com.wsr.knist.core.IOType
 import com.wsr.knist.network.Graph
@@ -13,17 +12,19 @@ import kotlinx.serialization.Polymorphic
 import kotlinx.serialization.Serializable
 
 @Serializable
-internal class GlobalAverageD2ToD1(
+internal class AverageD3ToD2(
     override val inputI: Int,
     override val inputJ: Int,
+    override val inputK: Int,
     private val axis: Int,
-    private val biases: List<@Polymorphic GlobalAverageD2ToD1Bias>,
+    private val biases: List<@Polymorphic AverageD3ToD2Bias>,
     override val id: String = Uuid.random().toString(),
-) : Reshape.D2ToD1() {
+) : Reshape.D3ToD2() {
     override val outputI: Int = if (axis == 0) inputJ else inputI
+    override val outputJ: Int = if (axis == 2) inputJ else inputK
 
     init {
-        require(axis == 0 || axis == 1) {
+        require(axis in 0..2) {
             """
             invalid parameter.
             axis: $axis
@@ -31,7 +32,7 @@ internal class GlobalAverageD2ToD1(
         }
     }
 
-    override fun IOScope.expect(input: Batch<IOType.D2>, env: GraphEnv): Batch<IOType.D1> {
+    override fun IOScope.expect(input: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D2> {
         val mask = biases.create(input, env)
         return if (mask != null) {
             val count = mask.sum(axis = axis).let { it.where(it eq 0f, onTrue = 1f, onFalse = it) }
@@ -41,34 +42,31 @@ internal class GlobalAverageD2ToD1(
         }
     }
 
-    override fun IOScope.train(input: Batch<IOType.D2>, env: GraphEnv, calcDelta: IOScope.(Batch<IOType.D1>) -> Batch<IOType.D1>): Batch<IOType.D2> {
+    override fun IOScope.train(input: Batch<IOType.D3>, env: GraphEnv, calcDelta: IOScope.(Batch<IOType.D2>) -> Batch<IOType.D2>): Batch<IOType.D3> {
         val mask = biases.create(input, env)
         return if (mask != null) {
             val count = mask.sum(axis = axis).let { it.where(it eq 0f, onTrue = 1f, onFalse = it) }
             val output = (input * mask).sum(axis = axis) / count
             val delta = calcDelta(output)
-            (delta / count).broadcastToD2(axis = axis, size = inputShape[axis]) * mask
+            (delta / count).broadcastToD3(axis = axis, size = inputShape[axis]) * mask
         } else {
             val output = input.average(axis = axis)
             val delta = calcDelta(output)
-            (delta / inputShape[axis].toFloat()).broadcastToD2(axis = axis, size = inputShape[axis])
+            (delta / inputShape[axis].toFloat()).broadcastToD3(axis = axis, size = inputShape[axis])
         }
     }
 }
 
-fun GraphBuilder.Node.D2.globalAverageToD1(
-    axis: Int,
-    biases: GlobalAverageD2ToD1BiasBuilder.() -> GlobalAverageD2ToD1BiasBuilder = { this },
-    id: String = Uuid.random().toString(),
-): GraphBuilder.Node.D1 {
-    val biasBuilder = GlobalAverageD2ToD1BiasBuilder(inputI = inputI, inputJ = inputJ).biases()
-    val reshape = GlobalAverageD2ToD1(inputI = inputI, inputJ = inputJ, axis = axis, biases = biasBuilder.biases, id = id)
+fun GraphBuilder.Node.D3.average(axis: Int, biases: AverageD3ToD2BiasBuilder.() -> AverageD3ToD2BiasBuilder = { this }, id: String = Uuid.random().toString()): GraphBuilder.Node.D2 {
+    val biasBuilder = AverageD3ToD2BiasBuilder(inputI = inputI, inputJ = inputJ, inputK = inputK).biases()
+    val reshape = AverageD3ToD2(inputI, inputJ, inputK, axis, biasBuilder.biases, id)
     val node = Graph.Node.Attach(from = from, process = reshape)
-    return GraphBuilder.Node.D1(
+    return GraphBuilder.Node.D2(
         from = node.id,
         nodes = (nodes + biasBuilder.nodes + node).distinctBy { it.id },
         optimizer = optimizer,
         initializer = initializer,
         inputI = reshape.outputI,
+        inputJ = reshape.outputJ,
     )
 }
