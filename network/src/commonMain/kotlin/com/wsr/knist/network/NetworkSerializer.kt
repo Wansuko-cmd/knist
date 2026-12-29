@@ -151,6 +151,9 @@ import com.wsr.knist.network.process.reshape.average.AverageD3ToD2
 import com.wsr.knist.network.process.reshape.broadcast.BroadcastD1ToD2
 import com.wsr.knist.network.process.reshape.broadcast.BroadcastD1ToD3
 import com.wsr.knist.network.process.reshape.broadcast.BroadcastD2ToD3
+import com.wsr.knist.network.process.reshape.max.MaxD2ToD1
+import com.wsr.knist.network.process.reshape.max.MaxD3ToD1
+import com.wsr.knist.network.process.reshape.max.MaxD3ToD2
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD1ToD2
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD1ToD3
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD2ToD1
@@ -387,6 +390,11 @@ private val buildInSerializersModule = SerializersModule {
         subclass(AverageD2ToD1::class)
         subclass(AverageD3ToD1::class)
         subclass(AverageD3ToD2::class)
+
+        // Max
+        subclass(MaxD2ToD1::class)
+        subclass(MaxD3ToD1::class)
+        subclass(MaxD3ToD2::class)
 
         // Broadcast
         subclass(BroadcastD1ToD2::class)
