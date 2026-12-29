@@ -1,6 +1,6 @@
 @file:Suppress("NonAsciiCharacters", "UNCHECKED_CAST")
 
-package com.wsr.knist.network.process.reshape.gad
+package com.wsr.knist.network.process.reshape.average
 
 import com.wsr.knist.batch.Batch
 import com.wsr.knist.core.IOType
@@ -15,9 +15,15 @@ import com.wsr.knist.network.networkScopeTestRule
 import kotlin.test.Test
 import kotlin.test.assertFails
 
-class GlobalAverageD3ToD1Test {
-    internal fun target(axis1: Int, axis2: Int, biases: List<GlobalAverageD3ToD1Bias> = emptyList()) =
-        GlobalAverageD3ToD1(inputI = 2, inputJ = 2, inputK = 2, axis1 = axis1, axis2 = axis2, biases = biases)
+class AverageD3ToD1Test {
+    internal fun target(axis1: Int, axis2: Int, biases: List<AverageD3ToD1Bias> = emptyList()) = AverageD3ToD1(
+        inputI = 2,
+        inputJ = 2,
+        inputK = 2,
+        axis1 = axis1,
+        axis2 = axis2,
+        biases = biases,
+    )
     val input
         get() = Batch.of(
             IOType.d3(
@@ -132,7 +138,7 @@ class GlobalAverageD3ToD1Test {
         it[nodeId] = Batch.of(first, second)
     }
 
-    private fun maskTarget(nodeId: GraphId) = target(axis1 = 0, axis2 = 1, biases = listOf(GlobalAverageD3ToD1Bias.Mask(nodeId = nodeId, value = 0f)))
+    private fun maskTarget(nodeId: GraphId) = target(axis1 = 0, axis2 = 1, biases = listOf(AverageD3ToD1Bias.Mask(nodeId = nodeId, value = 0f)))
 
     @Test
     fun `expect mask=有効な要素だけで平均する`() = networkScopeTestRule {

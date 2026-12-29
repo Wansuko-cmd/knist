@@ -1,6 +1,6 @@
 @file:Suppress("NonAsciiCharacters")
 
-package com.wsr.knist.network.process.reshape.gad
+package com.wsr.knist.network.process.reshape.average
 
 import com.wsr.knist.batch.Batch
 import com.wsr.knist.core.IOType
@@ -20,14 +20,14 @@ import com.wsr.knist.network.process.reshape.token.tokenEmbedding
 import kotlin.test.Test
 import kotlinx.coroutines.test.runTest
 
-class GlobalAverageMaskNodeTest {
+class AverageMaskNodeTest {
     private fun network(maskValue: Float) = Network.create(
         port = port(RawD1(4)),
         optimizer = Sgd(scheduler = Scheduler.Fix(rate = 0.01f)),
         initializer = Fixed(0.5f),
     ) { input ->
         input.tokenEmbedding(vocabSize = 3, tokenSize = 4)
-            .globalAverageToD1(axis = 0, biases = { mask(input.broadcastToD2(axis = 1, size = 4), maskValue) })
+            .average(axis = 0, biases = { mask(input.broadcastToD2(axis = 1, size = 4), maskValue) })
             .meanSquare()
     }
 
