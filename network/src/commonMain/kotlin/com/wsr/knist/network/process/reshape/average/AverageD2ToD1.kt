@@ -7,6 +7,8 @@ import com.wsr.knist.network.Graph
 import com.wsr.knist.network.GraphBuilder
 import com.wsr.knist.network.GraphEnv
 import com.wsr.knist.network.process.Reshape
+import com.wsr.knist.network.process.reshape.ReshapeBias
+import com.wsr.knist.network.process.reshape.create
 import kotlin.uuid.Uuid
 import kotlinx.serialization.Polymorphic
 import kotlinx.serialization.Serializable
@@ -16,7 +18,7 @@ internal class AverageD2ToD1(
     override val inputI: Int,
     override val inputJ: Int,
     private val axis: Int,
-    private val biases: List<@Polymorphic AverageD2ToD1Bias>,
+    private val biases: List<@Polymorphic ReshapeBias.D2>,
     override val id: String = Uuid.random().toString(),
 ) : Reshape.D2ToD1() {
     override val outputI: Int = if (axis == 0) inputJ else inputI
@@ -55,8 +57,8 @@ internal class AverageD2ToD1(
     }
 }
 
-fun GraphBuilder.Node.D2.average(axis: Int, biases: AverageD2ToD1BiasBuilder.() -> AverageD2ToD1BiasBuilder = { this }, id: String = Uuid.random().toString()): GraphBuilder.Node.D1 {
-    val biasBuilder = AverageD2ToD1BiasBuilder(inputI = inputI, inputJ = inputJ).biases()
+fun GraphBuilder.Node.D2.average(axis: Int, biases: ReshapeBias.D2.Builder.() -> ReshapeBias.D2.Builder = { this }, id: String = Uuid.random().toString()): GraphBuilder.Node.D1 {
+    val biasBuilder = ReshapeBias.D2.Builder(inputI = inputI, inputJ = inputJ).biases()
     val reshape = AverageD2ToD1(inputI = inputI, inputJ = inputJ, axis = axis, biases = biasBuilder.biases, id = id)
     val node = Graph.Node.Attach(from = from, process = reshape)
     return GraphBuilder.Node.D1(

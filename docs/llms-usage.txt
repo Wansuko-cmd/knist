@@ -449,6 +449,12 @@ D2/D3 の `layerNorm` / `rmsNorm` / `minMaxNorm` / `batchNorm` は、`axis` で�
 | `average(axis, biases?)` | `com.wsr.knist.network.process.reshape.average.average` | D2(i, j) | axis=0: D1(j) / axis=1: D1(i) | `biases = { this }`（マスクなし） |
 | `average(axis1, axis2, biases?)` | `com.wsr.knist.network.process.reshape.average.average` | D3(i, j, k) | (0,1): D1(k) / (0,2): D1(j) / (1,2): D1(i) | `biases = { this }`（マスクなし） |
 | `average(axis, biases?)` | `com.wsr.knist.network.process.reshape.average.average` | D3(i, j, k) | axis=0: D2(j, k) / axis=1: D2(i, k) / axis=2: D2(i, j) | `biases = { this }`（マスクなし） |
+| `max(axis, biases?)` | `com.wsr.knist.network.process.reshape.max.max` | D2(i, j) | axis=0: D1(j) / axis=1: D1(i) | `biases = { this }`（マスクなし） |
+| `max(axis1, axis2, biases?)` | `com.wsr.knist.network.process.reshape.max.max` | D3(i, j, k) | (0,1): D1(k) / (0,2): D1(j) / (1,2): D1(i) | `biases = { this }`（マスクなし） |
+| `max(axis, biases?)` | `com.wsr.knist.network.process.reshape.max.max` | D3(i, j, k) | axis=0: D2(j, k) / axis=1: D2(i, k) / axis=2: D2(i, j) | `biases = { this }`（マスクなし） |
+| `sum(axis, biases?)` | `com.wsr.knist.network.process.reshape.sum.sum` | D2(i, j) | axis=0: D1(j) / axis=1: D1(i) | `biases = { this }`（マスクなし） |
+| `sum(axis1, axis2, biases?)` | `com.wsr.knist.network.process.reshape.sum.sum` | D3(i, j, k) | (0,1): D1(k) / (0,2): D1(j) / (1,2): D1(i) | `biases = { this }`（マスクなし） |
+| `sum(axis, biases?)` | `com.wsr.knist.network.process.reshape.sum.sum` | D3(i, j, k) | axis=0: D2(j, k) / axis=1: D2(i, k) / axis=2: D2(i, j) | `biases = { this }`（マスクなし） |
 | `broadcastToD2(axis, size)` | `com.wsr.knist.network.process.reshape.broadcast.broadcastToD2` | D1(n) | axis=0: D2(size, n) / axis=1: D2(n, size) | — |
 | `broadcastToD3(axis, size)` | `com.wsr.knist.network.process.reshape.broadcast.broadcastToD3` | D2(i, j) | axis=0: D3(size, i, j) / axis=1: D3(i, size, j) / axis=2: D3(i, j, size) | — |
 | `broadcastToD3(axis1, size1, axis2, size2)` | `com.wsr.knist.network.process.reshape.broadcast.broadcastToD3` | D1(n) | 追加する2軸（axis1 < axis2）にそれぞれ size1, size2、残る軸に n。例: axis1=0, axis2=2 なら D3(size1, n, size2) | — |
@@ -461,13 +467,13 @@ reshapeToD3 (D1→D3) の制約: `i * j * k == inputI`
 reshapeToD3 (D2→D3) の制約: `i * j * k == inputI * inputJ`
 broadcast 系の制約: `size > 0`、`broadcastToD3(axis1, size1, axis2, size2)` は `axis1 < axis2`
 
-average の `biases` ラムダで、平均から除外する要素を指定できる。
+average / max / sum の `biases` ラムダで、集約から除外する要素を指定できる。
 
 | メソッド | 説明 |
 |---------|------|
-| `mask(node: GraphBuilder.Node.D2, value: Float)` | D2 入力用。`node` の値が `value` の位置を平均から除外する（D3 入力は `GraphBuilder.Node.D3`） |
+| `mask(node: GraphBuilder.Node.D2, value: Float)` | D2 入力用。`node` の値が `value` の位置を集約から除外する（D3 入力は `GraphBuilder.Node.D3`） |
 
-`node` は入力と同じ形のノードを渡す（違う場合はモデル構築時に例外）。有効な要素だけで平均し、有効な要素が1つもない場合は 0 を返す。D1 のトークン列は `broadcastToD2` / `broadcastToD3` で入力と同じ形に広げて渡す。
+`node` は入力と同じ形のノードを渡す（違う場合はモデル構築時に例外）。有効な要素だけで平均（max は最大値、sum は合計）を計算し、有効な要素が1つもない場合は 0 を返す。D1 のトークン列は `broadcastToD2` / `broadcastToD3` で入力と同じ形に広げて渡す。
 
 ```kotlin
 // PAD(0) を除いて系列方向に平均する（input はトークン列 D1(seqLen)）
@@ -771,7 +777,7 @@ val newNetwork: Network.Src1.Sink1<I, O> = network.replace<AffineD2>(
 - `block` が何も層を追加しない場合（元の `GraphBuilder.Node.Dx` をそのまま返す場合）、その層は削除されるだけになる。削除できるのは入力形状と出力形状が一致している層（活性化関数・`bias` 等）のみで、一致しない層（`affine` 等）を削除しようとすると例外になる
 - `T`（マッチさせる層の型）は `Compute.D1` / `Compute.D2` / `Compute.D3`、または `Reshape.D1ToD2` / `D1ToD3` / `D2ToD1` / `D2ToD3` / `D3ToD1` / `D3ToD2` のいずれかのサブタイプである必要がある。`T` の次元遷移によってどのオーバーロードが選ばれるかが決まる
 
-Reshape 系の層（`tokenEmbedding` / `reshapeToDx` / `average` 等）を対象にする場合、`block` は元の層と同じ次元遷移で終わる必要がある（例: `Reshape.D1ToD2` なら this は `GraphBuilder.Node.D1`、戻り値は `GraphBuilder.Node.D2`）。戻り値の型で強制されるため、Reshape 系では `block` を空にする（層を削除するだけにする）ことはできない。
+Reshape 系の層（`tokenEmbedding` / `reshapeToDx` / `average` / `max` / `sum` 等）を対象にする場合、`block` は元の層と同じ次元遷移で終わる必要がある（例: `Reshape.D1ToD2` なら this は `GraphBuilder.Node.D1`、戻り値は `GraphBuilder.Node.D2`）。戻り値の型で強制されるため、Reshape 系では `block` を空にする（層を削除するだけにする）ことはできない。
 
 ```kotlin
 // 学習済みモデルの tokenEmbedding を語彙サイズだけ変えて差し替える（語彙の転移）

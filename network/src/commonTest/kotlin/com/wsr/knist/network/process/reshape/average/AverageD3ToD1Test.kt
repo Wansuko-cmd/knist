@@ -12,11 +12,12 @@ import com.wsr.knist.network.GraphEnv
 import com.wsr.knist.network.GraphId
 import com.wsr.knist.network.assertContentEquals
 import com.wsr.knist.network.networkScopeTestRule
+import com.wsr.knist.network.process.reshape.ReshapeBias
 import kotlin.test.Test
 import kotlin.test.assertFails
 
 class AverageD3ToD1Test {
-    internal fun target(axis1: Int, axis2: Int, biases: List<AverageD3ToD1Bias> = emptyList()) = AverageD3ToD1(
+    internal fun target(axis1: Int, axis2: Int, biases: List<ReshapeBias.D3> = emptyList()) = AverageD3ToD1(
         inputI = 2,
         inputJ = 2,
         inputK = 2,
@@ -138,7 +139,7 @@ class AverageD3ToD1Test {
         it[nodeId] = Batch.of(first, second)
     }
 
-    private fun maskTarget(nodeId: GraphId) = target(axis1 = 0, axis2 = 1, biases = listOf(AverageD3ToD1Bias.Mask(nodeId = nodeId, value = 0f)))
+    private fun maskTarget(nodeId: GraphId) = target(axis1 = 0, axis2 = 1, biases = listOf(ReshapeBias.D3.Mask(nodeId = nodeId, value = 0f)))
 
     @Test
     fun `expect mask=有効な要素だけで平均する`() = networkScopeTestRule {

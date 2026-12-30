@@ -144,21 +144,25 @@ import com.wsr.knist.network.process.compute.scale.d2.ScaleAxisD2
 import com.wsr.knist.network.process.compute.scale.d2.ScaleD2
 import com.wsr.knist.network.process.compute.scale.d3.ScaleAxisD3
 import com.wsr.knist.network.process.compute.scale.d3.ScaleD3
+import com.wsr.knist.network.process.reshape.ReshapeBias
 import com.wsr.knist.network.process.reshape.average.AverageD2ToD1
-import com.wsr.knist.network.process.reshape.average.AverageD2ToD1Bias
 import com.wsr.knist.network.process.reshape.average.AverageD3ToD1
-import com.wsr.knist.network.process.reshape.average.AverageD3ToD1Bias
 import com.wsr.knist.network.process.reshape.average.AverageD3ToD2
-import com.wsr.knist.network.process.reshape.average.AverageD3ToD2Bias
 import com.wsr.knist.network.process.reshape.broadcast.BroadcastD1ToD2
 import com.wsr.knist.network.process.reshape.broadcast.BroadcastD1ToD3
 import com.wsr.knist.network.process.reshape.broadcast.BroadcastD2ToD3
+import com.wsr.knist.network.process.reshape.max.MaxD2ToD1
+import com.wsr.knist.network.process.reshape.max.MaxD3ToD1
+import com.wsr.knist.network.process.reshape.max.MaxD3ToD2
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD1ToD2
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD1ToD3
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD2ToD1
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD2ToD3
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD3ToD1
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD3ToD2
+import com.wsr.knist.network.process.reshape.sum.SumD2ToD1
+import com.wsr.knist.network.process.reshape.sum.SumD3ToD1
+import com.wsr.knist.network.process.reshape.sum.SumD3ToD2
 import com.wsr.knist.network.process.reshape.token.TokenEmbeddingD1ToD2
 import kotlin.jvm.JvmName
 import kotlin.reflect.KClass
@@ -390,6 +394,16 @@ private val buildInSerializersModule = SerializersModule {
         subclass(AverageD3ToD1::class)
         subclass(AverageD3ToD2::class)
 
+        // Max
+        subclass(MaxD2ToD1::class)
+        subclass(MaxD3ToD1::class)
+        subclass(MaxD3ToD2::class)
+
+        // Sum
+        subclass(SumD2ToD1::class)
+        subclass(SumD3ToD1::class)
+        subclass(SumD3ToD2::class)
+
         // Broadcast
         subclass(BroadcastD1ToD2::class)
         subclass(BroadcastD1ToD3::class)
@@ -521,16 +535,12 @@ private val buildInSerializersModule = SerializersModule {
         subclass(AttentionD2Bias.ALiBi::class)
     }
 
-    polymorphic(AverageD2ToD1Bias::class) {
-        subclass(AverageD2ToD1Bias.Mask::class)
+    polymorphic(ReshapeBias.D2::class) {
+        subclass(ReshapeBias.D2.Mask::class)
     }
 
-    polymorphic(AverageD3ToD1Bias::class) {
-        subclass(AverageD3ToD1Bias.Mask::class)
-    }
-
-    polymorphic(AverageD3ToD2Bias::class) {
-        subclass(AverageD3ToD2Bias.Mask::class)
+    polymorphic(ReshapeBias.D3::class) {
+        subclass(ReshapeBias.D3.Mask::class)
     }
 
     polymorphic(Graph.Node::class) {
