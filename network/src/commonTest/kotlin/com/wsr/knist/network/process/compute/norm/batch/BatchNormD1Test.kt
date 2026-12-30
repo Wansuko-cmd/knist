@@ -8,7 +8,7 @@ import com.wsr.knist.core.d1
 import com.wsr.knist.network.GraphEnv
 import com.wsr.knist.network.assertContentEquals
 import com.wsr.knist.network.networkScopeTestRule
-import com.wsr.knist.network.process.compute.norm.batch.d1.BatchNormD1
+import com.wsr.knist.network.process.compute.norm.batch.BatchNormD1
 import kotlin.test.Test
 
 class BatchNormD1Test {

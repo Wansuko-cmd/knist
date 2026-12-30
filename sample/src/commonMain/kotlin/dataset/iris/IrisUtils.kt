@@ -15,10 +15,10 @@ import com.wsr.knist.network.optimizer.Scheduler
 import com.wsr.knist.network.optimizer.adam.AdamW
 import com.wsr.knist.network.output.softmax.softmaxWithLoss
 import com.wsr.knist.network.port
+import com.wsr.knist.network.process.compute.activation.relu.reLU
 import com.wsr.knist.network.process.compute.affine.affine
-import com.wsr.knist.network.process.compute.bias.d1.bias
-import com.wsr.knist.network.process.compute.function.relu.reLU
-import com.wsr.knist.network.process.compute.norm.batch.d1.batchNorm
+import com.wsr.knist.network.process.compute.bias.bias
+import com.wsr.knist.network.process.compute.norm.batch.batchNorm
 import kotlin.random.Random
 import kotlinx.coroutines.runBlocking
 

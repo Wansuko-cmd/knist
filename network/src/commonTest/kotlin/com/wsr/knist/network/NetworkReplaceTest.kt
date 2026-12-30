@@ -20,10 +20,10 @@ import com.wsr.knist.network.output.mean.meanSquare
 import com.wsr.knist.network.process.compute.affine.AffineD1
 import com.wsr.knist.network.process.compute.affine.AffineD2
 import com.wsr.knist.network.process.compute.affine.affine
-import com.wsr.knist.network.process.compute.bias.d1.BiasD1
-import com.wsr.knist.network.process.compute.bias.d1.bias
-import com.wsr.knist.network.process.compute.scale.d3.ScaleD3
-import com.wsr.knist.network.process.compute.scale.d3.scale
+import com.wsr.knist.network.process.compute.bias.BiasD1
+import com.wsr.knist.network.process.compute.bias.bias
+import com.wsr.knist.network.process.compute.scale.ScaleD3
+import com.wsr.knist.network.process.compute.scale.scale
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD1ToD2
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD1ToD3
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD2ToD1

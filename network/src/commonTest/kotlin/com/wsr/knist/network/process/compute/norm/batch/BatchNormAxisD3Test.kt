@@ -10,7 +10,7 @@ import com.wsr.knist.core.get
 import com.wsr.knist.core.unwrap
 import com.wsr.knist.network.GraphEnv
 import com.wsr.knist.network.networkScopeTestRule
-import com.wsr.knist.network.process.compute.norm.batch.d3.BatchNormAxisD3
+import com.wsr.knist.network.process.compute.norm.batch.BatchNormAxisD3
 import kotlin.math.sqrt
 import kotlin.test.Test
 import kotlin.test.assertEquals

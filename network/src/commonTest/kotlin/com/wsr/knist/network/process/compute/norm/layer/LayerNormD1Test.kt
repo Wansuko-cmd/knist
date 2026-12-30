@@ -8,7 +8,7 @@ import com.wsr.knist.core.d1
 import com.wsr.knist.network.GraphEnv
 import com.wsr.knist.network.assertContentEquals
 import com.wsr.knist.network.networkScopeTestRule
-import com.wsr.knist.network.process.compute.norm.layer.d1.LayerNormD1
+import com.wsr.knist.network.process.compute.norm.layer.LayerNormD1
 import kotlin.test.Test
 
 class LayerNormD1Test {

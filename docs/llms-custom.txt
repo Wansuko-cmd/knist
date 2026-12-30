@@ -4,14 +4,14 @@
 
 knist の拡張ポイントは6つある。カスタム実装はいずれも `@Serializable` を付けること。`toJson()` / `toCbor()` だけでなく `clone()` / `replace()` 系も CBOR シリアライズを経由するため、付けないとそれらがすべて使えない。
 
-カスタム実装は `NetworkSerializer.register()` に登録することで保存・読み込みに対応する。登録先は引数の型から自動で解決される（`Compute` は `Process` として、`Optimizer.D1` 〜 `D4` はそれぞれの次元として登録される）。対応しているのは `Process`（= `Compute`）・`Join`・`Output`・`Optimizer`・`Optimizer.D1` 〜 `D4`・`WeightInitializer`・`AttentionBiasD2`・`Converter`。
+カスタム実装は `NetworkSerializer.register()` に登録することで保存・読み込みに対応する。登録先は引数の型から自動で解決される（`Compute` は `Process` として、`Optimizer.D1` 〜 `D4` はそれぞれの次元として登録される）。対応しているのは `Process`（= `Compute`）・`Join`・`Output`・`Optimizer`・`Optimizer.D1` 〜 `D4`・`WeightInitializer`・`AttentionD2Bias`・`Converter`。
 
 - `Compute`（`Process` の実装） — 中間層（順伝播・逆伝播）
 - `Join` — 複数ノードの合流層（組み込みの `add` / `mul` / `max` / `concat` と同枠）
 - `Output` — 出力層（損失計算）
 - `Optimizer` — 重み更新アルゴリズム
 - `WeightInitializer` — 重み初期化
-- `AttentionBiasD2` — アテンションバイアス（Causal・Padding・ALiBi 等）
+- `AttentionD2Bias` — アテンションバイアス（Causal・Mask・ALiBi 等）
 
 ---
 
@@ -247,7 +247,7 @@ fun GraphBuilder.Node.D1.weightedLayer(id: String = Uuid.random().toString()) = 
 
 `GraphEnv` — グラフ上の**任意のノードの現在値**を `GraphId` で引ける実行時マップ（`env[id]: Batch<T>`）。現在の層への入力ではない点に注意（層への入力は `expect` / `train` の `input` 引数で渡される）。すべての層に同一の `GraphEnv` インスタンスが渡されるため、他ノードの値に依存した処理（Attention の padding mask が特定ノードの出力を参照する等）で利用できる。
 
-任意のノードを直接参照したい場合（`AttentionBiasD2.mask` 等）は、`Graph.Node.Observe` で対象ノードを観測対象として登録し、その `id` を通じて `env[id]` で読み出す（`AttentionBiasD2Builder.mask(node, value)` の実装を参照）。ネットワークの最初の入力に限らず、`create()` ブロック内で組み立てた任意の中間ノードも参照できる。
+任意のノードを直接参照したい場合（`AttentionD2Bias.mask` 等）は、`Graph.Node.Observe` で対象ノードを観測対象として登録し、その `id` を通じて `env[id]` で読み出す（`AttentionD2BiasBuilder.mask(node, value)` の実装を参照）。ネットワークの最初の入力に限らず、`create()` ブロック内で組み立てた任意の中間ノードも参照できる。
 
 ---
 
@@ -431,13 +431,13 @@ NetworkSerializer.apply { register(MyInitializer::class) }
 
 ---
 
-## AttentionBiasD2（カスタムアテンションバイアス）
+## AttentionD2Bias（カスタムアテンションバイアス）
 
 `attention()` 関数の `biases` ラムダで使われる interface。`forward` だけ実装すれば動作する（`backward` は加算バイアスの場合 delta 素通りがデフォルト）。
 
 ```kotlin
 @Serializable
-data class MyBias(...) : AttentionBiasD2 {
+data class MyBias(...) : AttentionD2Bias {
     override fun IOScope.forward(scaled: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D3> {
         // scaled: (numOfHeads, seqLen, seqLen) のスケール済みアテンションスコア
         // バイアスを加算して返す
@@ -453,7 +453,7 @@ data class MyBias(...) : AttentionBiasD2 {
 
 import:
 ```kotlin
-import com.wsr.knist.network.process.compute.attention.bias.AttentionBiasD2
+import com.wsr.knist.network.process.compute.attention.AttentionD2Bias
 import com.wsr.knist.network.GraphEnv
 ```
 
@@ -464,11 +464,11 @@ import com.wsr.knist.network.GraphEnv
 NetworkSerializer.apply { register(MyBias::class) }
 ```
 
-### AttentionBiasD2Builder への追加
+### AttentionD2BiasBuilder への追加
 
-`attention(biases = { myBias() })` のように DSL から使いたい場合は、`AttentionBiasD2Builder` を拡張関数で拡張する:
+`attention(biases = { myBias() })` のように DSL から使いたい場合は、`AttentionD2BiasBuilder` を拡張関数で拡張する:
 ```kotlin
-fun AttentionBiasD2Builder.myBias() = copy(biases = biases + MyBias(...))
+fun AttentionD2BiasBuilder.myBias() = copy(biases = biases + MyBias(...))
 ```
 
 ---

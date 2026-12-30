@@ -10,7 +10,7 @@ import com.wsr.knist.core.get
 import com.wsr.knist.network.GraphEnv
 import com.wsr.knist.network.assertContentEquals
 import com.wsr.knist.network.networkScopeTestRule
-import com.wsr.knist.network.process.compute.norm.rms.d2.RmsNormAxisD2
+import com.wsr.knist.network.process.compute.norm.rms.RmsNormAxisD2
 import kotlin.test.Test
 
 class RmsNormAxisD2Test {

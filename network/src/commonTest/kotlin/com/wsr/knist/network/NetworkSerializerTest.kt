@@ -12,8 +12,8 @@ import com.wsr.knist.network.initializer.Fixed
 import com.wsr.knist.network.optimizer.Scheduler
 import com.wsr.knist.network.optimizer.sgd.Sgd
 import com.wsr.knist.network.output.mean.meanSquare
+import com.wsr.knist.network.process.compute.activation.relu.reLU
 import com.wsr.knist.network.process.compute.affine.affine
-import com.wsr.knist.network.process.compute.function.relu.reLU
 import com.wsr.knist.network.process.compute.padding.padding
 import kotlin.test.Test
 import kotlin.test.assertTrue
