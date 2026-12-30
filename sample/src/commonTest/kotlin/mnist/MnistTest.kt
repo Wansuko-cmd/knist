@@ -6,23 +6,23 @@ import com.wsr.knist.network.Network
 import com.wsr.knist.network.NetworkSerializer
 import com.wsr.knist.network.create
 import com.wsr.knist.network.initializer.He
+import com.wsr.knist.network.join.skip.skip
 import com.wsr.knist.network.optimizer.Scheduler
 import com.wsr.knist.network.optimizer.adam.AdamW
 import com.wsr.knist.network.output.softmax.softmaxWithLoss
 import com.wsr.knist.network.port
+import com.wsr.knist.network.process.compute.activation.relu.reLU
+import com.wsr.knist.network.process.compute.activation.swish.swish
 import com.wsr.knist.network.process.compute.affine.affine
 import com.wsr.knist.network.process.compute.attention.attention
-import com.wsr.knist.network.process.compute.bias.d1.bias
-import com.wsr.knist.network.process.compute.bias.d2.bias as biasD2
-import com.wsr.knist.network.process.compute.bias.d3.bias as biasD3
+import com.wsr.knist.network.process.compute.bias.bias
+import com.wsr.knist.network.process.compute.bias.bias as biasD2
+import com.wsr.knist.network.process.compute.bias.bias as biasD3
 import com.wsr.knist.network.process.compute.conv.convD2
 import com.wsr.knist.network.process.compute.dropout.dropout
-import com.wsr.knist.network.process.compute.function.relu.reLU
-import com.wsr.knist.network.process.compute.function.relu.swish
-import com.wsr.knist.network.process.compute.norm.layer.d1.layerNorm
-import com.wsr.knist.network.process.compute.norm.rms.d2.rmsNorm
+import com.wsr.knist.network.process.compute.norm.layer.layerNorm
+import com.wsr.knist.network.process.compute.norm.rms.rmsNorm
 import com.wsr.knist.network.process.compute.pool.maxPool
-import com.wsr.knist.network.process.compute.skip.skip
 import com.wsr.knist.network.process.reshape.reshape.reshapeToD1
 import com.wsr.knist.network.process.reshape.reshape.reshapeToD2
 import com.wsr.knist.network.process.reshape.reshape.reshapeToD3

@@ -14,7 +14,7 @@ import com.wsr.knist.network.optimizer.Scheduler
 import com.wsr.knist.network.optimizer.sgd.Sgd
 import com.wsr.knist.network.output.mean.meanSquare
 import com.wsr.knist.network.port
-import com.wsr.knist.network.process.compute.function.linear.linear
+import com.wsr.knist.network.process.compute.activation.linear.linear
 import com.wsr.knist.network.process.reshape.token.tokenEmbedding
 import kotlin.test.Test
 import kotlin.test.assertEquals

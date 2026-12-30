@@ -303,19 +303,19 @@ maxPool の出力サイズ: `out = (j + 2*padding - size) / stride + 1`。`strid
 |------|--------|------|------|
 | `affine(neuron)` | `com.wsr.knist.network.process.compute.affine.affine` | D1(n) | D1(neuron) |
 | `affine(neuron)` | `com.wsr.knist.network.process.compute.affine.affine` | D2(i, j) | D2(i, neuron) |
-| `bias()` | `com.wsr.knist.network.process.compute.bias.d1.bias` | D1(n) | D1(n) |
-| `bias(axis?)` | `com.wsr.knist.network.process.compute.bias.d2.bias` | D2(i, j) | D2(i, j) |
-| `bias(axis?)` | `com.wsr.knist.network.process.compute.bias.d3.bias` | D3(i, j, k) | D3(i, j, k) |
-| `scale()` | `com.wsr.knist.network.process.compute.scale.d1.scale` | D1(n) | D1(n) |
-| `scale(axis?)` | `com.wsr.knist.network.process.compute.scale.d2.scale` | D2(i, j) | D2(i, j) |
-| `scale(axis?)` | `com.wsr.knist.network.process.compute.scale.d3.scale` | D3(i, j, k) | D3(i, j, k) |
+| `bias()` | `com.wsr.knist.network.process.compute.bias.bias` | D1(n) | D1(n) |
+| `bias(axis?)` | `com.wsr.knist.network.process.compute.bias.bias` | D2(i, j) | D2(i, j) |
+| `bias(axis?)` | `com.wsr.knist.network.process.compute.bias.bias` | D3(i, j, k) | D3(i, j, k) |
+| `scale()` | `com.wsr.knist.network.process.compute.scale.scale` | D1(n) | D1(n) |
+| `scale(axis?)` | `com.wsr.knist.network.process.compute.scale.scale` | D2(i, j) | D2(i, j) |
+| `scale(axis?)` | `com.wsr.knist.network.process.compute.scale.scale` | D3(i, j, k) | D3(i, j, k) |
 
 D2/D3 の `bias` / `scale` の `axis`: null=全体, 0=i方向, 1=j方向（D3はさらに 2=k方向）
 
 D1とD2で同名関数を両方 import する場合、Kotlin はレシーバー型で自動解決する:
 ```kotlin
-import com.wsr.knist.network.process.compute.bias.d1.bias
-import com.wsr.knist.network.process.compute.bias.d2.bias  // 同名でも競合しない
+import com.wsr.knist.network.process.compute.bias.bias
+import com.wsr.knist.network.process.compute.bias.bias  // 同名でも競合しない
 ```
 
 ### Attention
@@ -328,7 +328,7 @@ import com.wsr.knist.network.process.compute.bias.d2.bias  // 同名でも競合
 制約: j は numOfHeads で割り切れるようにすること。割り切れなくてもエラーにはならないが、デフォルトの `dim` が切り捨てられ、内部次元（numOfHeads × dim）が j より小さいモデルが黙って出来上がる
 Self-attention 専用（Q・K・V はすべて同一の入力から計算される）。Q/K/V/O の射影にバイアス項は付かない。
 
-`biases` ラムダで `AttentionBiasD2Builder` をチェーンして適用するバイアスを指定する。
+`biases` ラムダで `AttentionD2BiasBuilder` をチェーンして適用するバイアスを指定する。
 
 | メソッド | 説明 |
 |---------|------|
@@ -355,12 +355,12 @@ input.attention(numOfHeads = 8, biases = { alibi().mask(input, 0f) })
 
 | 関数 | import |
 |------|--------|
-| `reLU()` | `com.wsr.knist.network.process.compute.function.relu.reLU` |
-| `leakyReLU()` | `com.wsr.knist.network.process.compute.function.relu.leakyReLU` |
-| `swish()` | `com.wsr.knist.network.process.compute.function.relu.swish` |
-| `sigmoid()` | `com.wsr.knist.network.process.compute.function.sigmoid.sigmoid` |
-| `tanh()` | `com.wsr.knist.network.process.compute.function.tanh.tanh` |
-| `softmax()`（D1） | `com.wsr.knist.network.process.compute.function.softmax.softmax` |
+| `reLU()` | `com.wsr.knist.network.process.compute.activation.relu.reLU` |
+| `leakyReLU()` | `com.wsr.knist.network.process.compute.activation.relu.leakyReLU` |
+| `swish()` | `com.wsr.knist.network.process.compute.activation.swish.swish` |
+| `sigmoid()` | `com.wsr.knist.network.process.compute.activation.sigmoid.sigmoid` |
+| `tanh()` | `com.wsr.knist.network.process.compute.activation.tanh.tanh` |
+| `softmax()`（D1） | `com.wsr.knist.network.process.compute.activation.softmax.softmax` |
 | `softmax(axis?)`（D2/D3） | 同上 |
 
 同パッケージに D1/D2/D3 版が共存するため、import 1行で全次元に対応する。
@@ -370,7 +370,7 @@ D2/D3 の `softmax(axis?)` は `layerNorm(axis?)` と同じ規約：`axis=null`�
 
 | 関数 | import |
 |------|--------|
-| `linear(id?)` | `com.wsr.knist.network.process.compute.function.linear.linear` |
+| `linear(id?)` | `com.wsr.knist.network.process.compute.activation.linear.linear` |
 
 値・形状を変えないパススルー層（D1→D1, D2→D2, D3→D3。import 1行で全次元に対応）。`id` を明示して置いておくことで、`replace` の `condition`（`{ it.id == "..." }`）から狙い撃ちするためのマーカーとして使える。
 
@@ -378,18 +378,18 @@ D2/D3 の `softmax(axis?)` は `layerNorm(axis?)` と同じ規約：`axis=null`�
 
 | 関数 | import | 入出力 | デフォルト値 |
 |------|--------|--------|-------------|
-| `layerNorm(e?)` | `com.wsr.knist.network.process.compute.norm.layer.d1.layerNorm` | D1(n)→D1(n) | e=1e-6f |
-| `layerNorm(axis?, e?)` | `com.wsr.knist.network.process.compute.norm.layer.d2.layerNorm` | D2→D2 | axis=null, e=1e-6f |
-| `layerNorm(axis?, e?)` | `com.wsr.knist.network.process.compute.norm.layer.d3.layerNorm` | D3→D3 | axis=null, e=1e-6f |
-| `rmsNorm(e?)` | `com.wsr.knist.network.process.compute.norm.rms.d1.rmsNorm` | D1(n)→D1(n) | e=1e-6f |
-| `rmsNorm(axis?, e?)` | `com.wsr.knist.network.process.compute.norm.rms.d2.rmsNorm` | D2→D2 | axis=null, e=1e-6f |
-| `rmsNorm(axis?, e?)` | `com.wsr.knist.network.process.compute.norm.rms.d3.rmsNorm` | D3→D3 | axis=null, e=1e-6f |
+| `layerNorm(e?)` | `com.wsr.knist.network.process.compute.norm.layer.layerNorm` | D1(n)→D1(n) | e=1e-6f |
+| `layerNorm(axis?, e?)` | `com.wsr.knist.network.process.compute.norm.layer.layerNorm` | D2→D2 | axis=null, e=1e-6f |
+| `layerNorm(axis?, e?)` | `com.wsr.knist.network.process.compute.norm.layer.layerNorm` | D3→D3 | axis=null, e=1e-6f |
+| `rmsNorm(e?)` | `com.wsr.knist.network.process.compute.norm.rms.rmsNorm` | D1(n)→D1(n) | e=1e-6f |
+| `rmsNorm(axis?, e?)` | `com.wsr.knist.network.process.compute.norm.rms.rmsNorm` | D2→D2 | axis=null, e=1e-6f |
+| `rmsNorm(axis?, e?)` | `com.wsr.knist.network.process.compute.norm.rms.rmsNorm` | D3→D3 | axis=null, e=1e-6f |
 | `minMaxNorm(e?)` | `com.wsr.knist.network.process.compute.norm.minmax.minMaxNorm` | D1→D1 | e=1e-6f |
 | `minMaxNorm(axis?, e?)` | `com.wsr.knist.network.process.compute.norm.minmax.minMaxNorm` | D2→D2 | axis=null, e=1e-6f |
 | `minMaxNorm(axis?, e?)` | `com.wsr.knist.network.process.compute.norm.minmax.minMaxNorm` | D3→D3 | axis=null, e=1e-6f |
-| `batchNorm(e?, momentum?)` | `com.wsr.knist.network.process.compute.norm.batch.d1.batchNorm` | D1(n)→D1(n) | e=1e-6f, momentum=0.9f |
-| `batchNorm(axis?, e?, momentum?)` | `com.wsr.knist.network.process.compute.norm.batch.d2.batchNorm` | D2→D2 | axis=null, e=1e-6f, momentum=0.9f |
-| `batchNorm(axis?, e?, momentum?)` | `com.wsr.knist.network.process.compute.norm.batch.d3.batchNorm` | D3→D3 | axis=null, e=1e-6f, momentum=0.9f |
+| `batchNorm(e?, momentum?)` | `com.wsr.knist.network.process.compute.norm.batch.batchNorm` | D1(n)→D1(n) | e=1e-6f, momentum=0.9f |
+| `batchNorm(axis?, e?, momentum?)` | `com.wsr.knist.network.process.compute.norm.batch.batchNorm` | D2→D2 | axis=null, e=1e-6f, momentum=0.9f |
+| `batchNorm(axis?, e?, momentum?)` | `com.wsr.knist.network.process.compute.norm.batch.batchNorm` | D3→D3 | axis=null, e=1e-6f, momentum=0.9f |
 
 D2/D3 の `layerNorm` / `rmsNorm` / `minMaxNorm` / `batchNorm` は、`axis` で指定した軸を正規化の対象にする。
 - `layerNorm` / `rmsNorm` / `minMaxNorm`: `axis=null`（デフォルト）は全次元をフラット化した1グループ、`0`〜`inputの次元数-1` を指定するとその軸方向にのみ正規化する
@@ -432,7 +432,7 @@ D2/D3 の `layerNorm` / `rmsNorm` / `minMaxNorm` / `batchNorm` は、`axis` で�
 
 | 関数 | import | 制約 |
 |------|--------|------|
-| `skip { ... }` | `com.wsr.knist.network.process.compute.skip.skip` | ブロック内の出力が入力と同サイズであること |
+| `skip { ... }` | `com.wsr.knist.network.join.skip.skip` | ブロック内の出力が入力と同サイズであること |
 
 入力とブロックの出力を要素ごとに加算する（`x + block(x)`）。条件は skip ブロックの**最終出力**が入力と同じ次元・同じ形状であること。ブロック内で `reshapeToD1()` 等により一時的に次元を変えて元の次元に戻す構成もサポートされる。ブロックが入力と違う次元で終わるコードはコンパイルが通らず、次元は同じでサイズが違う場合はモデル構築時に例外になる。ブロックが空の場合（`this` をそのまま返す場合）は `skip` 自体が何も追加せず、入力をそのまま返す。
 

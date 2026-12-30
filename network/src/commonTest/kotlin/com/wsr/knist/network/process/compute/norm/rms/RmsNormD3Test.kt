@@ -11,7 +11,7 @@ import com.wsr.knist.core.get
 import com.wsr.knist.network.GraphEnv
 import com.wsr.knist.network.assertContentEquals
 import com.wsr.knist.network.networkScopeTestRule
-import com.wsr.knist.network.process.compute.norm.rms.d3.RmsNormD3
+import com.wsr.knist.network.process.compute.norm.rms.RmsNormD3
 import kotlin.test.Test
 
 class RmsNormD3Test {
