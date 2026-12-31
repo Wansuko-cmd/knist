@@ -30,7 +30,7 @@ class BiasD3(
     override fun IOScope.train(input: Batch<IOType.D3>, env: GraphEnv, calcDelta: IOScope.(Batch<IOType.D3>) -> Batch<IOType.D3>): Batch<IOType.D3> {
         val output = input + weight
         val delta = calcDelta(output)
-        weight = optimizer.adapt(weight = weight, dw = delta).toGlobal()
+        weight = optimizer.adapt(weight = weight.toLocal(), dw = delta).toGlobal()
         return delta
     }
 

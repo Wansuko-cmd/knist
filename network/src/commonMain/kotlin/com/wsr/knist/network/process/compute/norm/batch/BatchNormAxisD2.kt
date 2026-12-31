@@ -53,8 +53,8 @@ class BatchNormAxisD2(
         val dx3 = (-output * dNumerator).batchAverage().average(axis = axis)
             .let { output.times(it, axis = basicOpAxis) }
 
-        rm = (momentum * rm + (1 - momentum) * average).toGlobal()
-        rv = (momentum * rv + (1 - momentum) * variance).toGlobal()
+        rm = (momentum * rm.toLocal() + (1 - momentum) * average).toGlobal()
+        rv = (momentum * rv.toLocal() + (1 - momentum) * variance).toGlobal()
 
         return dx1.plus(dx2, axis = basicOpAxis) + dx3
     }

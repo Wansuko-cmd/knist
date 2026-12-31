@@ -25,7 +25,7 @@ class ScaleD1 internal constructor(override val inputI: Int, private var optimiz
 
         val dx = delta * weight
         weight = optimizer.adapt(
-            weight = weight,
+            weight = weight.toLocal(),
             dw = input * delta,
         ).toGlobal()
 

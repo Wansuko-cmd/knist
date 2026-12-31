@@ -95,7 +95,7 @@ class AttentionD2 internal constructor(
         // 出力変換（weightO）の逆伝播
         val dConcat = delta.matMul(weightO, transB = true)
         val dwo = concat.matMul(delta, transA = true)
-        weightO = optimizerO.adapt(weightO, dwo).toGlobal()
+        weightO = optimizerO.adapt(weightO.toLocal(), dwo).toGlobal()
 
         // Concatの逆伝播（各ヘッドへの勾配に分割）
         val dHeads = dConcat
@@ -134,9 +134,9 @@ class AttentionD2 internal constructor(
         val dxv = dValueD2.matMul(weightV, transB = true)
         val dwv = input.matMul(dValueD2, transA = true)
 
-        weightQ = optimizerQ.adapt(weightQ, dwq).toGlobal()
-        weightK = optimizerK.adapt(weightK, dwk).toGlobal()
-        weightV = optimizerV.adapt(weightV, dwv).toGlobal()
+        weightQ = optimizerQ.adapt(weightQ.toLocal(), dwq).toGlobal()
+        weightK = optimizerK.adapt(weightK.toLocal(), dwk).toGlobal()
+        weightV = optimizerV.adapt(weightV.toLocal(), dwv).toGlobal()
 
         return dxq + dxk + dxv
     }
