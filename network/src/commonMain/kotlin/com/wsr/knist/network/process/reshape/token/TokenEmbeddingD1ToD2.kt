@@ -30,7 +30,7 @@ class TokenEmbeddingD1ToD2 internal constructor(
         val delta = calcDelta(output)
 
         val dw = delta.scatterAdd(other = input, n = vocabSize)
-        weight = optimizer.adapt(weight = weight, dw = dw / input.size.toFloat()).toGlobal()
+        weight = optimizer.adapt(weight = weight.toLocal(), dw = dw / input.size.toFloat()).toGlobal()
 
         // Embedding層は離散的なので、入力への勾配は意味を持たない
         // しかし型の整合性のため、ダミーのD1を返す

@@ -69,8 +69,8 @@ internal data class AdamD1(
     override fun IOScope.adapt(weight: IOType.D1, dw: IOType.D1): IOType.D1 {
         t += 1
 
-        m = (momentum * m + (1 - momentum) * dw).toGlobal()
-        v = (rms * v + (1 - rms) * dw.pow(2)).toGlobal()
+        m = (momentum * m.toLocal() + (1 - momentum) * dw).toGlobal()
+        v = (rms * v.toLocal() + (1 - rms) * dw.pow(2)).toGlobal()
 
         val mHat = m / (1f - momentum.pow(t.toFloat()))
         val vHat = v / (1f - rms.pow(t.toFloat()))
@@ -95,8 +95,8 @@ internal data class AdamD2(
     override fun IOScope.adapt(weight: IOType.D2, dw: IOType.D2): IOType.D2 {
         t += 1
 
-        m = (momentum * m + (1 - momentum) * dw).toGlobal()
-        v = (rms * v + (1 - rms) * dw.pow(2)).toGlobal()
+        m = (momentum * m.toLocal() + (1 - momentum) * dw).toGlobal()
+        v = (rms * v.toLocal() + (1 - rms) * dw.pow(2)).toGlobal()
 
         val mHat = m / (1f - momentum.pow(t.toFloat()))
         val vHat = v / (1f - rms.pow(t.toFloat()))
@@ -121,8 +121,8 @@ internal data class AdamD3(
     override fun IOScope.adapt(weight: IOType.D3, dw: IOType.D3): IOType.D3 {
         t += 1
 
-        m = (momentum * m + (1 - momentum) * dw).toGlobal()
-        v = (rms * v + (1 - rms) * dw.pow(2)).toGlobal()
+        m = (momentum * m.toLocal() + (1 - momentum) * dw).toGlobal()
+        v = (rms * v.toLocal() + (1 - rms) * dw.pow(2)).toGlobal()
 
         val mHat = m / (1f - momentum.pow(t.toFloat()))
         val vHat = v / (1f - rms.pow(t.toFloat()))
@@ -147,8 +147,8 @@ internal data class AdamD4(
     override fun IOScope.adapt(weight: IOType.D4, dw: IOType.D4): IOType.D4 {
         t += 1
 
-        m = (momentum * m + (1 - momentum) * dw).toGlobal()
-        v = (rms * v + (1 - rms) * dw.pow(2)).toGlobal()
+        m = (momentum * m.toLocal() + (1 - momentum) * dw).toGlobal()
+        v = (rms * v.toLocal() + (1 - rms) * dw.pow(2)).toGlobal()
 
         val mHat = m / (1f - momentum.pow(t.toFloat()))
         val vHat = v / (1f - rms.pow(t.toFloat()))

@@ -36,7 +36,7 @@ class BiasAxisD3(
     override fun IOScope.train(input: Batch<IOType.D3>, env: GraphEnv, calcDelta: IOScope.(Batch<IOType.D3>) -> Batch<IOType.D3>): Batch<IOType.D3> {
         val output = input.plus(other = weight, axis = axis)
         val delta = calcDelta(output)
-        weight = optimizer.adapt(weight = weight, dw = delta.sum(sumAxis1).sum(sumAxis2)).toGlobal()
+        weight = optimizer.adapt(weight = weight.toLocal(), dw = delta.sum(sumAxis1).sum(sumAxis2)).toGlobal()
         return delta
     }
 

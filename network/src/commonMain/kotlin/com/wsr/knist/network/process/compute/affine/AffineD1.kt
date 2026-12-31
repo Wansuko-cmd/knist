@@ -30,7 +30,7 @@ class AffineD1 internal constructor(
         val delta = calcDelta(output)
         val dx = delta.matMul(weight, trans = true)
         val dw = input.toD2().matMul(delta.toD2(), transA = true) / input.size.toFloat()
-        weight = optimizer.adapt(weight = weight, dw = dw).toGlobal()
+        weight = optimizer.adapt(weight = weight.toLocal(), dw = dw).toGlobal()
         return dx
     }
 

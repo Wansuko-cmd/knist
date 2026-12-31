@@ -30,7 +30,7 @@ class ScaleAxisD2 internal constructor(
 
         val dx = delta.times(other = weight, axis = axis)
         weight = optimizer.adapt(
-            weight = weight,
+            weight = weight.toLocal(),
             dw = (input * delta).sum(axis = sumAxis),
         ).toGlobal()
 

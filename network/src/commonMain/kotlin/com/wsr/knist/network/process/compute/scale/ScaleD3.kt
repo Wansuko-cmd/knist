@@ -33,7 +33,7 @@ class ScaleD3 internal constructor(
 
         val dx = delta * weight
         weight = optimizer.adapt(
-            weight = weight,
+            weight = weight.toLocal(),
             dw = input * delta,
         ).toGlobal()
 

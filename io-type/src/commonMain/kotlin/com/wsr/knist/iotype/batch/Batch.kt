@@ -110,30 +110,25 @@ class Batch<out T : IOType>(@PublishedApi internal val value: DataBuffer, val si
     override fun toString(): String = "Batch(shape=$shape, size=$size, value=$value)"
 }
 
-@PublishedApi
 @JvmName("batchD0ToLocal")
 context(scope: IOScope)
-internal fun Batch<IOType.D0>.toLocal(): Batch<IOType.D0.Local> = Batch<IOType.D0.Local>(value, size, shape).also { scope.bufferScope.register(value) }
+fun Batch<IOType.D0>.toLocal(): Batch<IOType.D0.Local> = Batch<IOType.D0.Local>(value, size, shape).also { scope.bufferScope.register(value) }
 
-@PublishedApi
 @JvmName("batchD1ToLocal")
 context(scope: IOScope)
-internal fun Batch<IOType.D1>.toLocal(): Batch<IOType.D1.Local> = Batch<IOType.D1.Local>(value, size, shape).also { scope.bufferScope.register(value) }
+fun Batch<IOType.D1>.toLocal(): Batch<IOType.D1.Local> = Batch<IOType.D1.Local>(value, size, shape).also { scope.bufferScope.register(value) }
 
-@PublishedApi
 @JvmName("batchD2ToLocal")
 context(scope: IOScope)
-internal fun Batch<IOType.D2>.toLocal(): Batch<IOType.D2.Local> = Batch<IOType.D2.Local>(value, size, shape).also { scope.bufferScope.register(value) }
+fun Batch<IOType.D2>.toLocal(): Batch<IOType.D2.Local> = Batch<IOType.D2.Local>(value, size, shape).also { scope.bufferScope.register(value) }
 
-@PublishedApi
 @JvmName("batchD3ToLocal")
 context(scope: IOScope)
-internal fun Batch<IOType.D3>.toLocal(): Batch<IOType.D3.Local> = Batch<IOType.D3.Local>(value, size, shape).also { scope.bufferScope.register(value) }
+fun Batch<IOType.D3>.toLocal(): Batch<IOType.D3.Local> = Batch<IOType.D3.Local>(value, size, shape).also { scope.bufferScope.register(value) }
 
-@PublishedApi
 @JvmName("batchD4ToLocal")
 context(scope: IOScope)
-internal fun Batch<IOType.D4>.toLocal(): Batch<IOType.D4.Local> = Batch<IOType.D4.Local>(value, size, shape).also { scope.bufferScope.register(value) }
+fun Batch<IOType.D4>.toLocal(): Batch<IOType.D4.Local> = Batch<IOType.D4.Local>(value, size, shape).also { scope.bufferScope.register(value) }
 
 @JvmName("batchD0ToGlobal")
 context(scope: IOScope)

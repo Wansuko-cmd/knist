@@ -36,8 +36,8 @@ class BatchNormD2(override val inputI: Int, override val inputJ: Int, private va
         val dx2 = -dNumerator.batchAverage()
         val dx3 = (-output * dNumerator).batchAverage() * output
 
-        rm = (momentum * rm + (1 - momentum) * average).toGlobal()
-        rv = (momentum * rv + (1 - momentum) * variance).toGlobal()
+        rm = (momentum * rm.toLocal() + (1 - momentum) * average).toGlobal()
+        rv = (momentum * rv.toLocal() + (1 - momentum) * variance).toGlobal()
 
         return dx1 + dx2 + dx3
     }

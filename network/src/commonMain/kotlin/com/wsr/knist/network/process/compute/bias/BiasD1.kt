@@ -22,7 +22,7 @@ class BiasD1 internal constructor(override val inputI: Int, private var optimize
     override fun IOScope.train(input: Batch<IOType.D1>, env: GraphEnv, calcDelta: IOScope.(Batch<IOType.D1>) -> Batch<IOType.D1>): Batch<IOType.D1> {
         val output = input + weight
         val delta = calcDelta(output)
-        weight = optimizer.adapt(weight = weight, dw = delta).toGlobal()
+        weight = optimizer.adapt(weight = weight.toLocal(), dw = delta).toGlobal()
         return delta
     }
 

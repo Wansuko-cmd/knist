@@ -54,7 +54,7 @@ internal data class RmsPropD1(private val scheduler: Scheduler, private val rms:
     private val e: IOType.D1.Global = IOType.d1(shape) { E }
 
     override fun IOScope.adapt(weight: IOType.D1, dw: IOType.D1): IOType.D1 {
-        velocity = (rms * velocity + (1 - rms) * dw.pow(2)).toGlobal()
+        velocity = (rms * velocity.toLocal() + (1 - rms) * dw.pow(2)).toGlobal()
         return weight - scheduler.calcRate(step = step) / (velocity.sqrt() + e) * dw
     }
 }
@@ -66,7 +66,7 @@ internal data class RmsPropD2(private val scheduler: Scheduler, private val rms:
     private val e: IOType.D2.Global = IOType.d2(shape) { _, _ -> E }
 
     override fun IOScope.adapt(weight: IOType.D2, dw: IOType.D2): IOType.D2 {
-        velocity = (rms * velocity + (1 - rms) * dw.pow(2)).toGlobal()
+        velocity = (rms * velocity.toLocal() + (1 - rms) * dw.pow(2)).toGlobal()
         return weight - scheduler.calcRate(step = step) / (velocity.sqrt() + e) * dw
     }
 }
@@ -78,7 +78,7 @@ internal data class RmsPropD3(private val scheduler: Scheduler, private val rms:
     private val e: IOType.D3.Global = IOType.d3(shape) { _, _, _ -> E }
 
     override fun IOScope.adapt(weight: IOType.D3, dw: IOType.D3): IOType.D3 {
-        velocity = (rms * velocity + (1 - rms) * dw.pow(2)).toGlobal()
+        velocity = (rms * velocity.toLocal() + (1 - rms) * dw.pow(2)).toGlobal()
         return weight - scheduler.calcRate(step = step) / (velocity.sqrt() + e) * dw
     }
 }
@@ -90,7 +90,7 @@ internal data class RmsPropD4(private val scheduler: Scheduler, private val rms:
     private val e: IOType.D4.Global = IOType.d4(shape) { _, _, _, _ -> E }
 
     override fun IOScope.adapt(weight: IOType.D4, dw: IOType.D4): IOType.D4 {
-        velocity = (rms * velocity + (1 - rms) * dw.pow(2)).toGlobal()
+        velocity = (rms * velocity.toLocal() + (1 - rms) * dw.pow(2)).toGlobal()
         return weight - scheduler.calcRate(step = step) / (velocity.sqrt() + e) * dw
     }
 }

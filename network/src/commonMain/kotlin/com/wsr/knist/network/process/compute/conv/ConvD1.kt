@@ -90,7 +90,7 @@ class ConvD1 internal constructor(
 
         val dw = deltaCol.matMul(col.transpose())
             .reshapeToD3(i = filter, j = channel, k = kernel)
-        weight = optimizer.adapt(weight = weight, dw = dw / input.size.toFloat()).toGlobal()
+        weight = optimizer.adapt(weight = weight.toLocal(), dw = dw / input.size.toFloat()).toGlobal()
 
         return dx
     }

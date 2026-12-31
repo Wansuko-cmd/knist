@@ -18,9 +18,8 @@ sealed class IOType {
         override val shape = listOf(1)
         override val size = 1
 
-        @PublishedApi
         context(scope: IOScope)
-        internal fun toLocal() = Local(value).also { scope.register(it) }
+        fun toLocal() = Local(value).also { scope.register(it) }
 
         context(scope: IOScope)
         fun toGlobal() = Global(value).also { scope.remove(it) }
@@ -46,9 +45,8 @@ sealed class IOType {
         override val shape get() = listOf(value.size)
         val i get() = value.size
 
-        @PublishedApi
         context(scope: IOScope)
-        internal fun toLocal() = Local(value).also { scope.register(it) }
+        fun toLocal() = Local(value).also { scope.register(it) }
 
         context(scope: IOScope)
         fun toGlobal() = Global(value).also { scope.remove(it) }
@@ -66,9 +64,8 @@ sealed class IOType {
         val i get() = shape[0]
         val j get() = shape[1]
 
-        @PublishedApi
         context(scope: IOScope)
-        internal fun toLocal() = Local(value, shape).also { scope.register(it) }
+        fun toLocal() = Local(value, shape).also { scope.register(it) }
 
         context(scope: IOScope)
         fun toGlobal() = Global(value, shape).also { scope.remove(it) }
@@ -99,9 +96,8 @@ sealed class IOType {
         val j get() = shape[1]
         val k get() = shape[2]
 
-        @PublishedApi
         context(scope: IOScope)
-        internal fun toLocal() = Local(value, shape).also { scope.register(it) }
+        fun toLocal() = Local(value, shape).also { scope.register(it) }
 
         context(scope: IOScope)
         fun toGlobal() = Global(value, shape).also { scope.remove(it) }
@@ -133,9 +129,8 @@ sealed class IOType {
         val k get() = shape[2]
         val l get() = shape[3]
 
-        @PublishedApi
         context(scope: IOScope)
-        internal fun toLocal() = Local(value, shape).also { scope.register(it) }
+        fun toLocal() = Local(value, shape).also { scope.register(it) }
 
         context(scope: IOScope)
         fun toGlobal() = Global(value, shape).also { scope.remove(it) }
