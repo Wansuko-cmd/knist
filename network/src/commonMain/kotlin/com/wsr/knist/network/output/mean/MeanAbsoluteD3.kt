@@ -1,9 +1,9 @@
 package com.wsr.knist.network.output.mean
 
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.batch.shape.toD4
-import com.wsr.knist.core.IOScope
-import com.wsr.knist.core.IOType
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.batch.shape.toD4
+import com.wsr.knist.iotype.core.IOScope
+import com.wsr.knist.iotype.core.IOType
 import com.wsr.knist.network.GraphBuilder
 import com.wsr.knist.network.GraphScope.addOutput
 import com.wsr.knist.network.converter.Converter

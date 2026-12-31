@@ -5,7 +5,7 @@ internal data class OpsInfo(val fqn: String, val modifiers: String, val receiver
     val alias = "_" + fqn.removePrefix("com.wsr.knist.").replace('.', '_')
     val shouldBeLocal = returnType.removeSuffix(">").endsWith(".Global")
 
-    // 例: inline fun com.wsr.knist.core.IOType.D1.exp(): com.wsr.knist.core.IOType.D1.Local
+    // 例: inline fun com.wsr.knist.iotype.core.IOType.D1.exp(): com.wsr.knist.iotype.core.IOType.D1.Local
     val signature = run {
         val name = fqn.substringAfterLast('.')
         val receiverPrefix = if (receiver != null) "$receiver." else ""
@@ -22,10 +22,10 @@ internal fun generateIOScopeFile(ops: List<OpsInfo>): String = buildString {
     """
     @file:OptIn(kotlin.experimental.ExperimentalTypeInference::class)
     
-    package com.wsr.knist.core
+    package com.wsr.knist.iotype.core
     
-    import com.wsr.knist.BufferScope
-    import com.wsr.knist.batch.toLocal
+    import com.wsr.knist.buffer.BufferScope
+    import com.wsr.knist.iotype.batch.toLocal
     """.trimIndent().also(::appendLine)
     ops.distinctBy { it.fqn }.forEach {
         "import ${it.fqn} as ${it.alias}".also(::appendLine)
@@ -70,7 +70,7 @@ internal fun generateIOScopeFile(ops: List<OpsInfo>): String = buildString {
     internal fun BufferScope.remove(target: Any?) {
         when(target) {
             is IOType -> remove(target.value)
-            is com.wsr.knist.batch.Batch<*> -> remove(target.value)
+            is com.wsr.knist.iotype.batch.Batch<*> -> remove(target.value)
             is Pair<*, *> -> {
                 remove(target.first)
                 remove(target.second)

@@ -2,10 +2,10 @@
 
 package com.wsr.knist.network.process.compute.activation.tanh
 
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.core.IOType
-import com.wsr.knist.core.d1
-import com.wsr.knist.core.get
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.core.IOType
+import com.wsr.knist.iotype.core.d1
+import com.wsr.knist.iotype.core.get
 import com.wsr.knist.network.GraphEnv
 import com.wsr.knist.network.assertContentEquals
 import com.wsr.knist.network.networkScopeTestRule

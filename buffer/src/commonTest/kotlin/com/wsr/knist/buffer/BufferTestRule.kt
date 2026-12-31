@@ -1,7 +1,7 @@
 package com.wsr.knist.buffer
 
-import com.wsr.knist.Backend
 import com.wsr.knist.base.KotlinBackend
+import com.wsr.knist.buffer.Backend
 import com.wsr.knist.cpu.loadCPUBackend
 import com.wsr.knist.gpu.loadGPUBackend
 import kotlin.time.measureTime

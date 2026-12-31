@@ -2,8 +2,8 @@
 
 package com.wsr.knist.network
 
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.core.IOType
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.core.IOType
 import com.wsr.knist.network.converter.Converter
 import com.wsr.knist.network.initializer.WeightInitializer
 import com.wsr.knist.network.optimizer.Optimizer

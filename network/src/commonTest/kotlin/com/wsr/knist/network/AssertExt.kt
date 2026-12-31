@@ -1,9 +1,9 @@
 package com.wsr.knist.network
 
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.batch.unwrap
-import com.wsr.knist.core.IOType
-import com.wsr.knist.core.unwrap
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.batch.unwrap
+import com.wsr.knist.iotype.core.IOType
+import com.wsr.knist.iotype.core.unwrap
 import kotlin.math.abs
 import kotlin.test.fail
 

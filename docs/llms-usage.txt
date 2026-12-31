@@ -44,7 +44,7 @@ dependencies {
 呼び出し側で `loadCPUBackend` / `loadGPUBackend` を明示的に呼んでバックエンドを生成し、`Backend.set()` に渡す。
 
 ```kotlin
-import com.wsr.knist.Backend
+import com.wsr.knist.buffer.Backend
 import com.wsr.knist.base.KotlinBackend
 import com.wsr.knist.gpu.loadGPUBackend
 
@@ -111,9 +111,9 @@ val network: Network.Src1.Sink1<List<List<Float>>, List<Int>> = Network.create(
 `RawD1` 等を使う場合、入力の `Batch<IOType.Dx>` は FloatArray から直接構築する。`value` にはバッチ全サンプルを行優先で連結した配列（長さ = バッチサイズ × 1サンプルの要素数）を渡す。
 
 ```kotlin
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.batch.d1
-import com.wsr.knist.core.IOType
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.batch.d1
+import com.wsr.knist.iotype.core.IOType
 
 // バッチサイズ64・1サンプルの形状 [32] の D1 入力バッチ
 val inputs: Batch<IOType.D1> = Batch.d1(
@@ -261,7 +261,7 @@ network.train(input1 = inputA, input2 = inputB, label1 = labelA, label2 = labelB
 
 `IOType` をユーザーコードで明示的に解放する必要はない。バッファの解放は自動的に行われる。
 
-`IOType.D0.Global` から `Float` を取り出すには `.unwrap()` を使う（import: `com.wsr.knist.core.unwrap`）:
+`IOType.D0.Global` から `Float` を取り出すには `.unwrap()` を使う（import: `com.wsr.knist.iotype.core.unwrap`）:
 
 ```kotlin
 val lossValue: Float = loss.unwrap()
@@ -539,12 +539,12 @@ Raw 系は変換なし（`Batch<IOType.Dx>` をそのまま渡す）。カスタ
 ### カスタムConverter実装に必要な import
 
 ```kotlin
-import com.wsr.knist.batch.Batch                  // Batch<T>
-import com.wsr.knist.batch.d1                     // Batch.d1(size, i, floatArray)（D2 なら com.wsr.knist.batch.d2）
-import com.wsr.knist.batch.unwrap                 // Batch.unwrap(): 全要素を FloatArray で取り出す
-import com.wsr.knist.batch.shape.toList           // Batch.toList()
-import com.wsr.knist.core.IOType                  // IOType.D1 / D2 / D3
-import com.wsr.knist.batch.reduction.maxIndex     // Batch<IOType.D1>.maxIndex() 等（decode で使う。IOType 単体用は com.wsr.knist.core.reduction.maxIndex）
+import com.wsr.knist.iotype.batch.Batch                  // Batch<T>
+import com.wsr.knist.iotype.batch.d1                     // Batch.d1(size, i, floatArray)（D2 なら com.wsr.knist.iotype.batch.d2）
+import com.wsr.knist.iotype.batch.unwrap                 // Batch.unwrap(): 全要素を FloatArray で取り出す
+import com.wsr.knist.iotype.batch.shape.toList           // Batch.toList()
+import com.wsr.knist.iotype.core.IOType                  // IOType.D1 / D2 / D3
+import com.wsr.knist.iotype.batch.reduction.maxIndex     // Batch<IOType.D1>.maxIndex() 等（decode で使う。IOType 単体用は com.wsr.knist.iotype.core.reduction.maxIndex）
 import com.wsr.knist.network.converter.Converter  // Converter.D1<T> / D2<T>
 ```
 

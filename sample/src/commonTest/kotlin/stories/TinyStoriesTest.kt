@@ -2,7 +2,7 @@
 
 package stories
 
-import com.wsr.knist.core.unwrap
+import com.wsr.knist.iotype.core.unwrap
 import com.wsr.knist.network.Network
 import com.wsr.knist.network.create
 import com.wsr.knist.network.initializer.Xavier
