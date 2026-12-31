@@ -30,7 +30,6 @@ fun IOType.D1.pow(n: Int): IOType.D1.Global {
     return IOType.D1(value = result)
 }
 
-@ScopeOp
 fun IOType.D1.softmax(): IOType.D1.Global {
     val max = max()
     val exp = (this - max).exp()
