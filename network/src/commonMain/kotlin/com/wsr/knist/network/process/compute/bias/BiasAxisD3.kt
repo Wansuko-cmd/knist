@@ -3,7 +3,11 @@ package com.wsr.knist.network.process.compute.bias
 import com.wsr.knist.iotype.batch.Batch
 import com.wsr.knist.iotype.core.IOScope
 import com.wsr.knist.iotype.core.IOType
+import com.wsr.knist.network.GraphBuilder
 import com.wsr.knist.network.GraphEnv
+import com.wsr.knist.network.GraphScope.addCompute
+import com.wsr.knist.network.initializer.Fixed
+import com.wsr.knist.network.initializer.WeightInitializer
 import com.wsr.knist.network.optimizer.Optimizer
 import com.wsr.knist.network.process.Compute
 import kotlin.uuid.Uuid
@@ -48,4 +52,37 @@ class BiasAxisD3(
         }
         this.optimizer = optimizer.d1(i = inputT)
     }
+}
+
+fun GraphBuilder.Node.D3.bias(axis: Int, optimizer: Optimizer = this.optimizer, initializer: WeightInitializer = Fixed(0f), id: String = Uuid.random().toString()): GraphBuilder.Node.D3 {
+    val process = when (axis) {
+        0, 1, 2 -> {
+            val inputT = when (axis) {
+                0 -> inputI
+                1 -> inputJ
+                else -> inputK
+            }
+            BiasAxisD3(
+                inputI = inputI,
+                inputJ = inputJ,
+                inputK = inputK,
+                axis = axis,
+                optimizer = optimizer.d1(inputT),
+                weight = initializer.d1(
+                    input = listOf(inputT),
+                    output = listOf(inputT),
+                    size = inputT,
+                ),
+                id = id,
+            )
+        }
+
+        else -> throw IllegalStateException(
+            """
+            invalid parameter.
+            axis: $axis
+            """.trimIndent(),
+        )
+    }
+    return addCompute(compute = process)
 }

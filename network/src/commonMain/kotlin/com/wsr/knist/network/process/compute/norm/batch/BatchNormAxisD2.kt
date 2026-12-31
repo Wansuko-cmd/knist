@@ -4,7 +4,9 @@ import com.wsr.knist.iotype.batch.Batch
 import com.wsr.knist.iotype.core.IOScope
 import com.wsr.knist.iotype.core.IOType
 import com.wsr.knist.iotype.core.d1
+import com.wsr.knist.network.GraphBuilder
 import com.wsr.knist.network.GraphEnv
+import com.wsr.knist.network.GraphScope.addCompute
 import com.wsr.knist.network.process.Compute
 import kotlin.uuid.Uuid
 import kotlinx.serialization.Serializable
@@ -58,4 +60,25 @@ class BatchNormAxisD2(
 
         return dx1.plus(dx2, axis = basicOpAxis) + dx3
     }
+}
+
+fun GraphBuilder.Node.D2.batchNorm(axis: Int, e: Float = 1e-6f, momentum: Float = 0.9f, id: String = Uuid.random().toString()): GraphBuilder.Node.D2 {
+    val process = when (axis) {
+        0, 1 -> BatchNormAxisD2(
+            inputI = inputI,
+            inputJ = inputJ,
+            axis = axis,
+            e = e,
+            momentum = momentum,
+            id = id,
+        )
+
+        else -> throw IllegalStateException(
+            """
+            invalid parameter.
+            axis: $axis
+            """.trimIndent(),
+        )
+    }
+    return addCompute(compute = process)
 }

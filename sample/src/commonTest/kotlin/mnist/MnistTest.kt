@@ -94,17 +94,17 @@ class MnistTest {
     ) { input ->
         input
             .reshapeToD3(i = 1)
-            .convD2(filter = 16, kernel = 5, padding = 2).biasD3().reLU()
+            .convD2(filter = 16, kernel = 5, padding = 2).biasD3(axis = 0).reLU()
             .maxPool(size = 2)
-            .convD2(filter = 32, kernel = 3, padding = 1).biasD3().reLU()
+            .convD2(filter = 32, kernel = 3, padding = 1).biasD3(axis = 0).reLU()
             .maxPool(size = 2)
             .reshapeToD2(i = 49, j = 32)
             .repeat(2) {
                 skip {
-                    this.rmsNorm().attention(numOfHeads = 4).dropout(ratio = 0.9f, seed = 0)
+                    this.rmsNorm(axis = 1).attention(numOfHeads = 4).dropout(ratio = 0.9f, seed = 0)
                 }
                     .skip {
-                        this.rmsNorm().affine(neuron = 64).biasD2().swish().affine(neuron = 32).biasD2()
+                        this.rmsNorm(axis = 1).affine(neuron = 64).biasD2(axis = 1).swish().affine(neuron = 32).biasD2(axis = 1)
                     }
             }
             .reshapeToD1()

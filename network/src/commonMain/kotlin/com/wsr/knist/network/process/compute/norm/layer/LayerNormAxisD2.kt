@@ -4,7 +4,9 @@ import com.wsr.knist.iotype.batch.Batch
 import com.wsr.knist.iotype.batch.unaryMinus
 import com.wsr.knist.iotype.core.IOScope
 import com.wsr.knist.iotype.core.IOType
+import com.wsr.knist.network.GraphBuilder
 import com.wsr.knist.network.GraphEnv
+import com.wsr.knist.network.GraphScope.addCompute
 import com.wsr.knist.network.process.Compute
 import kotlin.uuid.Uuid
 import kotlinx.serialization.Serializable
@@ -52,4 +54,24 @@ class LayerNormAxisD2 internal constructor(override val inputI: Int, override va
 
         return dx1.plus(dx2, axis = basicOpAxis) + dx3
     }
+}
+
+fun GraphBuilder.Node.D2.layerNorm(axis: Int, e: Float = 1e-6f, id: String = Uuid.random().toString()): GraphBuilder.Node.D2 {
+    val process = when (axis) {
+        0, 1 -> LayerNormAxisD2(
+            inputI = inputI,
+            inputJ = inputJ,
+            axis = axis,
+            e = e,
+            id = id,
+        )
+
+        else -> throw IllegalStateException(
+            """
+            invalid parameter.
+            axis: $axis
+            """.trimIndent(),
+        )
+    }
+    return addCompute(compute = process)
 }

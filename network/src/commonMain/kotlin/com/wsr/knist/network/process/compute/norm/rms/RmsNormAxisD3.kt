@@ -3,7 +3,9 @@ package com.wsr.knist.network.process.compute.norm.rms
 import com.wsr.knist.iotype.batch.Batch
 import com.wsr.knist.iotype.core.IOScope
 import com.wsr.knist.iotype.core.IOType
+import com.wsr.knist.network.GraphBuilder
 import com.wsr.knist.network.GraphEnv
+import com.wsr.knist.network.GraphScope.addCompute
 import com.wsr.knist.network.process.Compute
 import kotlin.uuid.Uuid
 import kotlinx.serialization.Serializable
@@ -48,4 +50,25 @@ class RmsNormAxisD3 internal constructor(
         }
         return dx1 - dx2
     }
+}
+
+fun GraphBuilder.Node.D3.rmsNorm(axis: Int, e: Float = 1e-6f, id: String = Uuid.random().toString()): GraphBuilder.Node.D3 {
+    val process = when (axis) {
+        0, 1, 2 -> RmsNormAxisD3(
+            inputI = inputI,
+            inputJ = inputJ,
+            inputK = inputK,
+            axis = axis,
+            e = e,
+            id = id,
+        )
+
+        else -> throw IllegalStateException(
+            """
+            invalid parameter.
+            axis: $axis
+            """.trimIndent(),
+        )
+    }
+    return addCompute(compute = process)
 }

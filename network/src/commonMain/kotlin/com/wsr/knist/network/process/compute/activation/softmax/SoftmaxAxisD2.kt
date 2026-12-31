@@ -3,7 +3,9 @@ package com.wsr.knist.network.process.compute.activation.softmax
 import com.wsr.knist.iotype.batch.Batch
 import com.wsr.knist.iotype.core.IOScope
 import com.wsr.knist.iotype.core.IOType
+import com.wsr.knist.network.GraphBuilder
 import com.wsr.knist.network.GraphEnv
+import com.wsr.knist.network.GraphScope.addCompute
 import com.wsr.knist.network.process.Compute
 import kotlin.uuid.Uuid
 import kotlinx.serialization.Serializable
@@ -25,4 +27,23 @@ class SoftmaxAxisD2 internal constructor(override val inputI: Int, override val 
         val sum = (delta * output).sum(axis = axis)
         return output * delta.minus(other = sum, axis = axisT)
     }
+}
+
+fun GraphBuilder.Node.D2.softmax(axis: Int, id: String = Uuid.random().toString()): GraphBuilder.Node.D2 {
+    val process = when (axis) {
+        0, 1 -> SoftmaxAxisD2(
+            inputI = inputI,
+            inputJ = inputJ,
+            axis = axis,
+            id = id,
+        )
+
+        else -> throw IllegalStateException(
+            """
+            invalid parameter.
+            axis: $axis
+            """.trimIndent(),
+        )
+    }
+    return addCompute(compute = process)
 }

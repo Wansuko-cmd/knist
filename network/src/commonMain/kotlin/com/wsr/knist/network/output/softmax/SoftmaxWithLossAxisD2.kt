@@ -5,6 +5,10 @@ import com.wsr.knist.iotype.batch.shape.toD2
 import com.wsr.knist.iotype.batch.unaryMinus
 import com.wsr.knist.iotype.core.IOScope
 import com.wsr.knist.iotype.core.IOType
+import com.wsr.knist.network.GraphBuilder
+import com.wsr.knist.network.GraphScope.addOutput
+import com.wsr.knist.network.converter.Converter
+import com.wsr.knist.network.converter.raw.RawD2
 import com.wsr.knist.network.output.Output
 import com.wsr.knist.network.output.TResult
 import kotlinx.serialization.Serializable
@@ -38,4 +42,48 @@ internal class SoftmaxWithLossAxisD2 internal constructor(val outputI: Int, val 
         val delta = (output - label).times(other = mask, axis = axisT) / temperature
         return TResult(loss = loss, delta = delta)
     }
+}
+
+fun GraphBuilder.Node.D2.softmaxWithLoss(axis: Int, temperature: Float = 1f): GraphBuilder.Result.Sink1<Batch<IOType.D2>> {
+    val output = when (axis) {
+        0, 1 -> SoftmaxWithLossAxisD2(
+            outputI = inputI,
+            outputJ = inputJ,
+            axis = axis,
+            temperature = temperature,
+        )
+
+        else -> throw IllegalStateException(
+            """
+            invalid parameter.
+            axis: $axis
+            """.trimIndent(),
+        )
+    }
+    return addOutput(
+        output = output,
+        converter = RawD2(inputI, inputJ),
+    )
+}
+
+fun <O> GraphBuilder.Node.D2.softmaxWithLoss(axis: Int, temperature: Float = 1f, converter: GraphBuilder.Node.D2.() -> Converter.D2<O>): GraphBuilder.Result.Sink1<O> {
+    val output = when (axis) {
+        0, 1 -> SoftmaxWithLossAxisD2(
+            outputI = inputI,
+            outputJ = inputJ,
+            axis = axis,
+            temperature = temperature,
+        )
+
+        else -> throw IllegalStateException(
+            """
+            invalid parameter.
+            axis: $axis
+            """.trimIndent(),
+        )
+    }
+    return addOutput(
+        output = output,
+        converter = converter(),
+    )
 }
