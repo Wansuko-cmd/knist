@@ -24,7 +24,7 @@ internal fun generateIOScopeFile(ops: List<OpsInfo>): String = buildString {
     
     package com.wsr.knist.iotype.core
     
-    import com.wsr.knist.BufferScope
+    import com.wsr.knist.buffer.BufferScope
     import com.wsr.knist.iotype.batch.toLocal
     """.trimIndent().also(::appendLine)
     ops.distinctBy { it.fqn }.forEach {

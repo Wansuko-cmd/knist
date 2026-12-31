@@ -2,8 +2,8 @@
 
 package com.wsr.knist.iotype.batch
 
-import com.wsr.knist.BufferScope
 import com.wsr.knist.base.data.DataBuffer
+import com.wsr.knist.buffer.BufferScope
 import com.wsr.knist.iotype.assertContentEquals
 import com.wsr.knist.iotype.core.IOScope
 import com.wsr.knist.iotype.core.IOType

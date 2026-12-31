@@ -1,6 +1,6 @@
 ﻿package com.wsr.knist.iotype.core.linalg
 
-import com.wsr.knist.Backend
+import com.wsr.knist.buffer.Backend
 import com.wsr.knist.iotype.core.D1
 import com.wsr.knist.iotype.core.D2
 import com.wsr.knist.iotype.core.IOType

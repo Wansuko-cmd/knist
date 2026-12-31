@@ -1,6 +1,6 @@
 ﻿package com.wsr.knist.iotype.core.elementwise.compare.where
 
-import com.wsr.knist.Backend
+import com.wsr.knist.buffer.Backend
 import com.wsr.knist.iotype.core.D3
 import com.wsr.knist.iotype.core.IOType
 import com.wsr.knist.scope.annotation.ScopeOp

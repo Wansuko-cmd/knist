@@ -1,6 +1,6 @@
 ﻿package com.wsr.knist.iotype.batch.elementwise.math
 
-import com.wsr.knist.Backend
+import com.wsr.knist.buffer.Backend
 import com.wsr.knist.iotype.batch.Batch
 import com.wsr.knist.iotype.batch.d3
 import com.wsr.knist.iotype.batch.elementwise.operation.minus.minus

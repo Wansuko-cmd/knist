@@ -1,6 +1,6 @@
 ﻿package com.wsr.knist.iotype.batch.linalg
 
-import com.wsr.knist.Backend
+import com.wsr.knist.buffer.Backend
 import com.wsr.knist.iotype.batch.Batch
 import com.wsr.knist.iotype.batch.d1
 import com.wsr.knist.iotype.batch.d2

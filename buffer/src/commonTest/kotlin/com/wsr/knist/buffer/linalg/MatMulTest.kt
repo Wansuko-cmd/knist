@@ -2,8 +2,8 @@
 
 package com.wsr.knist.buffer.linalg
 
-import com.wsr.knist.Backend
 import com.wsr.knist.base.data.DataBuffer
+import com.wsr.knist.buffer.Backend
 import com.wsr.knist.buffer.assertContentEquals
 import com.wsr.knist.buffer.bufferTestRule
 import kotlin.test.Test

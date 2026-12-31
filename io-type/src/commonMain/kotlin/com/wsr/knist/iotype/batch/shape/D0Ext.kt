@@ -1,7 +1,7 @@
 ﻿package com.wsr.knist.iotype.batch.shape
 
-import com.wsr.knist.Backend
 import com.wsr.knist.base.data.DataBuffer
+import com.wsr.knist.buffer.Backend
 import com.wsr.knist.iotype.batch.Batch
 import com.wsr.knist.iotype.batch.d0
 import com.wsr.knist.iotype.batch.d1

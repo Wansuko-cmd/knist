@@ -1,6 +1,6 @@
 ﻿package com.wsr.knist.iotype.batch.elementwise.operation.div
 
-import com.wsr.knist.Backend
+import com.wsr.knist.buffer.Backend
 import com.wsr.knist.iotype.batch.Batch
 import com.wsr.knist.iotype.batch.d2
 import com.wsr.knist.iotype.batch.d3

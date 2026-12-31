@@ -1,6 +1,6 @@
 ﻿package com.wsr.knist.iotype.core.reduction
 
-import com.wsr.knist.Backend
+import com.wsr.knist.buffer.Backend
 import com.wsr.knist.iotype.core.D0
 import com.wsr.knist.iotype.core.IOType
 import com.wsr.knist.scope.annotation.ScopeOp

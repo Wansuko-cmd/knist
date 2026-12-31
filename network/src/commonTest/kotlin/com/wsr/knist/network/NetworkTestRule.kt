@@ -1,8 +1,8 @@
 package com.wsr.knist.network
 
-import com.wsr.knist.Backend
-import com.wsr.knist.BufferScope
 import com.wsr.knist.base.KotlinBackend
+import com.wsr.knist.buffer.Backend
+import com.wsr.knist.buffer.BufferScope
 import com.wsr.knist.iotype.core.IOScope
 import kotlin.time.measureTime
 

@@ -1,7 +1,7 @@
 package com.wsr.knist.iotype
 
-import com.wsr.knist.Backend
 import com.wsr.knist.base.KotlinBackend
+import com.wsr.knist.buffer.Backend
 import kotlin.time.measureTime
 
 fun ioTypeTestRule(evaluate: () -> Unit) {

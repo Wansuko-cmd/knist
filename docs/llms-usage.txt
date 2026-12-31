@@ -44,7 +44,7 @@ dependencies {
 呼び出し側で `loadCPUBackend` / `loadGPUBackend` を明示的に呼んでバックエンドを生成し、`Backend.set()` に渡す。
 
 ```kotlin
-import com.wsr.knist.Backend
+import com.wsr.knist.buffer.Backend
 import com.wsr.knist.base.KotlinBackend
 import com.wsr.knist.gpu.loadGPUBackend
 

@@ -1,7 +1,7 @@
 package com.wsr.knist.iotype.core
 
-import com.wsr.knist.Backend
 import com.wsr.knist.base.data.DataBuffer
+import com.wsr.knist.buffer.Backend
 import com.wsr.knist.iotype.core.elementwise.operation.times.times
 import com.wsr.knist.scope.annotation.ScopeOp
 import kotlin.jvm.JvmName

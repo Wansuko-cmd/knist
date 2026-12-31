@@ -1,6 +1,6 @@
 ﻿package com.wsr.knist.iotype.core.elementwise.operation.minus
 
-import com.wsr.knist.Backend
+import com.wsr.knist.buffer.Backend
 import com.wsr.knist.iotype.core.IOType
 import com.wsr.knist.scope.annotation.ScopeOp
 @ScopeOp

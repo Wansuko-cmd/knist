@@ -1,8 +1,8 @@
 package com.wsr.knist.iotype.batch
 
-import com.wsr.knist.Backend
 import com.wsr.knist.base.data.DataBuffer
 import com.wsr.knist.base.data.indices
+import com.wsr.knist.buffer.Backend
 import com.wsr.knist.iotype.core.IOScope
 import com.wsr.knist.iotype.core.IOType
 import kotlin.jvm.JvmName

@@ -1,7 +1,7 @@
 ﻿package com.wsr.knist.iotype.core.shape
 
-import com.wsr.knist.Backend
 import com.wsr.knist.base.data.DataBuffer
+import com.wsr.knist.buffer.Backend
 import com.wsr.knist.iotype.core.D1
 import com.wsr.knist.iotype.core.D2
 import com.wsr.knist.iotype.core.D3
