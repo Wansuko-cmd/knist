@@ -24,7 +24,7 @@ class ScopeOpProcessor(private val codeGenerator: CodeGenerator) : SymbolProcess
                     aggregating = true,
                     *functions.mapNotNull { it.containingFile }.toTypedArray(),
                 ),
-                packageName = "com.wsr.knist.core",
+                packageName = "com.wsr.knist.iotype.core",
                 fileName = "IOScope",
             )
             val ops = functions.mapNotNull { it.toOpsInfoOrNull() }
@@ -57,7 +57,7 @@ class ScopeOpProcessor(private val codeGenerator: CodeGenerator) : SymbolProcess
             ?.arguments?.firstOrNull()?.value as? String,
     )
 
-    // 例: Batch<IOType.D1> -> com.wsr.knist.batch.Batch<com.wsr.knist.core.IOType.D1>
+    // 例: Batch<IOType.D1> -> com.wsr.knist.iotype.batch.Batch<com.wsr.knist.iotype.core.IOType.D1>
     private fun KSType.toFqnString(): String {
         val fqn = declaration.qualifiedName?.asString() ?: declaration.simpleName.asString()
         val args = when {

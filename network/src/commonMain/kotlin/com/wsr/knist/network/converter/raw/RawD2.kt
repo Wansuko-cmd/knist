@@ -1,7 +1,7 @@
 ﻿package com.wsr.knist.network.converter.raw
 
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.core.IOType
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.core.IOType
 import com.wsr.knist.network.converter.Converter
 import kotlinx.serialization.Serializable
 

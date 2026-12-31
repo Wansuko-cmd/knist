@@ -1,9 +1,9 @@
 package com.wsr.knist.network.process.reshape
 
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.batch.elementwise.operation.times.times
-import com.wsr.knist.core.IOScope
-import com.wsr.knist.core.IOType
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.batch.elementwise.operation.times.times
+import com.wsr.knist.iotype.core.IOScope
+import com.wsr.knist.iotype.core.IOType
 import com.wsr.knist.network.Graph
 import com.wsr.knist.network.GraphBuilder
 import com.wsr.knist.network.GraphEnv

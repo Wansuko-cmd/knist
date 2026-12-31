@@ -1,8 +1,8 @@
 package com.wsr.knist.network.process.compute.norm.minmax
 
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.core.IOScope
-import com.wsr.knist.core.IOType
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.core.IOScope
+import com.wsr.knist.iotype.core.IOType
 import com.wsr.knist.network.GraphEnv
 import com.wsr.knist.network.process.Compute
 import kotlin.uuid.Uuid

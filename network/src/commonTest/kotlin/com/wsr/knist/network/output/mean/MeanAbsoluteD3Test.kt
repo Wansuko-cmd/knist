@@ -2,11 +2,11 @@
 
 package com.wsr.knist.network.output.mean
 
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.core.IOType
-import com.wsr.knist.core.d3
-import com.wsr.knist.core.get
-import com.wsr.knist.core.unwrap
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.core.IOType
+import com.wsr.knist.iotype.core.d3
+import com.wsr.knist.iotype.core.get
+import com.wsr.knist.iotype.core.unwrap
 import com.wsr.knist.network.networkScopeTestRule
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -1,10 +1,10 @@
 package com.wsr.knist.network.optimizer
 
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.core.IOScope
-import com.wsr.knist.core.IOType
-import com.wsr.knist.core.elementwise.operation.div.div
-import com.wsr.knist.core.elementwise.operation.plus.plus
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.core.IOScope
+import com.wsr.knist.iotype.core.IOType
+import com.wsr.knist.iotype.core.elementwise.operation.div.div
+import com.wsr.knist.iotype.core.elementwise.operation.plus.plus
 import kotlinx.serialization.Serializable
 
 interface Optimizer {

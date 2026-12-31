@@ -1,10 +1,10 @@
 package com.wsr.knist.network.initializer
 
-import com.wsr.knist.core.IOType
-import com.wsr.knist.core.d1
-import com.wsr.knist.core.d2
-import com.wsr.knist.core.d3
-import com.wsr.knist.core.d4
+import com.wsr.knist.iotype.core.IOType
+import com.wsr.knist.iotype.core.d1
+import com.wsr.knist.iotype.core.d2
+import com.wsr.knist.iotype.core.d3
+import com.wsr.knist.iotype.core.d4
 import com.wsr.knist.network.nextFloat
 import kotlin.math.sqrt
 import kotlin.random.Random

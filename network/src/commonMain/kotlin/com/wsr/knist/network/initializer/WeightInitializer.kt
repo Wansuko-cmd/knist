@@ -1,6 +1,6 @@
 package com.wsr.knist.network.initializer
 
-import com.wsr.knist.core.IOType
+import com.wsr.knist.iotype.core.IOType
 
 /**
  * @param input 層の入力の形状

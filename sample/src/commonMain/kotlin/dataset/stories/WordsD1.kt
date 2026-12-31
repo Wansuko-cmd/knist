@@ -1,11 +1,11 @@
 package dataset.stories
 
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.batch.shape.toBatch
-import com.wsr.knist.batch.shape.toList
-import com.wsr.knist.core.IOType
-import com.wsr.knist.core.d1
-import com.wsr.knist.core.unwrap
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.batch.shape.toBatch
+import com.wsr.knist.iotype.batch.shape.toList
+import com.wsr.knist.iotype.core.IOType
+import com.wsr.knist.iotype.core.d1
+import com.wsr.knist.iotype.core.unwrap
 import com.wsr.knist.network.converter.Converter
 import kotlinx.serialization.Serializable
 

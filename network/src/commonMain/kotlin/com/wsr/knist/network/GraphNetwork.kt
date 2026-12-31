@@ -3,10 +3,10 @@
 package com.wsr.knist.network
 
 import com.wsr.knist.base.data.DataBuffer
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.core.IOScope
-import com.wsr.knist.core.IOType
-import com.wsr.knist.core.launch
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.core.IOScope
+import com.wsr.knist.iotype.core.IOType
+import com.wsr.knist.iotype.core.launch
 import com.wsr.knist.network.initializer.WeightInitializer
 import com.wsr.knist.network.optimizer.Optimizer
 import com.wsr.knist.network.process.Compute

@@ -1,8 +1,8 @@
 package com.wsr.knist.network.output
 
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.core.IOScope
-import com.wsr.knist.core.IOType
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.core.IOScope
+import com.wsr.knist.iotype.core.IOType
 import kotlinx.serialization.Serializable
 
 data class TResult<T : IOType>(val loss: IOType.D0, val delta: Batch<T>)

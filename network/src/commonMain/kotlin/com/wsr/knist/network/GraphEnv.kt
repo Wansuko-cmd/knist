@@ -1,9 +1,9 @@
 package com.wsr.knist.network
 
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.batch.elementwise.operation.plus.plus
-import com.wsr.knist.core.IOScope
-import com.wsr.knist.core.IOType
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.batch.elementwise.operation.plus.plus
+import com.wsr.knist.iotype.core.IOScope
+import com.wsr.knist.iotype.core.IOType
 import kotlin.jvm.JvmInline
 
 @JvmInline

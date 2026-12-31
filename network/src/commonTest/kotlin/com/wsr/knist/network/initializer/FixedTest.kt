@@ -2,7 +2,7 @@
 
 package com.wsr.knist.network.initializer
 
-import com.wsr.knist.core.unwrap
+import com.wsr.knist.iotype.core.unwrap
 import com.wsr.knist.network.networkTestRule
 import kotlin.test.Test
 import kotlin.test.assertEquals

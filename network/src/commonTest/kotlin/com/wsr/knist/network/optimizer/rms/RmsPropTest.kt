@@ -2,13 +2,13 @@
 
 package com.wsr.knist.network.optimizer.rms
 
-import com.wsr.knist.core.IOType
-import com.wsr.knist.core.d1
-import com.wsr.knist.core.d2
-import com.wsr.knist.core.d3
-import com.wsr.knist.core.d4
-import com.wsr.knist.core.get
-import com.wsr.knist.core.unwrap
+import com.wsr.knist.iotype.core.IOType
+import com.wsr.knist.iotype.core.d1
+import com.wsr.knist.iotype.core.d2
+import com.wsr.knist.iotype.core.d3
+import com.wsr.knist.iotype.core.d4
+import com.wsr.knist.iotype.core.get
+import com.wsr.knist.iotype.core.unwrap
 import com.wsr.knist.network.networkScopeTestRule
 import com.wsr.knist.network.optimizer.Scheduler
 import kotlin.test.Test

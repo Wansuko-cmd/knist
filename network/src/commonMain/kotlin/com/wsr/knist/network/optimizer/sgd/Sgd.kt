@@ -1,9 +1,9 @@
 package com.wsr.knist.network.optimizer.sgd
 
-import com.wsr.knist.core.IOScope
-import com.wsr.knist.core.IOType
-import com.wsr.knist.core.elementwise.operation.minus.minus
-import com.wsr.knist.core.elementwise.operation.times.times
+import com.wsr.knist.iotype.core.IOScope
+import com.wsr.knist.iotype.core.IOType
+import com.wsr.knist.iotype.core.elementwise.operation.minus.minus
+import com.wsr.knist.iotype.core.elementwise.operation.times.times
 import com.wsr.knist.network.optimizer.Optimizer
 import com.wsr.knist.network.optimizer.Scheduler
 import kotlinx.serialization.Serializable

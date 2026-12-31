@@ -2,12 +2,12 @@
 
 package com.wsr.knist.network.process.compute.norm.batch
 
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.batch.get
-import com.wsr.knist.core.IOType
-import com.wsr.knist.core.d3
-import com.wsr.knist.core.get
-import com.wsr.knist.core.unwrap
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.batch.get
+import com.wsr.knist.iotype.core.IOType
+import com.wsr.knist.iotype.core.d3
+import com.wsr.knist.iotype.core.get
+import com.wsr.knist.iotype.core.unwrap
 import com.wsr.knist.network.GraphEnv
 import com.wsr.knist.network.networkScopeTestRule
 import com.wsr.knist.network.process.compute.norm.batch.BatchNormAxisD3

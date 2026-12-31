@@ -1,8 +1,8 @@
 package dataset.iris
 
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.batch.d1
-import com.wsr.knist.core.IOType
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.batch.d1
+import com.wsr.knist.iotype.core.IOType
 import dataset.resource
 import okio.FileSystem
 import okio.SYSTEM

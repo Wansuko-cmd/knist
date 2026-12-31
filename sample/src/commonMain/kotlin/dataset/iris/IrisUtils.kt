@@ -1,12 +1,12 @@
 package dataset.iris
 
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.batch.elementwise.compare.eq
-import com.wsr.knist.batch.reduction.maxIndex
-import com.wsr.knist.batch.shape.toD1
-import com.wsr.knist.core.IOType
-import com.wsr.knist.core.reduction.sum
-import com.wsr.knist.core.unwrap
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.batch.elementwise.compare.eq
+import com.wsr.knist.iotype.batch.reduction.maxIndex
+import com.wsr.knist.iotype.batch.shape.toD1
+import com.wsr.knist.iotype.core.IOType
+import com.wsr.knist.iotype.core.reduction.sum
+import com.wsr.knist.iotype.core.unwrap
 import com.wsr.knist.network.Network
 import com.wsr.knist.network.converter.raw.RawD1
 import com.wsr.knist.network.create

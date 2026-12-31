@@ -1,9 +1,9 @@
 package dataset.mnist
 
-import com.wsr.knist.batch.Batch
-import com.wsr.knist.batch.d1
-import com.wsr.knist.batch.d3
-import com.wsr.knist.core.IOType
+import com.wsr.knist.iotype.batch.Batch
+import com.wsr.knist.iotype.batch.d1
+import com.wsr.knist.iotype.batch.d3
+import com.wsr.knist.iotype.core.IOType
 import dataset.resource
 import okio.BufferedSource
 import okio.FileSystem
