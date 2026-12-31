@@ -35,7 +35,7 @@ internal fun generateIOScopeFile(ops: List<OpsInfo>): String = buildString {
 
     """
     @Suppress("NOTHING_TO_INLINE")
-    class IOScope(val bufferScope: BufferScope) : IOScopeImpl {
+    class IOScope(val bufferScope: BufferScope) : IOScopeImpl() {
         override val scope: IOScope = this
 
         companion object {

@@ -13,7 +13,6 @@ import com.wsr.knist.scope.annotation.ScopeOpDefault
 import kotlin.jvm.JvmName
 
 @JvmName("batchD2sMatMulD2")
-@ScopeOp
 fun Batch<IOType.D2>.matMul(other: IOType.D2, @ScopeOpDefault("false") transA: Boolean = false, @ScopeOpDefault("false") transB: Boolean = false): Batch<IOType.D2.Global> {
     val x = if (transA) this.transpose() else this
     val m = x.i
