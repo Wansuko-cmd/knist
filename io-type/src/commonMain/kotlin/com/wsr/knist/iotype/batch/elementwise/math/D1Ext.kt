@@ -41,7 +41,6 @@ fun Batch<IOType.D1>.pow(n: Int): Batch<IOType.D1.Global> {
 fun Batch<IOType.D1>.sigmoid(): Batch<IOType.D1.Global> = Batch.d1(size, shape, Backend.sigmoid(value))
 
 @JvmName("batchD1sSoftmax")
-@ScopeOp
 fun Batch<IOType.D1>.softmax(): Batch<IOType.D1.Global> {
     val result = toD2().softmax(axis = 1).value
     return Batch.d1(size, shape, result)
@@ -55,5 +54,4 @@ fun Batch<IOType.D1>.sqrt(@ScopeOpDefault("1e-7f") e: Float = 1e-7f): Batch<IOTy
 }
 
 @JvmName("batchD1sTanh")
-@ScopeOp
 fun Batch<IOType.D1>.tanh(): Batch<IOType.D1.Global> = 2f * (this * 2f).sigmoid() - 1f

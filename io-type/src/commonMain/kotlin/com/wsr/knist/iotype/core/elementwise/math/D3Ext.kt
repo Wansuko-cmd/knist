@@ -30,7 +30,6 @@ fun IOType.D3.pow(n: Int): IOType.D3.Global {
     return IOType.D3(shape = shape, value = result)
 }
 
-@ScopeOp
 fun IOType.D3.softmax(): IOType.D3.Global {
     val max = max()
     val exp = (this - max).exp()
@@ -38,7 +37,6 @@ fun IOType.D3.softmax(): IOType.D3.Global {
     return exp / sum
 }
 
-@ScopeOp
 fun IOType.D3.softmax(axis: Int): IOType.D3.Global {
     val axis1 = when (axis) {
         0 -> 1

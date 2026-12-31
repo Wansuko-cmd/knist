@@ -25,6 +25,7 @@ internal fun generateIOScopeFile(ops: List<OpsInfo>): String = buildString {
     package com.wsr.knist.iotype.core
     
     import com.wsr.knist.buffer.BufferScope
+    import com.wsr.knist.iotype.IOScopeImpl
     import com.wsr.knist.iotype.batch.toLocal
     """.trimIndent().also(::appendLine)
     ops.distinctBy { it.fqn }.forEach {
@@ -34,7 +35,8 @@ internal fun generateIOScopeFile(ops: List<OpsInfo>): String = buildString {
 
     """
     @Suppress("NOTHING_TO_INLINE")
-    class IOScope(val bufferScope: BufferScope) {
+    class IOScope(val bufferScope: BufferScope) : IOScopeImpl() {
+        override val scope: IOScope = this
 
         companion object {
             // 二重ラップ防止用(context parameterで優先順位を整える)

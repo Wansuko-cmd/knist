@@ -30,7 +30,6 @@ fun IOType.D4.pow(n: Int): IOType.D4.Global {
     return IOType.D4(shape = shape, value = result)
 }
 
-@ScopeOp
 fun IOType.D4.softmax(): IOType.D4.Global {
     val max = max()
     val exp = (this - max).exp()
@@ -38,7 +37,6 @@ fun IOType.D4.softmax(): IOType.D4.Global {
     return exp / sum
 }
 
-@ScopeOp
 fun IOType.D4.softmax(axis: Int): IOType.D4.Global {
     val axis1 = when (axis) {
         0 -> 1
