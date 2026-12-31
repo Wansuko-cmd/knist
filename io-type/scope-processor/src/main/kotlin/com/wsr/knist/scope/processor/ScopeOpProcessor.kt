@@ -62,6 +62,7 @@ class ScopeOpProcessor(private val codeGenerator: CodeGenerator) : SymbolProcess
         val fqn = declaration.qualifiedName?.asString() ?: declaration.simpleName.asString()
         val args = when {
             arguments.isEmpty() -> ""
+
             else -> arguments.joinToString(prefix = "<", separator = ", ", postfix = ">") { arg ->
                 when (arg.variance) {
                     Variance.STAR -> "*"

@@ -1,13 +1,7 @@
 package com.wsr.knist.scope.processor
 
 // 例: $modifiers fun $receiver.$fqn($params): $returnType
-internal data class OpsInfo(
-    val fqn: String,
-    val modifiers: String,
-    val receiver: String?,
-    val params: List<Param>,
-    val returnType: String,
-) {
+internal data class OpsInfo(val fqn: String, val modifiers: String, val receiver: String?, val params: List<Param>, val returnType: String) {
     val alias = "_" + fqn.removePrefix("com.wsr.knist.").replace('.', '_')
     val shouldBeLocal = returnType.removeSuffix(">").endsWith(".Global")
 
@@ -20,11 +14,7 @@ internal data class OpsInfo(
     }
 }
 
-internal data class Param(
-    val name: String,
-    val type: String,
-    val default: String?,
-) {
+internal data class Param(val name: String, val type: String, val default: String?) {
     val declaration = "$name: $type" + if (default != null) " = $default" else ""
 }
 
