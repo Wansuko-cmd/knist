@@ -22,7 +22,7 @@ import com.wsr.knist.network.process.compute.affine.AffineD2
 import com.wsr.knist.network.process.compute.affine.affine
 import com.wsr.knist.network.process.compute.bias.BiasD1
 import com.wsr.knist.network.process.compute.bias.bias
-import com.wsr.knist.network.process.compute.scale.ScaleAxisD3
+import com.wsr.knist.network.process.compute.scale.ScaleD3
 import com.wsr.knist.network.process.compute.scale.scale
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD1ToD2
 import com.wsr.knist.network.process.reshape.reshape.ReshapeD1ToD3
@@ -156,7 +156,7 @@ class NetworkReplaceTest {
 
     @Test
     fun `replace_ComputeD3=層をDSLで差し替えられる`() = networkTestRule {
-        val replaced = createD3Network().replace<ScaleAxisD3>(
+        val replaced = createD3Network().replace<ScaleD3>(
             condition = { it.id == "mid" },
         ) { scale(axis = 2, initializer = Fixed(2f)) }
 
