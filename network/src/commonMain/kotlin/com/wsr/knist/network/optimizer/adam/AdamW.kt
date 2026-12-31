@@ -8,6 +8,7 @@ import com.wsr.knist.iotype.core.d3
 import com.wsr.knist.iotype.core.d4
 import com.wsr.knist.network.optimizer.Optimizer
 import com.wsr.knist.network.optimizer.Scheduler
+import com.wsr.knist.network.optimizer.accumulate
 import kotlin.math.pow
 import kotlinx.serialization.Serializable
 
@@ -28,9 +29,8 @@ data class AdamW(
         rms = rms,
         decay = decay,
         maxNorm = maxNorm,
-        stepUnit = stepUnit,
         shape = listOf(i),
-    )
+    ).accumulate(stepUnit)
 
     override fun d2(i: Int, j: Int): Optimizer.D2 = AdamWD2(
         scheduler = scheduler,
@@ -38,9 +38,8 @@ data class AdamW(
         rms = rms,
         decay = decay,
         maxNorm = maxNorm,
-        stepUnit = stepUnit,
         shape = listOf(i, j),
-    )
+    ).accumulate(stepUnit)
 
     override fun d3(i: Int, j: Int, k: Int): Optimizer.D3 = AdamWD3(
         scheduler = scheduler,
@@ -48,9 +47,8 @@ data class AdamW(
         rms = rms,
         decay = decay,
         maxNorm = maxNorm,
-        stepUnit = stepUnit,
         shape = listOf(i, j, k),
-    )
+    ).accumulate(stepUnit)
 
     override fun d4(i: Int, j: Int, k: Int, l: Int): Optimizer.D4 = AdamWD4(
         scheduler = scheduler,
@@ -58,9 +56,8 @@ data class AdamW(
         rms = rms,
         decay = decay,
         maxNorm = maxNorm,
-        stepUnit = stepUnit,
         shape = listOf(i, j, k, l),
-    )
+    ).accumulate(stepUnit)
 }
 
 @Serializable
@@ -70,9 +67,8 @@ internal data class AdamWD1(
     private val rms: Float,
     private val decay: Float,
     private val maxNorm: Float,
-    private val stepUnit: Int,
     private val shape: List<Int>,
-) : Optimizer.D1(maxNorm, stepUnit) {
+) : Optimizer.D1(maxNorm) {
     private var m: IOType.D1.Global = IOType.d1(shape)
     private var v: IOType.D1.Global = IOType.d1(shape)
     private var t: Int = 0
@@ -98,9 +94,8 @@ internal data class AdamWD2(
     private val rms: Float,
     private val decay: Float,
     private val maxNorm: Float,
-    private val stepUnit: Int,
     private val shape: List<Int>,
-) : Optimizer.D2(maxNorm, stepUnit) {
+) : Optimizer.D2(maxNorm) {
     private var m: IOType.D2.Global = IOType.d2(shape)
     private var v: IOType.D2.Global = IOType.d2(shape)
     private var t: Int = 0
@@ -126,9 +121,8 @@ internal data class AdamWD3(
     private val rms: Float,
     private val decay: Float,
     private val maxNorm: Float,
-    private val stepUnit: Int,
     private val shape: List<Int>,
-) : Optimizer.D3(maxNorm, stepUnit) {
+) : Optimizer.D3(maxNorm) {
     private var m: IOType.D3.Global = IOType.d3(shape)
     private var v: IOType.D3.Global = IOType.d3(shape)
     private var t: Int = 0
@@ -154,9 +148,8 @@ internal data class AdamWD4(
     private val rms: Float,
     private val decay: Float,
     private val maxNorm: Float,
-    private val stepUnit: Int,
     private val shape: List<Int>,
-) : Optimizer.D4(maxNorm, stepUnit) {
+) : Optimizer.D4(maxNorm) {
     private var m: IOType.D4 = IOType.d4(shape)
     private var v: IOType.D4 = IOType.d4(shape)
     private var t: Int = 0
