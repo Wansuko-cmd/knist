@@ -43,6 +43,29 @@ class NetworkSerializerTest {
     private val paddingInput = Batch.of(IOType.d2(2, 3) { i, j -> i * 3f + j })
 
     @Test
+    fun `JSON=クリップと累積を重ねたOptimizerの状態を復元できる`() = networkTestRule {
+        val original = Network.create(
+            port = port(RawD1(3)),
+            optimizer = Sgd(scheduler = Scheduler.Fix(rate = 0.01f), maxNorm = 1f, stepUnit = 2),
+            initializer = Fixed(0.5f),
+        ) { builder ->
+            builder.affine(neuron = 2).meanSquare()
+        }
+        val label = Batch.of(IOType.d1(1f, 0f))
+
+        runTest {
+            // 累積の途中(accが残っている状態)で保存する
+            original.train(input = input, label = label)
+            val restored = Network.Src1.Sink1.fromJson<Batch<IOType.D1>, Batch<IOType.D1>>(original.toJson())
+
+            original.train(input = input, label = label)
+            restored.train(input = input, label = label)
+
+            assertContentEquals(expected = original.expect(input), actual = restored.expect(input))
+        }
+    }
+
+    @Test
     fun `JSON=文字列にシリアライズして復元できる`() = networkTestRule {
         val original = createNetwork()
         val restored = Network.Src1.Sink1.fromJson<Batch<IOType.D1>, Batch<IOType.D1>>(original.toJson())

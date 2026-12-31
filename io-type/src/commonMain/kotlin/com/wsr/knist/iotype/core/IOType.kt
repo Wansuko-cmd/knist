@@ -3,6 +3,9 @@
 package com.wsr.knist.iotype.core
 
 import com.wsr.knist.base.data.DataBuffer
+import com.wsr.knist.base.data.indices
+import com.wsr.knist.buffer.Backend
+import com.wsr.knist.scope.annotation.ScopeOp
 import kotlin.jvm.JvmName
 import kotlinx.serialization.Serializable
 
@@ -359,3 +362,31 @@ fun IOType.Companion.d4(shape: List<Int>, value: List<Float>): IOType.D4.Global 
 
 @JvmName("d4WithElements")
 fun IOType.Companion.d4(vararg elements: IOType.D3): IOType.D4.Global = d4Impl(*elements)
+
+@ScopeOp
+fun IOType.D1.clone(): IOType.D1.Global {
+    val result = DataBuffer.create(size)
+    Backend.copyInto(x = value, y = result, indices = value.indices)
+    return IOType.D1(value = result)
+}
+
+@ScopeOp
+fun IOType.D2.clone(): IOType.D2.Global {
+    val result = DataBuffer.create(size)
+    Backend.copyInto(x = value, y = result, indices = value.indices)
+    return IOType.D2(shape = shape, value = result)
+}
+
+@ScopeOp
+fun IOType.D3.clone(): IOType.D3.Global {
+    val result = DataBuffer.create(size)
+    Backend.copyInto(x = value, y = result, indices = value.indices)
+    return IOType.D3(shape = shape, value = result)
+}
+
+@ScopeOp
+fun IOType.D4.clone(): IOType.D4.Global {
+    val result = DataBuffer.create(size)
+    Backend.copyInto(x = value, y = result, indices = value.indices)
+    return IOType.D4(shape = shape, value = result)
+}
