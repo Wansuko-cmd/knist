@@ -14,12 +14,12 @@ import com.wsr.knist.network.optimizer.Scheduler
 import com.wsr.knist.network.optimizer.sgd.Sgd
 import kotlin.test.Test
 
-class AffineD2Test {
+class AffineAxis1D2Test {
     val target
-        get() = AffineD2(
-            channel = 2,
+        get() = AffineAxis1D2(
+            inputI = 2,
             inputJ = 3,
-            outputJ = 4,
+            neuron = 4,
             optimizer = Sgd(scheduler = Scheduler.Fix(rate = 0.01f)).d2(3, 4),
             weight = IOType.d2(3, 4) { i, j -> i * 2f + j },
         )

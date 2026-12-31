@@ -100,8 +100,9 @@ import com.wsr.knist.network.process.compute.activation.swish.SwishD3
 import com.wsr.knist.network.process.compute.activation.tanh.TanhD1
 import com.wsr.knist.network.process.compute.activation.tanh.TanhD2
 import com.wsr.knist.network.process.compute.activation.tanh.TanhD3
+import com.wsr.knist.network.process.compute.affine.AffineAxis0D2
+import com.wsr.knist.network.process.compute.affine.AffineAxis1D2
 import com.wsr.knist.network.process.compute.affine.AffineD1
-import com.wsr.knist.network.process.compute.affine.AffineD2
 import com.wsr.knist.network.process.compute.attention.AttentionD2
 import com.wsr.knist.network.process.compute.attention.AttentionD2Bias
 import com.wsr.knist.network.process.compute.bias.BiasD1
@@ -282,7 +283,8 @@ private val buildInSerializersModule = SerializersModule {
     polymorphic(Process::class) {
         // Affine
         subclass(AffineD1::class)
-        subclass(AffineD2::class)
+        subclass(AffineAxis0D2::class)
+        subclass(AffineAxis1D2::class)
 
         // Attention
         subclass(AttentionD2::class)

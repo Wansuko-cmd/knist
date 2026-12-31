@@ -154,13 +154,13 @@ class TinyStoriesTest {
                     .skip {
                         this
                             .layerNorm(axis = 1).scale(axis = 1).bias(axis = 1)
-                            .affine(FFN_DIM).bias(axis = 1).swish()
-                            .affine(EMBEDDING_DIM).bias(axis = 1)
+                            .affine(FFN_DIM, axis = 1).bias(axis = 1).swish()
+                            .affine(EMBEDDING_DIM, axis = 1).bias(axis = 1)
                             .dropout(0.9f)
                     }
             }
             .layerNorm(axis = 1).scale(axis = 1).bias(axis = 1)
-            .affine(words.size)
+            .affine(words.size, axis = 1)
             .softmaxWithLoss(
                 axis = 1,
                 converter = {

@@ -92,13 +92,13 @@ fun createTinyStoriesModel(seed: Int? = null): Network.Src1.Sink1<List<List<Stri
                     .skip {
                         this
                             .layerNorm(axis = 1).scale(axis = 1).bias(axis = 1)
-                            .affine(neuron = FFN_DIM).bias(axis = 1).swish()
-                            .affine(neuron = EMBEDDING_DIM).bias(axis = 1)
+                            .affine(neuron = FFN_DIM, axis = 1).bias(axis = 1).swish()
+                            .affine(neuron = EMBEDDING_DIM, axis = 1).bias(axis = 1)
                             .dropout(ratio = 0.9f)
                     }
             }
             .layerNorm(axis = 1).scale(axis = 1).bias(axis = 1)
-            .affine(neuron = words.size)
+            .affine(neuron = words.size, axis = 1)
             .softmaxWithLoss(
                 axis = 1,
                 converter = {

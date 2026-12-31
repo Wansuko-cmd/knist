@@ -104,7 +104,7 @@ class MnistTest {
                     this.rmsNorm(axis = 1).attention(numOfHeads = 4).dropout(ratio = 0.9f, seed = 0)
                 }
                     .skip {
-                        this.rmsNorm(axis = 1).affine(neuron = 64).biasD2(axis = 1).swish().affine(neuron = 32).biasD2(axis = 1)
+                        this.rmsNorm(axis = 1).affine(neuron = 64, axis = 1).biasD2(axis = 1).swish().affine(neuron = 32, axis = 1).biasD2(axis = 1)
                     }
             }
             .reshapeToD1()
