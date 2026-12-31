@@ -18,51 +18,51 @@ class BiasD3(
     override val inputI: Int,
     override val inputJ: Int,
     override val inputK: Int,
-    private var optimizer: Optimizer.D3,
-    private var weight: IOType.D3.Global,
+    private val axis: Int,
+    private var optimizer: Optimizer.D1,
+    private var weight: IOType.D1.Global,
     override val id: String = Uuid.random().toString(),
 ) : Compute.D3() {
     override val outputI: Int get() = inputI
     override val outputJ: Int get() = inputJ
     override val outputK: Int get() = inputK
-    override fun IOScope.expect(input: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D3> = input + weight
+    private val sumAxis1 = when (axis) {
+        0 -> 1
+        else -> 0
+    }
+    private val sumAxis2 = when (axis) {
+        0, 1 -> 1
+        else -> 0
+    }
+
+    override fun IOScope.expect(input: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D3> = input.plus(other = weight, axis = axis)
 
     override fun IOScope.train(input: Batch<IOType.D3>, env: GraphEnv, calcDelta: IOScope.(Batch<IOType.D3>) -> Batch<IOType.D3>): Batch<IOType.D3> {
-        val output = input + weight
+        val output = input.plus(other = weight, axis = axis)
         val delta = calcDelta(output)
-        weight = optimizer.adapt(weight = weight.toLocal(), dw = delta).toGlobal()
+        weight = optimizer.adapt(weight = weight.toLocal(), dw = delta.sum(sumAxis1).sum(sumAxis2)).toGlobal()
         return delta
     }
 
     override fun update(optimizer: Optimizer) {
-        this.optimizer = optimizer.d3(i = inputI, j = inputJ, k = inputK)
+        val inputT = when (axis) {
+            0 -> inputI
+            1 -> inputJ
+            else -> inputK
+        }
+        this.optimizer = optimizer.d1(i = inputT)
     }
 }
 
-fun GraphBuilder.Node.D3.bias(axis: Int? = null, optimizer: Optimizer = this.optimizer, initializer: WeightInitializer = Fixed(0f), id: String = Uuid.random().toString()): GraphBuilder.Node.D3 {
+fun GraphBuilder.Node.D3.bias(axis: Int, optimizer: Optimizer = this.optimizer, initializer: WeightInitializer = Fixed(0f), id: String = Uuid.random().toString()): GraphBuilder.Node.D3 {
     val process = when (axis) {
-        null -> BiasD3(
-            inputI = inputI,
-            inputJ = inputJ,
-            inputK = inputK,
-            optimizer = optimizer.d3(inputI, inputJ, inputK),
-            weight = initializer.d3(
-                input = listOf(inputI, inputJ, inputK),
-                output = listOf(inputI, inputJ, inputK),
-                i = inputI,
-                j = inputJ,
-                k = inputK,
-            ),
-            id = id,
-        )
-
         0, 1, 2 -> {
             val inputT = when (axis) {
                 0 -> inputI
                 1 -> inputJ
                 else -> inputK
             }
-            BiasAxisD3(
+            BiasD3(
                 inputI = inputI,
                 inputJ = inputJ,
                 inputK = inputK,

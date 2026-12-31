@@ -17,8 +17,8 @@ import com.wsr.knist.network.optimizer.freeze.Freeze
 import com.wsr.knist.network.optimizer.sgd.Sgd
 import com.wsr.knist.network.output.Output
 import com.wsr.knist.network.output.mean.meanSquare
+import com.wsr.knist.network.process.compute.affine.AffineAxis1D2
 import com.wsr.knist.network.process.compute.affine.AffineD1
-import com.wsr.knist.network.process.compute.affine.AffineD2
 import com.wsr.knist.network.process.compute.affine.affine
 import com.wsr.knist.network.process.compute.bias.BiasD1
 import com.wsr.knist.network.process.compute.bias.bias
@@ -56,7 +56,7 @@ class NetworkReplaceTest {
         optimizer = optimizer,
         initializer = Fixed(0.5f),
     ) { builder ->
-        builder.affine(neuron = 4, id = "mid").meanSquare()
+        builder.affine(neuron = 4, axis = 1, id = "mid").meanSquare()
     }
 
     private fun createD3Network(): Network.Src1.Sink1<Batch<IOType.D3>, Batch<IOType.D1>> = Network.create(
@@ -64,7 +64,7 @@ class NetworkReplaceTest {
         optimizer = optimizer,
         initializer = Fixed(0.5f),
     ) { builder ->
-        builder.scale(id = "mid").reshapeToD1().meanSquare()
+        builder.scale(axis = 2, id = "mid").reshapeToD1().meanSquare()
     }
 
     private fun createD3OutputNetwork(): Network.Src1.Sink1<Batch<IOType.D3>, Batch<IOType.D3>> = Network.create(
@@ -72,7 +72,7 @@ class NetworkReplaceTest {
         optimizer = optimizer,
         initializer = Fixed(0.5f),
     ) { builder ->
-        builder.scale(id = "mid").meanSquare()
+        builder.scale(axis = 2, id = "mid").meanSquare()
     }
 
     private val inputD1 = Batch.of(IOType.d1(1f, 2f, 3f))
@@ -135,17 +135,17 @@ class NetworkReplaceTest {
 
     @Test
     fun `replace_ComputeD2=層をDSLで差し替えられる`() = networkTestRule {
-        val replaced = createD2Network().replace<AffineD2>(
+        val replaced = createD2Network().replace<AffineAxis1D2>(
             initializer = Fixed(1f),
             condition = { it.id == "mid" },
-        ) { affine(neuron = 4) }
+        ) { affine(neuron = 4, axis = 1) }
 
         val expected = Network.create(
             port = port(RawD2(2, 3)),
             optimizer = optimizer,
             initializer = Fixed(0.5f),
         ) { builder ->
-            builder.affine(neuron = 4, initializer = Fixed(1f)).meanSquare()
+            builder.affine(neuron = 4, axis = 1, initializer = Fixed(1f)).meanSquare()
         }
 
         runTest {
@@ -158,14 +158,14 @@ class NetworkReplaceTest {
     fun `replace_ComputeD3=層をDSLで差し替えられる`() = networkTestRule {
         val replaced = createD3Network().replace<ScaleD3>(
             condition = { it.id == "mid" },
-        ) { scale(initializer = Fixed(2f)) }
+        ) { scale(axis = 2, initializer = Fixed(2f)) }
 
         val expected = Network.create(
             port = port(RawD3(2, 2, 2)),
             optimizer = optimizer,
             initializer = Fixed(0.5f),
         ) { builder ->
-            builder.scale(initializer = Fixed(2f)).reshapeToD1().meanSquare()
+            builder.scale(axis = 2, initializer = Fixed(2f)).reshapeToD1().meanSquare()
         }
 
         runTest {

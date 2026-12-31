@@ -15,12 +15,22 @@ import com.wsr.knist.network.optimizer.sgd.Sgd
 import kotlin.test.Test
 
 class ScaleD2Test {
-    val target
+    val target0
         get() = ScaleD2(
             inputI = 2,
             inputJ = 2,
-            optimizer = Sgd(Scheduler.Fix(0.01f)).d2(2, 2),
-            weight = IOType.d2(2, 2) { i, j -> i * 2f + j },
+            axis = 0,
+            optimizer = Sgd(Scheduler.Fix(0.01f)).d1(2),
+            weight = IOType.d1(2) { it.toFloat() },
+        )
+
+    val target1
+        get() = ScaleD2(
+            inputI = 2,
+            inputJ = 2,
+            axis = 1,
+            optimizer = Sgd(Scheduler.Fix(0.01f)).d1(2),
+            weight = IOType.d1(2) { it.toFloat() },
         )
 
     val input
@@ -36,37 +46,72 @@ class ScaleD2Test {
         )
 
     @Test
-    fun `expect=スケール項`() = networkScopeTestRule {
-        val actual = with(target) { _expect(input = input, env = GraphEnv()) } as Batch<IOType.D2>
+    fun `Axis0_expect=axis0で共通のスケール項`() = networkScopeTestRule {
+        val actual = with(target0) { _expect(input = input, env = GraphEnv()) } as Batch<IOType.D2>
 
-        assertContentEquals(expected = IOType.d1(0f, 2f), actual = actual[0][0])
-        assertContentEquals(expected = IOType.d1(0f, 9f), actual = actual[0][1])
-        assertContentEquals(expected = IOType.d1(0f, -2f), actual = actual[1][0], absoluteTolerance = 1e-4f)
-        assertContentEquals(expected = IOType.d1(0f, -3f), actual = actual[1][1], absoluteTolerance = 1e-4f)
+        assertContentEquals(expected = IOType.d1(0f, 0f), actual = actual[0][0])
+        assertContentEquals(expected = IOType.d1(0f, 3f), actual = actual[0][1])
+        assertContentEquals(expected = IOType.d1(0f, 0f), actual = actual[1][0], absoluteTolerance = 1e-4f)
+        assertContentEquals(expected = IOType.d1(0f, -1f), actual = actual[1][1], absoluteTolerance = 1e-4f)
     }
 
     @Test
-    fun `train=逆伝播を行い勾配を返す`() = networkScopeTestRule {
-        val actual = with(target) {
+    fun `Axis0_train=Axis0で共通の勾配を伝播`() = networkScopeTestRule {
+        val actual = with(target0) {
             _train(input = input, env = GraphEnv(), calcDelta = { it })
         } as Batch<IOType.D2>
 
-        assertContentEquals(expected = IOType.d1(0f, 2f), actual = actual[0][0])
-        assertContentEquals(expected = IOType.d1(0f, 27f), actual = actual[0][1])
-        assertContentEquals(expected = IOType.d1(0f, -2f), actual = actual[1][0], absoluteTolerance = 1e-4f)
-        assertContentEquals(expected = IOType.d1(0f, -9f), actual = actual[1][1], absoluteTolerance = 1e-4f)
+        assertContentEquals(expected = IOType.d1(0f, 0f), actual = actual[0][0])
+        assertContentEquals(expected = IOType.d1(0f, 3f), actual = actual[0][1])
+        assertContentEquals(expected = IOType.d1(0f, 0f), actual = actual[1][0], absoluteTolerance = 1e-4f)
+        assertContentEquals(expected = IOType.d1(0f, -1f), actual = actual[1][1], absoluteTolerance = 1e-4f)
     }
 
     @Test
-    fun `train=重みを更新する`() = networkScopeTestRule {
-        val target = target
+    fun `Axis0_train=重みを更新する`() = networkScopeTestRule {
+        val target = target0
 
         with(target) { _train(input = input, env = GraphEnv(), calcDelta = { it }) }
         val actual = with(target) { _expect(input = input, env = GraphEnv()) } as Batch<IOType.D2>
 
-        assertContentEquals(expected = IOType.d1(0f, 1.92f), actual = actual[0][0])
-        assertContentEquals(expected = IOType.d1(0f, 8.5499f), actual = actual[0][1], absoluteTolerance = 1e-4f)
-        assertContentEquals(expected = IOType.d1(0f, -1.92f), actual = actual[1][0], absoluteTolerance = 1e-4f)
-        assertContentEquals(expected = IOType.d1(0f, -2.85f), actual = actual[1][1], absoluteTolerance = 1e-4f)
+        assertContentEquals(expected = IOType.d1(0f, 0f), actual = actual[0][0])
+        assertContentEquals(expected = IOType.d1(0f, 2.85f), actual = actual[0][1])
+        assertContentEquals(expected = IOType.d1(0f, 0f), actual = actual[1][0], absoluteTolerance = 1e-4f)
+        assertContentEquals(expected = IOType.d1(0f, -0.95f), actual = actual[1][1], absoluteTolerance = 1e-4f)
+    }
+
+    @Test
+    fun `Axis1_expect=axis1で共通のスケール項`() = networkScopeTestRule {
+        val actual = with(target1) { _expect(input = input, env = GraphEnv()) } as Batch<IOType.D2>
+
+        assertContentEquals(expected = IOType.d1(0f, 2f), actual = actual[0][0])
+        assertContentEquals(expected = IOType.d1(0f, 3f), actual = actual[0][1])
+        assertContentEquals(expected = IOType.d1(0f, -2f), actual = actual[1][0], absoluteTolerance = 1e-4f)
+        assertContentEquals(expected = IOType.d1(0f, -1f), actual = actual[1][1], absoluteTolerance = 1e-4f)
+    }
+
+    @Test
+    fun `Axis1_train=Axis1で共通の勾配を伝播`() = networkScopeTestRule {
+        val actual = with(target1) {
+            _train(input = input, env = GraphEnv(), calcDelta = { it })
+        } as Batch<IOType.D2>
+
+        assertContentEquals(expected = IOType.d1(0f, 2f), actual = actual[0][0])
+        assertContentEquals(expected = IOType.d1(0f, 3f), actual = actual[0][1])
+        assertContentEquals(expected = IOType.d1(0f, -2f), actual = actual[1][0], absoluteTolerance = 1e-4f)
+        assertContentEquals(expected = IOType.d1(0f, -1f), actual = actual[1][1], absoluteTolerance = 1e-4f)
+    }
+
+    @Test
+    fun `Axis1_train=重みを更新する`() = networkScopeTestRule {
+        val target = target1
+
+        with(target) { _train(input = input, env = GraphEnv(), calcDelta = { it }) }
+        val actual = with(target) { _expect(input = input, env = GraphEnv()) } as Batch<IOType.D2>
+
+        assertContentEquals(expected = IOType.d1(0f, 1.82f), actual = actual[0][0])
+        assertContentEquals(expected = IOType.d1(0f, 2.73f), actual = actual[0][1])
+        assertContentEquals(expected = IOType.d1(0f, -1.82f), actual = actual[1][0], absoluteTolerance = 1e-4f)
+        assertContentEquals(expected = IOType.d1(0f, -0.91f), actual = actual[1][1], absoluteTolerance = 1e-4f)
     }
 }

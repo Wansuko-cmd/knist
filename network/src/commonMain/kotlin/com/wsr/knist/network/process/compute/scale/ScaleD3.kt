@@ -18,61 +18,57 @@ class ScaleD3 internal constructor(
     override val inputI: Int,
     override val inputJ: Int,
     override val inputK: Int,
-    private var optimizer: Optimizer.D3,
-    private var weight: IOType.D3.Global,
+    private val axis: Int,
+    private var optimizer: Optimizer.D1,
+    private var weight: IOType.D1.Global,
     override val id: String = Uuid.random().toString(),
 ) : Compute.D3() {
     override val outputI: Int get() = inputI
     override val outputJ: Int get() = inputJ
     override val outputK: Int get() = inputK
-    override fun IOScope.expect(input: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D3> = input * weight
+    private val sumAxis1 = when (axis) {
+        0 -> 1
+        else -> 0
+    }
+    private val sumAxis2 = when (axis) {
+        0, 1 -> 1
+        else -> 0
+    }
+
+    override fun IOScope.expect(input: Batch<IOType.D3>, env: GraphEnv): Batch<IOType.D3> = input.times(other = weight, axis = axis)
 
     override fun IOScope.train(input: Batch<IOType.D3>, env: GraphEnv, calcDelta: IOScope.(Batch<IOType.D3>) -> Batch<IOType.D3>): Batch<IOType.D3> {
-        val output = input * weight
+        val output = input.times(other = weight, axis = axis)
         val delta = calcDelta(output)
 
-        val dx = delta * weight
+        val dx = delta.times(other = weight, axis = axis)
         weight = optimizer.adapt(
             weight = weight.toLocal(),
-            dw = input * delta,
+            dw = (input * delta).sum(axis = sumAxis1).sum(axis = sumAxis2),
         ).toGlobal()
 
         return dx
     }
 
     override fun update(optimizer: Optimizer) {
-        this.optimizer = optimizer.d3(i = inputI, j = inputJ, k = inputK)
+        val inputT = when (axis) {
+            0 -> inputI
+            1 -> inputJ
+            else -> inputK
+        }
+        this.optimizer = optimizer.d1(i = inputT)
     }
 }
 
-fun GraphBuilder.Node.D3.scale(axis: Int? = null, optimizer: Optimizer = this.optimizer, initializer: WeightInitializer = Fixed(1f), id: String = Uuid.random().toString()): GraphBuilder.Node.D3 {
+fun GraphBuilder.Node.D3.scale(axis: Int, optimizer: Optimizer = this.optimizer, initializer: WeightInitializer = Fixed(1f), id: String = Uuid.random().toString()): GraphBuilder.Node.D3 {
     val process = when (axis) {
-        null -> ScaleD3(
-            inputI = inputI,
-            inputJ = inputJ,
-            inputK = inputK,
-            optimizer = optimizer.d3(
-                inputI,
-                inputJ,
-                inputK,
-            ),
-            weight = initializer.d3(
-                input = listOf(inputI, inputJ, inputK),
-                output = listOf(inputI, inputJ, inputK),
-                i = inputI,
-                j = inputJ,
-                k = inputK,
-            ),
-            id = id,
-        )
-
         0, 1, 2 -> {
             val inputT = when (axis) {
                 0 -> inputI
                 1 -> inputJ
                 else -> inputK
             }
-            ScaleAxisD3(
+            ScaleD3(
                 inputI = inputI,
                 inputJ = inputJ,
                 inputK = inputK,

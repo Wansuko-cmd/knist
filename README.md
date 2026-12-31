@@ -25,8 +25,8 @@ val network = Network.create(
     initializer = He(seed = seed),
 ) { input ->
     input
-        .convD2(filter = 16, kernel = 5, padding = 2).bias().reLU()
-        .convD2(filter = 32, kernel = 3, padding = 1).bias().reLU()
+        .convD2(filter = 16, kernel = 5, padding = 2).bias(axis = 0).reLU()
+        .convD2(filter = 32, kernel = 3, padding = 1).bias(axis = 0).reLU()
         .reshapeToD1()
         .layerNorm()
         .affine(neuron = 128).bias().reLU()

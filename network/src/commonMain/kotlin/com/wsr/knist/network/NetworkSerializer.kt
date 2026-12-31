@@ -75,8 +75,6 @@ import com.wsr.knist.network.output.mean.MeanSquareD3
 import com.wsr.knist.network.output.sigmoid.SigmoidWithLossD1
 import com.wsr.knist.network.output.sigmoid.SigmoidWithLossD2
 import com.wsr.knist.network.output.sigmoid.SigmoidWithLossD3
-import com.wsr.knist.network.output.softmax.SoftmaxWithLossAxisD2
-import com.wsr.knist.network.output.softmax.SoftmaxWithLossAxisD3
 import com.wsr.knist.network.output.softmax.SoftmaxWithLossD1
 import com.wsr.knist.network.output.softmax.SoftmaxWithLossD2
 import com.wsr.knist.network.output.softmax.SoftmaxWithLossD3
@@ -93,8 +91,6 @@ import com.wsr.knist.network.process.compute.activation.relu.ReLUD3
 import com.wsr.knist.network.process.compute.activation.sigmoid.SigmoidD1
 import com.wsr.knist.network.process.compute.activation.sigmoid.SigmoidD2
 import com.wsr.knist.network.process.compute.activation.sigmoid.SigmoidD3
-import com.wsr.knist.network.process.compute.activation.softmax.SoftmaxAxisD2
-import com.wsr.knist.network.process.compute.activation.softmax.SoftmaxAxisD3
 import com.wsr.knist.network.process.compute.activation.softmax.SoftmaxD1
 import com.wsr.knist.network.process.compute.activation.softmax.SoftmaxD2
 import com.wsr.knist.network.process.compute.activation.softmax.SoftmaxD3
@@ -104,12 +100,11 @@ import com.wsr.knist.network.process.compute.activation.swish.SwishD3
 import com.wsr.knist.network.process.compute.activation.tanh.TanhD1
 import com.wsr.knist.network.process.compute.activation.tanh.TanhD2
 import com.wsr.knist.network.process.compute.activation.tanh.TanhD3
+import com.wsr.knist.network.process.compute.affine.AffineAxis0D2
+import com.wsr.knist.network.process.compute.affine.AffineAxis1D2
 import com.wsr.knist.network.process.compute.affine.AffineD1
-import com.wsr.knist.network.process.compute.affine.AffineD2
 import com.wsr.knist.network.process.compute.attention.AttentionD2
 import com.wsr.knist.network.process.compute.attention.AttentionD2Bias
-import com.wsr.knist.network.process.compute.bias.BiasAxisD2
-import com.wsr.knist.network.process.compute.bias.BiasAxisD3
 import com.wsr.knist.network.process.compute.bias.BiasD1
 import com.wsr.knist.network.process.compute.bias.BiasD2
 import com.wsr.knist.network.process.compute.bias.BiasD3
@@ -121,23 +116,15 @@ import com.wsr.knist.network.process.compute.debug.DebugD3
 import com.wsr.knist.network.process.compute.dropout.DropoutD1
 import com.wsr.knist.network.process.compute.dropout.DropoutD2
 import com.wsr.knist.network.process.compute.dropout.DropoutD3
-import com.wsr.knist.network.process.compute.norm.batch.BatchNormAxisD2
-import com.wsr.knist.network.process.compute.norm.batch.BatchNormAxisD3
 import com.wsr.knist.network.process.compute.norm.batch.BatchNormD1
 import com.wsr.knist.network.process.compute.norm.batch.BatchNormD2
 import com.wsr.knist.network.process.compute.norm.batch.BatchNormD3
-import com.wsr.knist.network.process.compute.norm.layer.LayerNormAxisD2
-import com.wsr.knist.network.process.compute.norm.layer.LayerNormAxisD3
 import com.wsr.knist.network.process.compute.norm.layer.LayerNormD1
 import com.wsr.knist.network.process.compute.norm.layer.LayerNormD2
 import com.wsr.knist.network.process.compute.norm.layer.LayerNormD3
-import com.wsr.knist.network.process.compute.norm.minmax.MinMaxNormAxisD2
-import com.wsr.knist.network.process.compute.norm.minmax.MinMaxNormAxisD3
 import com.wsr.knist.network.process.compute.norm.minmax.MinMaxNormD1
 import com.wsr.knist.network.process.compute.norm.minmax.MinMaxNormD2
 import com.wsr.knist.network.process.compute.norm.minmax.MinMaxNormD3
-import com.wsr.knist.network.process.compute.norm.rms.RmsNormAxisD2
-import com.wsr.knist.network.process.compute.norm.rms.RmsNormAxisD3
 import com.wsr.knist.network.process.compute.norm.rms.RmsNormD1
 import com.wsr.knist.network.process.compute.norm.rms.RmsNormD2
 import com.wsr.knist.network.process.compute.norm.rms.RmsNormD3
@@ -147,8 +134,6 @@ import com.wsr.knist.network.process.compute.pool.MaxPoolD3
 import com.wsr.knist.network.process.compute.position.PositionEmbeddingD2
 import com.wsr.knist.network.process.compute.position.PositionEncodeD2
 import com.wsr.knist.network.process.compute.position.RoPED2
-import com.wsr.knist.network.process.compute.scale.ScaleAxisD2
-import com.wsr.knist.network.process.compute.scale.ScaleAxisD3
 import com.wsr.knist.network.process.compute.scale.ScaleD1
 import com.wsr.knist.network.process.compute.scale.ScaleD2
 import com.wsr.knist.network.process.compute.scale.ScaleD3
@@ -298,7 +283,8 @@ private val buildInSerializersModule = SerializersModule {
     polymorphic(Process::class) {
         // Affine
         subclass(AffineD1::class)
-        subclass(AffineD2::class)
+        subclass(AffineAxis0D2::class)
+        subclass(AffineAxis1D2::class)
 
         // Attention
         subclass(AttentionD2::class)
@@ -306,9 +292,7 @@ private val buildInSerializersModule = SerializersModule {
         // Bias
         subclass(BiasD1::class)
         subclass(BiasD2::class)
-        subclass(BiasAxisD2::class)
         subclass(BiasD3::class)
-        subclass(BiasAxisD3::class)
 
         // Conv
         subclass(ConvD1::class)
@@ -345,9 +329,7 @@ private val buildInSerializersModule = SerializersModule {
 
         subclass(SoftmaxD1::class)
         subclass(SoftmaxD2::class)
-        subclass(SoftmaxAxisD2::class)
         subclass(SoftmaxD3::class)
-        subclass(SoftmaxAxisD3::class)
 
         subclass(TanhD1::class)
         subclass(TanhD2::class)
@@ -356,27 +338,19 @@ private val buildInSerializersModule = SerializersModule {
         // Norm
         subclass(BatchNormD1::class)
         subclass(BatchNormD2::class)
-        subclass(BatchNormAxisD2::class)
         subclass(BatchNormD3::class)
-        subclass(BatchNormAxisD3::class)
 
         subclass(LayerNormD1::class)
         subclass(LayerNormD2::class)
-        subclass(LayerNormAxisD2::class)
         subclass(LayerNormD3::class)
-        subclass(LayerNormAxisD3::class)
 
         subclass(RmsNormD1::class)
         subclass(RmsNormD2::class)
-        subclass(RmsNormAxisD2::class)
         subclass(RmsNormD3::class)
-        subclass(RmsNormAxisD3::class)
 
         subclass(MinMaxNormD1::class)
         subclass(MinMaxNormD2::class)
-        subclass(MinMaxNormAxisD2::class)
         subclass(MinMaxNormD3::class)
-        subclass(MinMaxNormAxisD3::class)
 
         // Padding
         subclass(PaddingD2::class)
@@ -393,9 +367,7 @@ private val buildInSerializersModule = SerializersModule {
         // Scale
         subclass(ScaleD1::class)
         subclass(ScaleD2::class)
-        subclass(ScaleAxisD2::class)
         subclass(ScaleD3::class)
-        subclass(ScaleAxisD3::class)
 
         // Average
         subclass(AverageD2ToD1::class)
@@ -466,9 +438,7 @@ private val buildInSerializersModule = SerializersModule {
 
         subclass(SoftmaxWithLossD1::class)
         subclass(SoftmaxWithLossD2::class)
-        subclass(SoftmaxWithLossAxisD2::class)
         subclass(SoftmaxWithLossD3::class)
-        subclass(SoftmaxWithLossAxisD3::class)
     }
 
     polymorphic(Optimizer::class) {
