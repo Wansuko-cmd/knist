@@ -43,7 +43,7 @@ class NetworkSerializerTest {
     private val paddingInput = Batch.of(IOType.d2(2, 3) { i, j -> i * 3f + j })
 
     @Test
-    fun `JSON=クリップと累積を併用したOptimizerの状態を復元できる`() = networkTestRule {
+    fun `JSON=クリップと累積を重ねたOptimizerの状態を復元できる`() = networkTestRule {
         val original = Network.create(
             port = port(RawD1(3)),
             optimizer = Sgd(scheduler = Scheduler.Fix(rate = 0.01f), maxNorm = 1f, stepUnit = 2),

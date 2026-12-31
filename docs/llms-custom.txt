@@ -377,14 +377,14 @@ class MyOptimizer(private val rate: Float) : Optimizer {
 ```
 
 各次元の実装。`Optimizer.D1` 〜 `Optimizer.D4` は抽象クラスで、`adapt(weight, dw)` だけ実装すれば良い。
-`maxNorm`（勾配クリッピング）はコンストラクタ引数として基底クラスに渡せる。勾配累積は `Optimizer.Dx` の拡張関数 `accumulate(stepUnit)`（`stepUnit` 回分の勾配を平均して1回だけ重み更新する）で包んで追加する。実装側で意識する必要はない。
+勾配クリッピングと勾配累積は `Optimizer.Dx` の拡張関数 `clipNorm(maxNorm)` / `accumulate(stepUnit)` で包んで追加する（`MyD1(rate).clipNorm(maxNorm).accumulate(stepUnit)`。この順で「`stepUnit` 回分の勾配を平均してからクリップ」になる）。実装側で意識する必要はない。
 
 ```kotlin
 @Serializable
 class MyD1(
     private val rate: Float,
     // private var moment: IOType.D1.Global = ... // モーメント等の状態量
-) : Optimizer.D1(/* _maxNorm = ... */) {  // 名前付き引数にする場合、実パラメータ名は _maxNorm
+) : Optimizer.D1() {
 
     // weight: 現在の重み / dw: 勾配 / 戻り値: 更新後の重み（Local で返してよい）
     override fun IOScope.adapt(weight: IOType.D1, dw: IOType.D1): IOType.D1 =

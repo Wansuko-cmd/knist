@@ -7,35 +7,36 @@ import com.wsr.knist.iotype.core.elementwise.operation.times.times
 import com.wsr.knist.network.optimizer.Optimizer
 import com.wsr.knist.network.optimizer.Scheduler
 import com.wsr.knist.network.optimizer.accumulate
+import com.wsr.knist.network.optimizer.clipNorm
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class Sgd(private val scheduler: Scheduler, private val maxNorm: Float = Float.MAX_VALUE, private val stepUnit: Int = 1) : Optimizer {
-    override fun d1(i: Int): Optimizer.D1 = SgdD1(scheduler, maxNorm).accumulate(stepUnit)
+    override fun d1(i: Int): Optimizer.D1 = SgdD1(scheduler).clipNorm(maxNorm).accumulate(stepUnit)
 
-    override fun d2(i: Int, j: Int): Optimizer.D2 = SgdD2(scheduler, maxNorm).accumulate(stepUnit)
+    override fun d2(i: Int, j: Int): Optimizer.D2 = SgdD2(scheduler).clipNorm(maxNorm).accumulate(stepUnit)
 
-    override fun d3(i: Int, j: Int, k: Int): Optimizer.D3 = SgdD3(scheduler, maxNorm).accumulate(stepUnit)
+    override fun d3(i: Int, j: Int, k: Int): Optimizer.D3 = SgdD3(scheduler).clipNorm(maxNorm).accumulate(stepUnit)
 
-    override fun d4(i: Int, j: Int, k: Int, l: Int): Optimizer.D4 = SgdD4(scheduler, maxNorm).accumulate(stepUnit)
+    override fun d4(i: Int, j: Int, k: Int, l: Int): Optimizer.D4 = SgdD4(scheduler).clipNorm(maxNorm).accumulate(stepUnit)
 }
 
 @Serializable
-internal data class SgdD1(private val scheduler: Scheduler, private val maxNorm: Float) : Optimizer.D1(maxNorm) {
+internal data class SgdD1(private val scheduler: Scheduler) : Optimizer.D1() {
     override fun IOScope.adapt(weight: IOType.D1, dw: IOType.D1): IOType.D1 = weight - scheduler.calcRate(step = step) * dw
 }
 
 @Serializable
-internal data class SgdD2(private val scheduler: Scheduler, private val maxNorm: Float) : Optimizer.D2(maxNorm) {
+internal data class SgdD2(private val scheduler: Scheduler) : Optimizer.D2() {
     override fun IOScope.adapt(weight: IOType.D2, dw: IOType.D2): IOType.D2 = weight - scheduler.calcRate(step = step) * dw
 }
 
 @Serializable
-internal data class SgdD3(private val scheduler: Scheduler, private val maxNorm: Float) : Optimizer.D3(maxNorm) {
+internal data class SgdD3(private val scheduler: Scheduler) : Optimizer.D3() {
     override fun IOScope.adapt(weight: IOType.D3, dw: IOType.D3): IOType.D3 = weight - scheduler.calcRate(step = step) * dw
 }
 
 @Serializable
-internal data class SgdD4(private val scheduler: Scheduler, private val maxNorm: Float) : Optimizer.D4(maxNorm) {
+internal data class SgdD4(private val scheduler: Scheduler) : Optimizer.D4() {
     override fun IOScope.adapt(weight: IOType.D4, dw: IOType.D4): IOType.D4 = weight - scheduler.calcRate(step = step) * dw
 }

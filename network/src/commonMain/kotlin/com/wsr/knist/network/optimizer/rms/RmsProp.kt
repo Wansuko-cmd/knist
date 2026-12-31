@@ -9,6 +9,7 @@ import com.wsr.knist.iotype.core.d4
 import com.wsr.knist.network.optimizer.Optimizer
 import com.wsr.knist.network.optimizer.Scheduler
 import com.wsr.knist.network.optimizer.accumulate
+import com.wsr.knist.network.optimizer.clipNorm
 import kotlinx.serialization.Serializable
 
 private const val E = 1e-8f
@@ -18,34 +19,30 @@ data class RmsProp(private val scheduler: Scheduler, private val rms: Float = 0.
     override fun d1(i: Int): Optimizer.D1 = RmsPropD1(
         scheduler = scheduler,
         rms = rms,
-        maxNorm = maxNorm,
         shape = listOf(i),
-    ).accumulate(stepUnit)
+    ).clipNorm(maxNorm).accumulate(stepUnit)
 
     override fun d2(i: Int, j: Int): Optimizer.D2 = RmsPropD2(
         scheduler = scheduler,
         rms = rms,
-        maxNorm = maxNorm,
         shape = listOf(i, j),
-    ).accumulate(stepUnit)
+    ).clipNorm(maxNorm).accumulate(stepUnit)
 
     override fun d3(i: Int, j: Int, k: Int): Optimizer.D3 = RmsPropD3(
         scheduler = scheduler,
         rms = rms,
-        maxNorm = maxNorm,
         shape = listOf(i, j, k),
-    ).accumulate(stepUnit)
+    ).clipNorm(maxNorm).accumulate(stepUnit)
 
     override fun d4(i: Int, j: Int, k: Int, l: Int): Optimizer.D4 = RmsPropD4(
         scheduler = scheduler,
         rms = rms,
-        maxNorm = maxNorm,
         shape = listOf(i, j, k, l),
-    ).accumulate(stepUnit)
+    ).clipNorm(maxNorm).accumulate(stepUnit)
 }
 
 @Serializable
-internal data class RmsPropD1(private val scheduler: Scheduler, private val rms: Float, private val maxNorm: Float, private val shape: List<Int>) : Optimizer.D1(maxNorm) {
+internal data class RmsPropD1(private val scheduler: Scheduler, private val rms: Float, private val shape: List<Int>) : Optimizer.D1() {
     private var velocity: IOType.D1.Global = IOType.d1(shape)
     private val e: IOType.D1.Global = IOType.d1(shape) { E }
 
@@ -56,7 +53,7 @@ internal data class RmsPropD1(private val scheduler: Scheduler, private val rms:
 }
 
 @Serializable
-internal data class RmsPropD2(private val scheduler: Scheduler, private val rms: Float, private val maxNorm: Float, private val shape: List<Int>) : Optimizer.D2(maxNorm) {
+internal data class RmsPropD2(private val scheduler: Scheduler, private val rms: Float, private val shape: List<Int>) : Optimizer.D2() {
     private var velocity: IOType.D2.Global = IOType.d2(shape)
     private val e: IOType.D2.Global = IOType.d2(shape) { _, _ -> E }
 
@@ -67,7 +64,7 @@ internal data class RmsPropD2(private val scheduler: Scheduler, private val rms:
 }
 
 @Serializable
-internal data class RmsPropD3(private val scheduler: Scheduler, private val rms: Float, private val maxNorm: Float, private val shape: List<Int>) : Optimizer.D3(maxNorm) {
+internal data class RmsPropD3(private val scheduler: Scheduler, private val rms: Float, private val shape: List<Int>) : Optimizer.D3() {
     private var velocity: IOType.D3.Global = IOType.d3(shape)
     private val e: IOType.D3.Global = IOType.d3(shape) { _, _, _ -> E }
 
@@ -78,7 +75,7 @@ internal data class RmsPropD3(private val scheduler: Scheduler, private val rms:
 }
 
 @Serializable
-internal data class RmsPropD4(private val scheduler: Scheduler, private val rms: Float, private val maxNorm: Float, private val shape: List<Int>) : Optimizer.D4(maxNorm) {
+internal data class RmsPropD4(private val scheduler: Scheduler, private val rms: Float, private val shape: List<Int>) : Optimizer.D4() {
     private var velocity: IOType.D4.Global = IOType.d4(shape)
     private val e: IOType.D4.Global = IOType.d4(shape) { _, _, _, _ -> E }
 

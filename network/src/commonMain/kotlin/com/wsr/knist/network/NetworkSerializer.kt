@@ -26,6 +26,10 @@ import com.wsr.knist.network.optimizer.AccumulateD1
 import com.wsr.knist.network.optimizer.AccumulateD2
 import com.wsr.knist.network.optimizer.AccumulateD3
 import com.wsr.knist.network.optimizer.AccumulateD4
+import com.wsr.knist.network.optimizer.ClipNormD1
+import com.wsr.knist.network.optimizer.ClipNormD2
+import com.wsr.knist.network.optimizer.ClipNormD3
+import com.wsr.knist.network.optimizer.ClipNormD4
 import com.wsr.knist.network.optimizer.Optimizer
 import com.wsr.knist.network.optimizer.Scheduler
 import com.wsr.knist.network.optimizer.adam.Adam
@@ -479,6 +483,7 @@ private val buildInSerializersModule = SerializersModule {
     polymorphic(Optimizer.D1::class) {
         subclass(FreezeD1::class)
         subclass(SgdD1::class)
+        subclass(ClipNormD1::class)
         subclass(AccumulateD1::class)
         subclass(MomentumD1::class)
         subclass(RmsPropD1::class)
@@ -489,6 +494,7 @@ private val buildInSerializersModule = SerializersModule {
     polymorphic(Optimizer.D2::class) {
         subclass(FreezeD2::class)
         subclass(SgdD2::class)
+        subclass(ClipNormD2::class)
         subclass(AccumulateD2::class)
         subclass(MomentumD2::class)
         subclass(RmsPropD2::class)
@@ -499,6 +505,7 @@ private val buildInSerializersModule = SerializersModule {
     polymorphic(Optimizer.D3::class) {
         subclass(FreezeD3::class)
         subclass(SgdD3::class)
+        subclass(ClipNormD3::class)
         subclass(AccumulateD3::class)
         subclass(MomentumD3::class)
         subclass(RmsPropD3::class)
@@ -509,6 +516,7 @@ private val buildInSerializersModule = SerializersModule {
     polymorphic(Optimizer.D4::class) {
         subclass(FreezeD4::class)
         subclass(SgdD4::class)
+        subclass(ClipNormD4::class)
         subclass(AccumulateD4::class)
         subclass(MomentumD4::class)
         subclass(RmsPropD4::class)

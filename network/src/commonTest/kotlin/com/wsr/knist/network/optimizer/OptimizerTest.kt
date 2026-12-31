@@ -17,9 +17,9 @@ import kotlin.test.assertEquals
 class OptimizerTest {
     @Test
     fun `D1_adapt=勾配をmaxNormで正規化`() = networkScopeTestRule {
-        val target = object : Optimizer.D1(_maxNorm = 1f) {
+        val target = object : Optimizer.D1() {
             override fun IOScope.adapt(weight: IOType.D1, dw: IOType.D1): IOType.D1 = dw
-        }
+        }.clipNorm(1f)
         val weight = IOType.d1(0f, 0f, 0f)
         val dw = IOType.d1(1f, 2f, 3f)
 
@@ -33,12 +33,12 @@ class OptimizerTest {
     @Test
     fun `D1_adapt=maxNormクリップ有効でもstepは呼び出すたびに進む`() = networkScopeTestRule {
         val steps = mutableListOf<Int>()
-        val target = object : Optimizer.D1(_maxNorm = 1f) {
+        val target = object : Optimizer.D1() {
             override fun IOScope.adapt(weight: IOType.D1, dw: IOType.D1): IOType.D1 {
                 steps += step
                 return dw
             }
-        }
+        }.clipNorm(1f)
         val weight = IOType.d1(0f, 0f, 0f)
         val dw = IOType.d1(1f, 2f, 3f)
 
@@ -78,9 +78,9 @@ class OptimizerTest {
 
     @Test
     fun `D2_adapt=勾配をmaxNormで正規化`() = networkScopeTestRule {
-        val target = object : Optimizer.D2(_maxNorm = 1f) {
+        val target = object : Optimizer.D2() {
             override fun IOScope.adapt(weight: IOType.D2, dw: IOType.D2): IOType.D2 = dw
-        }
+        }.clipNorm(1f)
         val weight = IOType.d2(2, 2) { _, _ -> 0f }
         val dw = IOType.d2(2, 2) { i, j -> i * 2f + j }
 
@@ -95,12 +95,12 @@ class OptimizerTest {
     @Test
     fun `D2_adapt=maxNormクリップ有効でもstepは呼び出すたびに進む`() = networkScopeTestRule {
         val steps = mutableListOf<Int>()
-        val target = object : Optimizer.D2(_maxNorm = 1f) {
+        val target = object : Optimizer.D2() {
             override fun IOScope.adapt(weight: IOType.D2, dw: IOType.D2): IOType.D2 {
                 steps += step
                 return dw
             }
-        }
+        }.clipNorm(1f)
         val weight = IOType.d2(2, 2) { _, _ -> 0f }
         val dw = IOType.d2(2, 2) { i, j -> i * 2f + j }
 
@@ -136,9 +136,9 @@ class OptimizerTest {
 
     @Test
     fun `D3_adapt=勾配をmaxNormで正規化`() = networkScopeTestRule {
-        val target = object : Optimizer.D3(_maxNorm = 1f) {
+        val target = object : Optimizer.D3() {
             override fun IOScope.adapt(weight: IOType.D3, dw: IOType.D3): IOType.D3 = dw
-        }
+        }.clipNorm(1f)
         val weight = IOType.d3(2, 2, 2) { _, _, _ -> 0f }
         val dw = IOType.d3(2, 2, 2) { i, j, k -> i * 4f + j * 2f + k }
 
@@ -157,12 +157,12 @@ class OptimizerTest {
     @Test
     fun `D3_adapt=maxNormクリップ有効でもstepは呼び出すたびに進む`() = networkScopeTestRule {
         val steps = mutableListOf<Int>()
-        val target = object : Optimizer.D3(_maxNorm = 1f) {
+        val target = object : Optimizer.D3() {
             override fun IOScope.adapt(weight: IOType.D3, dw: IOType.D3): IOType.D3 {
                 steps += step
                 return dw
             }
-        }
+        }.clipNorm(1f)
         val weight = IOType.d3(2, 2, 2) { _, _, _ -> 0f }
         val dw = IOType.d3(2, 2, 2) { i, j, k -> i * 4f + j * 2f + k }
 
@@ -198,9 +198,9 @@ class OptimizerTest {
 
     @Test
     fun `D4_adapt=勾配をmaxNormで正規化`() = networkScopeTestRule {
-        val target = object : Optimizer.D4(_maxNorm = 1f) {
+        val target = object : Optimizer.D4() {
             override fun IOScope.adapt(weight: IOType.D4, dw: IOType.D4): IOType.D4 = dw
-        }
+        }.clipNorm(1f)
         val weight = IOType.d4(2, 2, 2, 2) { _, _, _, _ -> 0f }
         val dw = IOType.d4(2, 2, 2, 2) { i, j, k, l -> i * 8f + j * 4f + k * 2f + l }
 
@@ -227,12 +227,12 @@ class OptimizerTest {
     @Test
     fun `D4_adapt=maxNormクリップ有効でもstepは呼び出すたびに進む`() = networkScopeTestRule {
         val steps = mutableListOf<Int>()
-        val target = object : Optimizer.D4(_maxNorm = 1f) {
+        val target = object : Optimizer.D4() {
             override fun IOScope.adapt(weight: IOType.D4, dw: IOType.D4): IOType.D4 {
                 steps += step
                 return dw
             }
-        }
+        }.clipNorm(1f)
         val weight = IOType.d4(2, 2, 2, 2) { _, _, _, _ -> 0f }
         val dw = IOType.d4(2, 2, 2, 2) { i, j, k, l -> i * 8f + j * 4f + k * 2f + l }
 
