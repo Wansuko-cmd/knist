@@ -6,7 +6,7 @@ import com.wsr.knist.iotype.batch.elementwise.operation.times.times
 import com.wsr.knist.iotype.core.D3
 import com.wsr.knist.iotype.core.IOType
 import com.wsr.knist.iotype.core.d3
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 import kotlin.jvm.JvmName
 
 @PublishedApi

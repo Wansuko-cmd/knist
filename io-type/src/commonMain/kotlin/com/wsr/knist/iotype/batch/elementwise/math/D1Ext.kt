@@ -11,8 +11,8 @@ import com.wsr.knist.iotype.core.IOType
 import com.wsr.knist.iotype.core.elementwise.math.exp
 import com.wsr.knist.iotype.core.elementwise.math.softmax
 import com.wsr.knist.iotype.core.elementwise.operation.minus.minus
-import com.wsr.knist.scope.ScopeOp
-import com.wsr.knist.scope.ScopeOpDefault
+import com.wsr.knist.scope.annotation.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOpDefault
 import kotlin.jvm.JvmName
 
 @JvmName("batchD1sExp")

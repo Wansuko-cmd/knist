@@ -3,7 +3,7 @@ package com.wsr.knist.iotype.core
 import com.wsr.knist.Backend
 import com.wsr.knist.base.data.DataBuffer
 import com.wsr.knist.iotype.core.elementwise.operation.times.times
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 
 @PublishedApi
 internal inline fun IOType.Companion.d1Impl(i: Int, init: (Int) -> Float = { 0f }): IOType.D1.Global {

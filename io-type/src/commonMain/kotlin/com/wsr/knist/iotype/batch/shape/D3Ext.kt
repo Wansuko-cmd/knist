@@ -14,8 +14,8 @@ import com.wsr.knist.iotype.batch.j
 import com.wsr.knist.iotype.batch.k
 import com.wsr.knist.iotype.core.D4
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
-import com.wsr.knist.scope.ScopeOpDefault
+import com.wsr.knist.scope.annotation.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOpDefault
 import kotlin.jvm.JvmName
 
 fun Batch<IOType.D3>.toD4(): IOType.D4 = IOType.D4(shape = listOf(size, i, j, k), value = value)

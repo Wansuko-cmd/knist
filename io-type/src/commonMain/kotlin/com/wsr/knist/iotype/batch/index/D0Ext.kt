@@ -6,7 +6,7 @@ import com.wsr.knist.iotype.batch.d1
 import com.wsr.knist.iotype.batch.i
 import com.wsr.knist.iotype.batch.j
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 
 @ScopeOp
 fun IOType.D0.gather(other: Batch<IOType.D2>, axis: Int = 1): Batch<IOType.D1.Global> = when (axis) {

@@ -8,8 +8,8 @@ import com.wsr.knist.iotype.core.elementwise.operation.minus.minus
 import com.wsr.knist.iotype.core.get
 import com.wsr.knist.iotype.core.reduction.max
 import com.wsr.knist.iotype.core.reduction.sum
-import com.wsr.knist.scope.ScopeOp
-import com.wsr.knist.scope.ScopeOpDefault
+import com.wsr.knist.scope.annotation.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOpDefault
 import kotlin.math.pow
 
 @ScopeOp

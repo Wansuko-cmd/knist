@@ -2,7 +2,7 @@ package com.wsr.knist.iotype.core
 
 import com.wsr.knist.base.data.DataBuffer
 import com.wsr.knist.iotype.core.elementwise.operation.times.times
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 
 internal fun IOType.Companion.d0Impl(value: FloatArray): IOType.D0.Global = IOType.D0.Global(value = DataBuffer.create(value))
 

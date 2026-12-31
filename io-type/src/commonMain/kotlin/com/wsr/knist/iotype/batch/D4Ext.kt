@@ -5,7 +5,7 @@ import com.wsr.knist.base.data.DataBuffer
 import com.wsr.knist.iotype.core.D4
 import com.wsr.knist.iotype.core.IOType
 import com.wsr.knist.iotype.core.d4
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 import kotlin.jvm.JvmName
 
 @PublishedApi

@@ -8,7 +8,7 @@ import com.wsr.knist.iotype.batch.i
 import com.wsr.knist.iotype.batch.j
 import com.wsr.knist.iotype.batch.k
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 
 @ScopeOp
 fun Batch<IOType.D2>.unfold(window: Int, stride: Int, dilation: Int, padding: Int): Batch<IOType.D3.Global> {

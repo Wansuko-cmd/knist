@@ -1,4 +1,4 @@
-package com.wsr.knist.scope
+package com.wsr.knist.scope.annotation
 
 @Target(AnnotationTarget.FUNCTION)
 @Retention(AnnotationRetention.SOURCE)

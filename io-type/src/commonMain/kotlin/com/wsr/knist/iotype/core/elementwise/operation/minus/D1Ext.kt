@@ -2,7 +2,7 @@
 
 import com.wsr.knist.Backend
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 @ScopeOp
 operator fun IOType.D1.minus(other: Float): IOType.D1.Global {
     val result = Backend.minus(x = value, y = other)

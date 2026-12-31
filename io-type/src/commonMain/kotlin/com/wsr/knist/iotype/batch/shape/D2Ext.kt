@@ -13,8 +13,8 @@ import com.wsr.knist.iotype.batch.i
 import com.wsr.knist.iotype.batch.j
 import com.wsr.knist.iotype.core.D3
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
-import com.wsr.knist.scope.ScopeOpDefault
+import com.wsr.knist.scope.annotation.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOpDefault
 import kotlin.jvm.JvmName
 
 @ScopeOp

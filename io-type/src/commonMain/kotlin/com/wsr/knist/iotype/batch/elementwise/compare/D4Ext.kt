@@ -8,8 +8,8 @@ import com.wsr.knist.iotype.core.elementwise.compare.EQUALS_ABSOLUTE_TOLERANCE
 import com.wsr.knist.iotype.core.elementwise.compare.EQUALS_ABSOLUTE_TOLERANCE_FQN
 import com.wsr.knist.iotype.core.elementwise.compare.EQUALS_RELATIVE_TOLERANCE
 import com.wsr.knist.iotype.core.elementwise.compare.EQUALS_RELATIVE_TOLERANCE_FQN
-import com.wsr.knist.scope.ScopeOp
-import com.wsr.knist.scope.ScopeOpDefault
+import com.wsr.knist.scope.annotation.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOpDefault
 import kotlin.jvm.JvmName
 
 @JvmName("infixBatchD4sEqFloat")

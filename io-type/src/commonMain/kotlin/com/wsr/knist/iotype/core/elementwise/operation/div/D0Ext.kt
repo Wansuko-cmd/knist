@@ -2,7 +2,7 @@
 
 import com.wsr.knist.Backend
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 
 @ScopeOp
 operator fun Float.div(other: IOType.D0): IOType.D0.Global = IOType.D0.Global(Backend.div(x = this, y = other.value))

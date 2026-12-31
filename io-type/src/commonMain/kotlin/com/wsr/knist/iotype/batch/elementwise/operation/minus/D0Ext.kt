@@ -8,7 +8,7 @@ import com.wsr.knist.iotype.batch.d2
 import com.wsr.knist.iotype.batch.d3
 import com.wsr.knist.iotype.batch.get
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 import kotlin.jvm.JvmName
 
 @JvmName("batchFloatMinusD0s")

@@ -2,7 +2,7 @@
 
 import com.wsr.knist.Backend
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 @ScopeOp
 operator fun IOType.D4.times(other: Float): IOType.D4.Global {
     val result = Backend.times(x = value, y = other)

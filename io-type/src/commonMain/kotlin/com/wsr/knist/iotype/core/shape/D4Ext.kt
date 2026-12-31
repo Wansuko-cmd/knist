@@ -6,7 +6,7 @@ import com.wsr.knist.iotype.core.D2
 import com.wsr.knist.iotype.core.D3
 import com.wsr.knist.iotype.core.D4
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 
 @ScopeOp
 fun IOType.D4.transpose(axisI: Int, axisJ: Int, axisK: Int, axisL: Int): IOType.D4.Global {

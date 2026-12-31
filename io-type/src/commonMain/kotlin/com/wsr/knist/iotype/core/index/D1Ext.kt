@@ -3,7 +3,7 @@
 import com.wsr.knist.Backend
 import com.wsr.knist.iotype.core.D2
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 
 @ScopeOp
 fun IOType.D1.gather(other: IOType.D2): IOType.D2.Global {

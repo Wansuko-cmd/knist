@@ -2,7 +2,7 @@
 
 import com.wsr.knist.Backend
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 @ScopeOp
 operator fun IOType.D2.plus(other: Float): IOType.D2.Global {
     val result = Backend.plus(x = value, y = other)

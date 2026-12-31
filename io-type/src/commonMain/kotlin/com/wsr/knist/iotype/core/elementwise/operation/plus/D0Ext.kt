@@ -2,7 +2,7 @@ package com.wsr.knist.iotype.core.elementwise.operation.plus
 
 import com.wsr.knist.Backend
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 
 @ScopeOp
 operator fun Float.plus(other: IOType.D0): IOType.D0 = IOType.D0.Global(Backend.plus(x = this, y = other.value))

@@ -3,8 +3,8 @@
 import com.wsr.knist.Backend
 import com.wsr.knist.iotype.core.D4
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
-import com.wsr.knist.scope.ScopeOpDefault
+import com.wsr.knist.scope.annotation.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOpDefault
 
 @ScopeOp
 fun where(condition: IOType.D4, onTrue: Float, onFalse: Float): IOType.D4.Global {

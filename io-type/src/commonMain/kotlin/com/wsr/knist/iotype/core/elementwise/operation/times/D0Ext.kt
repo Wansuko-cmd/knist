@@ -2,7 +2,7 @@ package com.wsr.knist.iotype.core.elementwise.operation.times
 
 import com.wsr.knist.Backend
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 
 @ScopeOp
 operator fun Float.times(other: IOType.D0): IOType.D0 = IOType.D0.Global(Backend.times(x = this, y = other.value))

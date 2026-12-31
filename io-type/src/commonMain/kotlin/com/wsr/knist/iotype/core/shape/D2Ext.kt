@@ -8,7 +8,7 @@ import com.wsr.knist.iotype.core.D2
 import com.wsr.knist.iotype.core.D3
 import com.wsr.knist.iotype.core.D4
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 
 @ScopeOp
 fun IOType.D2.broadcastToD3(axis: Int, size: Int): IOType.D3.Global = when (axis) {

@@ -14,7 +14,7 @@ import com.google.devtools.ksp.symbol.Variance
 class ScopeOpProcessor(private val codeGenerator: CodeGenerator) : SymbolProcessor {
     override fun process(resolver: Resolver): List<KSAnnotated> {
         val functions = resolver
-            .getSymbolsWithAnnotation("com.wsr.knist.scope.ScopeOp")
+            .getSymbolsWithAnnotation("com.wsr.knist.scope.annotation.ScopeOp")
             .filterIsInstance<KSFunctionDeclaration>()
             .toList()
 

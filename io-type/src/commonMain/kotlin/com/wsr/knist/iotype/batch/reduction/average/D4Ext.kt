@@ -4,7 +4,7 @@ import com.wsr.knist.Backend
 import com.wsr.knist.iotype.batch.Batch
 import com.wsr.knist.iotype.core.D4
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 import kotlin.jvm.JvmName
 
 @JvmName("batchD4sBatchAverage")

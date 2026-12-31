@@ -12,7 +12,7 @@ import com.wsr.knist.iotype.batch.i
 import com.wsr.knist.iotype.core.D1
 import com.wsr.knist.iotype.core.D2
 import com.wsr.knist.iotype.core.IOType
-import com.wsr.knist.scope.ScopeOp
+import com.wsr.knist.scope.annotation.ScopeOp
 import kotlin.jvm.JvmName
 
 fun Batch<IOType.D0>.toD1(): IOType.D1 = IOType.D1(value = value)
