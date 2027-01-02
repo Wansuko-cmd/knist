@@ -5,6 +5,7 @@ package com.wsr.knist.gpu
 import com.wsr.knist.base.data.DataBuffer
 import com.wsr.knist.base.data.IDataBufferGenerator
 import java.lang.ref.Cleaner
+import java.lang.ref.Reference
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.concurrent.atomics.minusAssign
@@ -40,12 +41,15 @@ class GPUJvmBuffer(override val size: Int, internal val ptr: Long, private val r
     }
 
     override fun get(i: Int): Float = JBuffer.readAll(ptr, runtime)[i]
+        .also { Reference.reachabilityFence(this) }
 
     override fun set(i: Int, value: Float) {
         JBuffer.write(ptr, i, value, runtime)
+        Reference.reachabilityFence(this)
     }
 
     override fun toFloatArray(): FloatArray = JBuffer.readAll(ptr, runtime)
+        .also { Reference.reachabilityFence(this) }
 
     override fun toString(): String = toFloatArray().joinToString(prefix = "GPUJvmBuffer[", postfix = "]")
 

@@ -3,6 +3,7 @@ package com.wsr.knist.cpu
 import com.wsr.knist.base.data.DataBuffer
 import com.wsr.knist.base.data.IDataBufferGenerator
 import java.lang.ref.Cleaner
+import java.lang.ref.Reference
 import java.util.concurrent.atomic.AtomicLong
 
 private val reservedBytes = AtomicLong(0)
@@ -30,12 +31,15 @@ class CPUJvmBuffer private constructor(internal val ptr: Long, override val size
     }
 
     override fun get(i: Int): Float = JBuffer.get(ptr, i)
+        .also { Reference.reachabilityFence(this) }
 
     override fun set(i: Int, value: Float) {
         JBuffer.set(ptr, i, value)
+        Reference.reachabilityFence(this)
     }
 
     override fun toFloatArray(): FloatArray = JBuffer.readAll(ptr)
+        .also { Reference.reachabilityFence(this) }
 
     override fun toString(): String = toFloatArray().joinToString(prefix = "CPUJvmBuffer[", postfix = "]")
 
