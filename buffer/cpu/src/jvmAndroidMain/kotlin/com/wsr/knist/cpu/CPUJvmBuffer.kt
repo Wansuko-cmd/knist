@@ -11,11 +11,6 @@ internal var cpuMaxReservedBytes: Long = 1_500_000_000L
 private val lastGcAtMillis = AtomicLong(0)
 private const val GC_COOLDOWN_MILLIS = 500L
 
-internal fun DataBuffer.toCPUBuffer(runtime: Long): CPUJvmBuffer = when (this) {
-    is CPUJvmBuffer -> this
-    else -> CPUJvmBuffer.create(this.toFloatArray(), runtime)
-}
-
 class CPUJvmBuffer private constructor(internal val ptr: Long, override val size: Int, private val runtime: Long) : DataBuffer {
     private val cleanable: Cleaner.Cleanable
 
@@ -48,7 +43,7 @@ class CPUJvmBuffer private constructor(internal val ptr: Long, override val size
         cleanable.clean()
     }
 
-    companion object Companion {
+    companion object {
         private val cleaner = Cleaner.create()
 
         fun create(size: Int, runtime: Long): CPUJvmBuffer {

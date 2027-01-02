@@ -1265,5 +1265,8 @@ class CPUJvmBackend(fallback: IBackend, maxPoolBytes: Long) : IBackend by fallba
         runtime = runtime,
     )
 
-    private fun DataBuffer.toCPUBuffer(): CPUJvmBuffer = toCPUBuffer(runtime = runtime)
+    private fun DataBuffer.toCPUBuffer(): CPUJvmBuffer = when (this) {
+        is CPUJvmBuffer -> this
+        else -> CPUJvmBuffer.create(this.toFloatArray(), runtime)
+    }
 }
