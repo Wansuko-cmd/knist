@@ -3,6 +3,7 @@ package com.wsr.knist.cpu
 import com.wsr.knist.base.data.DataBuffer
 import com.wsr.knist.base.data.IDataBufferGenerator
 import java.lang.ref.Cleaner
+import java.lang.ref.Reference
 import java.util.concurrent.atomic.AtomicLong
 
 private val reservedBytes = AtomicLong(0)
@@ -10,11 +11,6 @@ internal var cpuMaxReservedBytes: Long = 1_500_000_000L
 
 private val lastGcAtMillis = AtomicLong(0)
 private const val GC_COOLDOWN_MILLIS = 500L
-
-internal fun DataBuffer.toCPUBuffer(runtime: Long): CPUJvmBuffer = when (this) {
-    is CPUJvmBuffer -> this
-    else -> CPUJvmBuffer.create(this.toFloatArray(), runtime)
-}
 
 class CPUJvmBuffer private constructor(internal val ptr: Long, override val size: Int, private val runtime: Long) : DataBuffer {
     private val cleanable: Cleaner.Cleanable
@@ -35,12 +31,15 @@ class CPUJvmBuffer private constructor(internal val ptr: Long, override val size
     }
 
     override fun get(i: Int): Float = JBuffer.get(ptr, i)
+        .also { Reference.reachabilityFence(this) }
 
     override fun set(i: Int, value: Float) {
         JBuffer.set(ptr, i, value)
+        Reference.reachabilityFence(this)
     }
 
     override fun toFloatArray(): FloatArray = JBuffer.readAll(ptr)
+        .also { Reference.reachabilityFence(this) }
 
     override fun toString(): String = toFloatArray().joinToString(prefix = "CPUJvmBuffer[", postfix = "]")
 
@@ -48,7 +47,7 @@ class CPUJvmBuffer private constructor(internal val ptr: Long, override val size
         cleanable.clean()
     }
 
-    companion object Companion {
+    companion object {
         private val cleaner = Cleaner.create()
 
         fun create(size: Int, runtime: Long): CPUJvmBuffer {
