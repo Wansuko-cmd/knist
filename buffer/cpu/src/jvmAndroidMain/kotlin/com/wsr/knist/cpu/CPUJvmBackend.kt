@@ -16,6 +16,7 @@ import com.wsr.knist.cpu.index.JIndex
 import com.wsr.knist.cpu.linalg.JMatMul
 import com.wsr.knist.cpu.reduction.JReduction
 import com.wsr.knist.cpu.shape.JShape
+import java.lang.ref.Reference
 import kotlin.math.min
 import kotlin.random.Random
 
@@ -1264,6 +1265,30 @@ class CPUJvmBackend(fallback: IBackend, maxPoolBytes: Long) : IBackend by fallba
         size = size,
         runtime = runtime,
     )
+
+    private fun pinned(x: DataBuffer, block: (CPUJvmBuffer) -> Unit) {
+        val x = x.toCPUBuffer()
+        block(x)
+        Reference.reachabilityFence(x)
+    }
+
+    private fun pinned(x: DataBuffer, y: DataBuffer, block: (CPUJvmBuffer, CPUJvmBuffer) -> Unit) {
+        val x = x.toCPUBuffer()
+        val y = y.toCPUBuffer()
+        block(x, y)
+        Reference.reachabilityFence(x)
+        Reference.reachabilityFence(y)
+    }
+
+    private fun pinned(x: DataBuffer, y: DataBuffer, z: DataBuffer, block: (CPUJvmBuffer, CPUJvmBuffer, CPUJvmBuffer) -> Unit) {
+        val x = x.toCPUBuffer()
+        val y = y.toCPUBuffer()
+        val z = z.toCPUBuffer()
+        block(x, y, z)
+        Reference.reachabilityFence(x)
+        Reference.reachabilityFence(y)
+        Reference.reachabilityFence(z)
+    }
 
     private fun DataBuffer.toCPUBuffer(): CPUJvmBuffer = when (this) {
         is CPUJvmBuffer -> this
